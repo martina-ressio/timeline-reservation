@@ -59,6 +59,7 @@ export type QuickCreateForm = {
   priority: Priority;
   notes: string;
   startTime: string;
+  tableId: string;
 };
 
 export interface TimeSlot {

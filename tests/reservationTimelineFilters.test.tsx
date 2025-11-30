@@ -1,6 +1,15 @@
 import { render, screen, fireEvent, waitFor } from "@testing-library/react";
-import { beforeAll, afterAll, describe, test, expect } from "vitest";
+import {
+  beforeAll,
+  afterAll,
+  beforeEach,
+  describe,
+  test,
+  expect,
+} from "vitest";
 import ReservationTimeline from "../src/components/timeline/ReservationTimeline";
+import { useReservationStore } from "../src/store/reservationStore";
+import { INITIAL_RESERVATIONS } from "../src/data/reservations";
 
 const stubResizeObserver = () => {
   class ResizeObserverMock {
@@ -22,6 +31,29 @@ describe("ReservationTimeline filters", () => {
     delete global.ResizeObserver;
   });
 
+  beforeEach(() => {
+    // Reset Zustand store before each test with today's date
+    const today = new Date().toISOString().slice(0, 10);
+    const updatedReservations = INITIAL_RESERVATIONS.map((res) => ({
+      ...res,
+      startTime: res.startTime.replace("2025-10-15", today),
+      endTime: res.endTime.replace("2025-10-15", today),
+      createdAt: res.createdAt.replace("2025-10-14", today),
+      updatedAt: res.updatedAt.replace("2025-10-14", today),
+    }));
+
+    useReservationStore.setState({
+      reservations: updatedReservations,
+      dragToCreate: {
+        isActive: false,
+        tableId: null,
+        startX: 0,
+        currentX: 0,
+        startMinutes: 0,
+      },
+    });
+  });
+
   test("shows sector empty state when all sectors are deselected", async () => {
     render(<ReservationTimeline />);
 
@@ -30,7 +62,9 @@ describe("ReservationTimeline filters", () => {
     const sectorButton = screen.getByRole("button", { name: /Sectors/i });
     fireEvent.click(sectorButton);
 
-    const mainHallCheckbox = screen.getByRole("checkbox", { name: /Main Hall/i });
+    const mainHallCheckbox = screen.getByRole("checkbox", {
+      name: /Main Hall/i,
+    });
     const terraceCheckbox = screen.getByRole("checkbox", { name: /Terrace/i });
 
     if ((mainHallCheckbox as HTMLInputElement).checked) {
@@ -42,7 +76,7 @@ describe("ReservationTimeline filters", () => {
 
     await waitFor(() => {
       expect(
-        screen.getByText("Select at least one sector to display tables.")
+        screen.getByText("Select at least one sector to display tables."),
       ).toBeInTheDocument();
     });
   });
@@ -57,7 +91,7 @@ describe("ReservationTimeline filters", () => {
 
     await waitFor(() => {
       expect(
-        screen.getByText("No reservations match your filters.")
+        screen.getByText("No reservations match your filters."),
       ).toBeInTheDocument();
     });
   });

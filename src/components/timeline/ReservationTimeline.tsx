@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   DndContext,
   DragEndEvent,
@@ -12,11 +12,12 @@ import {
 import TimelineHeader from "./TimelineHeader.tsx";
 import SectorSection from "./SectorSection.tsx";
 import TimelineToolbar from "./TimelineToolbar.tsx";
-import {
-  INITIAL_RESERVATIONS,
-  SECTORS,
-  TABLES,
-} from "../../data/reservations.ts";
+import ReservationModal from "./ReservationModal.tsx";
+import ContextMenu, { ContextMenuSection } from "../shared/ContextMenu.tsx";
+import Toast from "../shared/Toast.tsx";
+import { SECTORS, TABLES } from "../../data/reservations.ts";
+import { useReservationStore } from "../../store/reservationStore.ts";
+import { ReservationFormData } from "../../schemas/reservationSchema.ts";
 
 import {
   TABLE_COLUMN_WIDTH,
@@ -39,6 +40,7 @@ import {
   Reservation,
   ReservationStatus,
   Table,
+  QuickCreateForm,
 } from "../../types/reservation.ts";
 import { checkReservationConflict } from "../../helpers/conflicts.ts";
 import DraggingReservation from "./DraggingReservation.tsx";
@@ -54,11 +56,16 @@ const STATUS_OPTIONS: ReservationStatus[] = [
 
 const ZOOM_LEVELS = [50, 75, 100, 125, 150];
 
-const DEFAULT_DATE =
-  INITIAL_RESERVATIONS[0]?.startTime.slice(0, 10) ??
-  new Date().toISOString().slice(0, 10);
+const DEFAULT_DATE = new Date().toISOString().slice(0, 10);
 
 const PRIORITY_OPTIONS: Priority[] = ["STANDARD", "VIP", "LARGE_GROUP"];
+
+const formatTimeInput = (iso: string) => {
+  const date = new Date(iso);
+  const hours = String(date.getHours()).padStart(2, "0");
+  const minutes = String(date.getMinutes()).padStart(2, "0");
+  return `${hours}:${minutes}`;
+};
 
 const ReservationTimeline = () => {
   const headerRef = useRef<HTMLDivElement>(null);
@@ -67,8 +74,15 @@ const ReservationTimeline = () => {
   const [expandedSectors, setExpandedSectors] = useState<Set<string>>(
     () => new Set(SECTORS.map((s) => s.id)),
   );
-  const [reservations, setReservations] =
-    useState<Reservation[]>(INITIAL_RESERVATIONS);
+
+  const {
+    reservations,
+    addReservation,
+    updateReservation,
+    deleteReservation,
+    dragToCreate,
+    cancelDragToCreate,
+  } = useReservationStore();
   const [selectedSectors, setSelectedSectors] = useState<Set<string>>(
     () => new Set(SECTORS.map((s) => s.id)),
   );
@@ -81,10 +95,25 @@ const ReservationTimeline = () => {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedDate, setSelectedDate] = useState(DEFAULT_DATE);
   const [zoom, setZoom] = useState(100);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [modalDefaultValues, setModalDefaultValues] = useState<
+    Partial<ReservationFormData> | undefined
+  >();
+  const [editingReservation, setEditingReservation] =
+    useState<Reservation | null>(null);
   const [activeId, setActiveId] = useState<string | null>(null);
   const [hasConflict, setHasConflict] = useState(false);
   const [dragStartReservation, setDragStartReservation] =
     useState<Reservation | null>(null);
+  const [contextMenu, setContextMenu] = useState<{
+    x: number;
+    y: number;
+    reservation: Reservation;
+  } | null>(null);
+  const [toast, setToast] = useState<{
+    message: string;
+    type: "error" | "success" | "warning" | "info";
+  } | null>(null);
 
   const sensors = useSensors(
     useSensor(MouseSensor, {
@@ -116,6 +145,145 @@ const ReservationTimeline = () => {
       {} as Record<string, Table>,
     );
   }, []);
+  const getFirstAvailableTableId = () => {
+    const firstVisible = TABLES.find((table) =>
+      selectedSectors.has(table.sectorId),
+    );
+    return firstVisible?.id ?? TABLES[0]?.id ?? "";
+  };
+
+  const closeModal = () => {
+    setIsModalOpen(false);
+    setModalDefaultValues(undefined);
+    setEditingReservation(null);
+  };
+
+  const openCreateModal = useCallback(
+    (overrides: Partial<ReservationFormData> = {}) => {
+      setModalDefaultValues({
+        tableId: getFirstAvailableTableId(),
+        status: "CONFIRMED",
+        priority: "STANDARD",
+        partySize: 2,
+        duration: 90,
+        startTime: "20:00",
+        ...overrides,
+      });
+      setEditingReservation(null);
+      setIsModalOpen(true);
+
+      cancelDragToCreate();
+    },
+    [cancelDragToCreate],
+  );
+
+  const openEditModal = (reservation: Reservation) => {
+    setModalDefaultValues({
+      customerName: reservation.customer.name,
+      phone: reservation.customer.phone,
+      email: reservation.customer.email,
+      partySize: reservation.partySize,
+      duration: reservation.durationMinutes,
+      status: reservation.status,
+      priority: reservation.priority,
+      notes: reservation.notes,
+      startTime: formatTimeInput(reservation.startTime),
+      date: reservation.startTime.slice(0, 10),
+      tableId: reservation.tableId,
+    });
+    setEditingReservation(reservation);
+    setIsModalOpen(true);
+  };
+
+  const handleReservationContextMenu = (
+    reservation: Reservation,
+    x: number,
+    y: number,
+  ) => {
+    setContextMenu({ x, y, reservation });
+  };
+
+  const closeContextMenu = () => {
+    setContextMenu(null);
+  };
+
+  const handleChangeStatus = (status: ReservationStatus) => {
+    if (contextMenu) {
+      updateReservation(contextMenu.reservation.id, { status });
+      closeContextMenu();
+    }
+  };
+
+  const handleDeleteReservation = () => {
+    if (contextMenu) {
+      if (
+        confirm(
+          `Delete reservation for ${contextMenu.reservation.customer.name}?`,
+        )
+      ) {
+        deleteReservation(contextMenu.reservation.id);
+        closeContextMenu();
+      }
+    }
+  };
+
+  const handleDuplicateReservation = () => {
+    if (contextMenu) {
+      const original = contextMenu.reservation;
+      const newReservation: Reservation = {
+        ...original,
+        id: `RES_${Date.now()}`,
+        createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString(),
+      };
+      addReservation(newReservation);
+      closeContextMenu();
+    }
+  };
+
+  const buildISODateTime = (dateStr: string, timeStr: string) => {
+    const date = new Date(`${dateStr}T${timeStr}:00`);
+    return date.toISOString();
+  };
+
+  const addMinutesToISO = (iso: string, minutes: number) => {
+    const date = new Date(iso);
+    date.setMinutes(date.getMinutes() + minutes);
+    return date.toISOString();
+  };
+
+  const subtractMinutesFromISO = (iso: string, minutes: number) => {
+    const date = new Date(iso);
+    date.setMinutes(date.getMinutes() - minutes);
+    return date.toISOString();
+  };
+
+  const handleReservationResize = (
+    reservationId: string,
+    newDuration: number,
+    resizeLeft: boolean,
+  ) => {
+    const reservation = reservations.find((r) => r.id === reservationId);
+    if (!reservation) return;
+
+    let newStartTime: string;
+    let newEndTime: string;
+
+    if (resizeLeft) {
+      const originalEndTime = reservation.endTime;
+      newStartTime = subtractMinutesFromISO(originalEndTime, newDuration);
+      newEndTime = originalEndTime;
+    } else {
+      newStartTime = reservation.startTime;
+      newEndTime = addMinutesToISO(newStartTime, newDuration);
+    }
+
+    updateReservation(reservationId, {
+      startTime: newStartTime,
+      endTime: newEndTime,
+      durationMinutes: newDuration,
+    });
+  };
 
   const normalizedSearchQuery = searchQuery.trim().toLowerCase();
 
@@ -228,6 +396,10 @@ const ReservationTimeline = () => {
     });
   };
 
+  const handleReservationSelect = (reservation: Reservation) => {
+    openEditModal(reservation);
+  };
+
   const handlePriorityToggle = (priority: Priority) => {
     setSelectedPriorities((prev) => {
       const next = new Set(prev);
@@ -249,22 +421,80 @@ const ReservationTimeline = () => {
     setZoom(100);
   };
 
-  const handleCreateReservation = () => {};
+  const handleCreateReservation = () => {
+    openCreateModal();
+  };
+  const handleModalSubmit = (data: ReservationFormData) => {
+    const startISO = buildISODateTime(data.date, data.startTime);
+    const endISO = addMinutesToISO(startISO, data.duration);
+    const nowISO = new Date().toISOString();
+
+    const updatedReservation: Reservation = {
+      ...(editingReservation ?? {
+        id: `RES_${Date.now()}`,
+        createdAt: nowISO,
+        source: "app",
+      }),
+      tableId: data.tableId,
+      customer: {
+        name: data.customerName,
+        phone: data.phone,
+        email: data.email || undefined,
+      },
+      partySize: data.partySize,
+      startTime: startISO,
+      endTime: endISO,
+      durationMinutes: data.duration,
+      status: data.status,
+      priority: data.priority,
+      notes: data.notes || undefined,
+      updatedAt: nowISO,
+    };
+
+    const conflict = checkReservationConflict(
+      updatedReservation,
+      reservations,
+      editingReservation?.id,
+    );
+
+    if (conflict.hasConflict) {
+      alert("This reservation conflicts with an existing booking.");
+      return;
+    }
+
+    if (editingReservation) {
+      updateReservation(editingReservation.id, updatedReservation);
+    } else {
+      addReservation(updatedReservation);
+    }
+
+    closeModal();
+  };
 
   const hasVisibleSectors = visibleSectors.length > 0;
   const hasReservationsToShow = filteredReservations.length > 0;
+  const hasAnyReservations = reservations.length > 0;
   const shouldRenderTimeline = hasVisibleSectors && hasReservationsToShow;
 
   let emptyStateTitle = "";
   let emptyStateSubtitle = "";
+  let showCreateButton = false;
 
   if (!hasVisibleSectors) {
     emptyStateTitle = "Select at least one sector to display tables.";
     emptyStateSubtitle =
       "Use the sector filter above to bring tables into view.";
   } else if (!hasReservationsToShow) {
-    emptyStateTitle = "No reservations match your filters.";
-    emptyStateSubtitle = "Try adjusting your filters or resetting them.";
+    if (!hasAnyReservations) {
+      emptyStateTitle = "No reservations yet. Get started by creating one!";
+      emptyStateSubtitle =
+        "Click the button below or drag on the timeline to create a reservation.";
+      showCreateButton = true;
+    } else {
+      emptyStateTitle = "No reservations match your filters.";
+      emptyStateSubtitle =
+        "Try adjusting your filters, resetting them, or creating a new reservation.";
+    }
   }
 
   const handleContentScroll = (e: React.UIEvent<HTMLDivElement>) => {
@@ -303,6 +533,22 @@ const ReservationTimeline = () => {
 
     if (!targetTableId) {
       setHasConflict(false);
+      return;
+    }
+
+    const targetTable = tablesById[targetTableId];
+    if (!targetTable) {
+      setHasConflict(false);
+      return;
+    }
+
+    const partySize = dragStartReservation.partySize;
+    const capacityValid =
+      partySize >= targetTable.capacity.min &&
+      partySize <= targetTable.capacity.max;
+
+    if (!capacityValid) {
+      setHasConflict(true);
       return;
     }
 
@@ -396,6 +642,22 @@ const ReservationTimeline = () => {
       tableId: targetTableId,
     };
 
+    const targetTable = tablesById[targetTableId];
+    if (!targetTable) return;
+
+    const partySize = draggedReservation.partySize;
+    const capacityValid =
+      partySize >= targetTable.capacity.min &&
+      partySize <= targetTable.capacity.max;
+
+    if (!capacityValid) {
+      setToast({
+        message: `Cannot move reservation: Party size of ${partySize} doesn't fit table "${targetTable.name}" capacity (${targetTable.capacity.min}-${targetTable.capacity.max} people)`,
+        type: "warning",
+      });
+      return;
+    }
+
     const conflict = checkReservationConflict(
       updatedReservation,
       reservations,
@@ -403,13 +665,46 @@ const ReservationTimeline = () => {
     );
 
     if (!conflict.hasConflict) {
-      setReservations((prev) =>
-        prev.map((r) =>
-          r.id === draggedReservation.id ? updatedReservation : r,
-        ),
-      );
+      updateReservation(draggedReservation.id, {
+        startTime: newStartTime,
+        endTime: newEndTime,
+        tableId: targetTableId,
+      });
     }
   };
+
+  const prevDragToCreateRef = useRef(dragToCreate);
+  useEffect(() => {
+    const prev = prevDragToCreateRef.current;
+    const current = dragToCreate;
+
+    if (prev.isActive && !current.isActive && prev.tableId) {
+      const deltaX = Math.abs(prev.currentX - prev.startX);
+      const snappedDelta = snapToGrid(deltaX, slotWidth);
+
+      if (snappedDelta >= slotWidth) {
+        const startX = Math.min(prev.startX, prev.currentX);
+        const endX = Math.max(prev.startX, prev.currentX);
+
+        const startMinutes = pixelToMinutes(startX, slotWidth);
+        const endMinutes = pixelToMinutes(endX, slotWidth);
+        const duration = Math.max(30, endMinutes - startMinutes);
+
+        const totalStartMinutes = 11 * 60 + startMinutes;
+        const hours = Math.floor(totalStartMinutes / 60);
+        const mins = totalStartMinutes % 60;
+        const timeStr = `${String(hours).padStart(2, "0")}:${String(mins).padStart(2, "0")}`;
+
+        openCreateModal({
+          tableId: prev.tableId,
+          startTime: timeStr,
+          duration: duration,
+        });
+      }
+    }
+
+    prevDragToCreateRef.current = current;
+  }, [dragToCreate, slotWidth, openCreateModal]);
 
   useEffect(() => {
     if (!shouldRenderTimeline) return;
@@ -432,7 +727,7 @@ const ReservationTimeline = () => {
   return (
     <DndContext
       sensors={sensors}
-      onDragStart={({ active, activatorEvent }) => {
+      onDragStart={({ active }) => {
         setActiveId(active.id as string);
         const reservation = reservations.find((r) => r.id === active.id);
         setDragStartReservation(reservation || null);
@@ -513,6 +808,9 @@ const ReservationTimeline = () => {
                       timeSlots={timeSlots}
                       reservationsByTable={filteredReservationsByTable}
                       slotWidth={slotWidth}
+                      onReservationSelect={handleReservationSelect}
+                      onReservationContextMenu={handleReservationContextMenu}
+                      onReservationResize={handleReservationResize}
                     />
                   ))}
                 </div>
@@ -520,9 +818,32 @@ const ReservationTimeline = () => {
             </>
           ) : (
             <div className="flex flex-1 items-center justify-center rounded-2xl border border-dashed border-slate-200 bg-white/70 px-8 text-center">
-              <div className="space-y-2 text-slate-600">
-                <p className="text-base font-semibold">{emptyStateTitle}</p>
-                <p className="text-sm text-slate-500">{emptyStateSubtitle}</p>
+              <div className="space-y-4 text-slate-600">
+                <div className="space-y-2">
+                  <p className="text-base font-semibold">{emptyStateTitle}</p>
+                  <p className="text-sm text-slate-500">{emptyStateSubtitle}</p>
+                </div>
+                {showCreateButton && (
+                  <button
+                    onClick={handleCreateReservation}
+                    className="inline-flex items-center gap-2 rounded-lg bg-emerald-500 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-400 transition-colors"
+                  >
+                    <svg
+                      className="h-5 w-5"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M12 4v16m8-8H4"
+                      />
+                    </svg>
+                    Create First Reservation
+                  </button>
+                )}
               </div>
             </div>
           )}
@@ -538,6 +859,85 @@ const ReservationTimeline = () => {
           />
         ) : null}
       </DragOverlay>
+
+      <ReservationModal
+        open={isModalOpen}
+        tables={TABLES}
+        onClose={closeModal}
+        onSubmit={handleModalSubmit}
+        defaultValues={modalDefaultValues}
+        editingReservation={editingReservation}
+      />
+
+      {contextMenu && (
+        <ContextMenu
+          x={contextMenu.x}
+          y={contextMenu.y}
+          onClose={closeContextMenu}
+          sections={[
+            {
+              items: [
+                {
+                  label: "Edit",
+                  onClick: () => {
+                    openEditModal(contextMenu.reservation);
+                    closeContextMenu();
+                  },
+                },
+                {
+                  label: "Duplicate",
+                  onClick: handleDuplicateReservation,
+                },
+              ],
+            },
+            {
+              items: [
+                {
+                  label: "Mark as Pending",
+                  onClick: () => handleChangeStatus("PENDING"),
+                },
+                {
+                  label: "Mark as Confirmed",
+                  onClick: () => handleChangeStatus("CONFIRMED"),
+                },
+                {
+                  label: "Mark as Seated",
+                  onClick: () => handleChangeStatus("SEATED"),
+                },
+                {
+                  label: "Mark as Finished",
+                  onClick: () => handleChangeStatus("FINISHED"),
+                },
+                {
+                  label: "Mark as No Show",
+                  onClick: () => handleChangeStatus("NO_SHOW"),
+                },
+                {
+                  label: "Mark as Cancelled",
+                  onClick: () => handleChangeStatus("CANCELLED"),
+                },
+              ],
+            },
+            {
+              items: [
+                {
+                  label: "Delete",
+                  onClick: handleDeleteReservation,
+                  danger: true,
+                },
+              ],
+            },
+          ]}
+        />
+      )}
+
+      {toast && (
+        <Toast
+          message={toast.message}
+          type={toast.type}
+          onClose={() => setToast(null)}
+        />
+      )}
     </DndContext>
   );
 };

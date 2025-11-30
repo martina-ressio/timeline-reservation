@@ -42,19 +42,33 @@ const TimelineToolbar = ({
   onResetFilters,
   onCreateReservation,
 }: TimelineToolbarProps) => {
+  const formatStatus = (status: ReservationStatus): string => {
+    return status
+      .split("_")
+      .map((word) => word.charAt(0) + word.slice(1).toLowerCase())
+      .join(" ");
+  };
+
+  const formatPriority = (priority: Priority): string => {
+    if (priority === "VIP") return "VIP";
+    return priority
+      .split("_")
+      .map((word) => word.charAt(0) + word.slice(1).toLowerCase())
+      .join(" ");
+  };
+
   const sectorOptions = sectors.map((sector) => ({
     label: sector.name,
     value: sector.id,
   }));
   const statusOptions = statuses.map((status) => ({
-    label: status,
+    label: formatStatus(status),
     value: status,
   }));
-  const priorityOptions = priorities.map((priority) => {
-    let label = priority.toLowerCase().replace("_", " ");
-    label = label.replace(/\b\w/g, (char) => char.toUpperCase());
-    return { label, value: priority };
-  });
+  const priorityOptions = priorities.map((priority) => ({
+    label: formatPriority(priority),
+    value: priority,
+  }));
 
   return (
     <div className="mb-2 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm space-y-4">

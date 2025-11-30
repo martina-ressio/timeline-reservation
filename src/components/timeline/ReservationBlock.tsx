@@ -3,6 +3,7 @@ import { useDroppable } from "@dnd-kit/core";
 import { Reservation } from "../../types/reservation.ts";
 
 import {
+  BASE_SLOT_WIDTH,
   calculateReservationOffset,
   calculateReservationWidth,
   formatReservationTimeRange,
@@ -22,16 +23,28 @@ interface ReservationBlockProps {
   reservation: Reservation;
   isDragging?: boolean;
   slotWidth?: number;
+  onSelect?: (reservation: Reservation) => void;
+  onContextMenu?: (reservation: Reservation, x: number, y: number) => void;
+  onResize?: (
+    reservationId: string,
+    newDuration: number,
+    resizeLeft: boolean,
+  ) => void;
 }
 
 const ReservationBlock = ({
-  reservation,
-  isDragging: externalDragging,
   slotWidth = BASE_SLOT_WIDTH,
+  reservation,
+  onSelect,
+  onContextMenu,
+  onResize,
 }: ReservationBlockProps) => {
   const blockRef = useRef<HTMLDivElement>(null);
   const [isHovered, setIsHovered] = useState(false);
   const [anchorRect, setAnchorRect] = useState<DOMRect | null>(null);
+  const [isResizing, setIsResizing] = useState<"left" | "right" | null>(null);
+  const resizeStartRef = useRef({ x: 0, duration: 0 });
+  const isResizingRef = useRef(false);
 
   const {
     setNodeRef: setDragRef,
@@ -100,6 +113,89 @@ const ReservationBlock = ({
     }
   }, [isHovered, updateAnchorRectThrottled]);
 
+  const handleClick = useCallback(
+    (e: React.MouseEvent) => {
+      if (isResizingRef.current) {
+        e.stopPropagation();
+        return;
+      }
+      if (onSelect) {
+        onSelect(reservation);
+      }
+    },
+    [onSelect, reservation],
+  );
+
+  const handleContextMenu = useCallback(
+    (e: React.MouseEvent) => {
+      e.preventDefault();
+      e.stopPropagation();
+      if (onContextMenu) {
+        onContextMenu(reservation, e.clientX, e.clientY);
+      }
+    },
+    [onContextMenu, reservation],
+  );
+
+  const handleResizeStart = useCallback(
+    (e: React.MouseEvent, side: "left" | "right") => {
+      e.stopPropagation();
+      e.preventDefault();
+      isResizingRef.current = true;
+      setIsResizing(side);
+      resizeStartRef.current = {
+        x: e.clientX,
+        duration: reservation.durationMinutes,
+      };
+    },
+    [reservation.durationMinutes],
+  );
+
+  useEffect(() => {
+    if (!isResizing || !onResize) return;
+
+    const handleMouseMove = (e: MouseEvent) => {
+    };
+
+    const handleMouseUp = (e: MouseEvent) => {
+      const deltaX = e.clientX - resizeStartRef.current.x;
+      const deltaSlots = Math.round(deltaX / slotWidth);
+      const deltaMinutes = deltaSlots * 15;
+
+      let newDuration = resizeStartRef.current.duration;
+      if (isResizing === "right") {
+        newDuration += deltaMinutes;
+      } else {
+        newDuration -= deltaMinutes;
+      }
+
+      newDuration = Math.max(30, Math.min(360, newDuration));
+
+      if (newDuration !== reservation.durationMinutes) {
+        onResize(reservation.id, newDuration, isResizing === "left");
+      }
+      setIsResizing(null);
+
+      setTimeout(() => {
+        isResizingRef.current = false;
+      }, 10);
+    };
+
+    document.addEventListener("mousemove", handleMouseMove);
+    document.addEventListener("mouseup", handleMouseUp);
+
+    return () => {
+      document.removeEventListener("mousemove", handleMouseMove);
+      document.removeEventListener("mouseup", handleMouseUp);
+    };
+  }, [
+    isResizing,
+    slotWidth,
+    onResize,
+    reservation.id,
+    reservation.durationMinutes,
+  ]);
+
   useEffect(() => {
     if (!isHovered) return;
 
@@ -129,7 +225,8 @@ const ReservationBlock = ({
     <>
       <div
         ref={mergedRef}
-        className="absolute inset-y-0 z-10 transition-opacity"
+        data-reservation-block
+        className="absolute inset-y-0 z-10 transition-opacity cursor-pointer"
         style={{
           left: `${left}px`,
           width: `${width}px`,
@@ -138,13 +235,23 @@ const ReservationBlock = ({
         onMouseEnter={handleMouseEnter}
         onMouseLeave={handleMouseLeave}
         onMouseMove={handleMouseMove}
+        onClick={handleClick}
+        onContextMenu={handleContextMenu}
         {...attributes}
-        {...listeners}
+        {...(isResizing ? {} : listeners)}
       >
         <div
-          className="h-full rounded-md px-3 py-2 shadow-sm flex flex-col justify-between select-none"
+          className="h-full rounded-md px-3 py-2 shadow-sm flex flex-col justify-between select-none relative"
           style={blockStyles}
         >
+          {/* Left resize handle */}
+          {onResize && (
+            <div
+              className="absolute left-0 top-0 bottom-0 w-2 cursor-ew-resize hover:bg-white/20 transition-colors"
+              onMouseDown={(e) => handleResizeStart(e, "left")}
+            />
+          )}
+
           <div className="flex flex-wrap items-center gap-1 text-xs font-semibold leading-tight pb-0.5 -mt-0.5">
             <span className="min-w-0 flex-1 truncate">
               {reservation.customer.name}
@@ -157,6 +264,14 @@ const ReservationBlock = ({
             <span>{reservation.partySize} people</span>
             <span>{timeRange}</span>
           </div>
+
+          {/* Right resize handle */}
+          {onResize && (
+            <div
+              className="absolute right-0 top-0 bottom-0 w-2 cursor-ew-resize hover:bg-white/20 transition-colors"
+              onMouseDown={(e) => handleResizeStart(e, "right")}
+            />
+          )}
         </div>
       </div>
 

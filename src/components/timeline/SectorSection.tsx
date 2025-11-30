@@ -1,3 +1,4 @@
+import { useRef, useEffect } from "react";
 import { ROW_HEIGHT } from "../../constants/timeline";
 import ReservationBlock from "./ReservationBlock.tsx";
 import {
@@ -7,6 +8,9 @@ import {
 } from "../../types/reservation";
 import { useTableDrop } from "../../hooks/useTableDrop.ts";
 import { getGridLineStyles } from "../../styles/timeline.ts";
+import { useReservationStore } from "../../store/reservationStore.ts";
+import DragToCreatePreview from "./DragToCreatePreview.tsx";
+import { pixelToMinutes } from "../../helpers/timeline.ts";
 
 interface SectorSectionProps {
   sector: SectorWithTables;
@@ -17,6 +21,17 @@ interface SectorSectionProps {
   timeSlots: TimeSlot[];
   reservationsByTable: Record<string, Reservation[]>;
   slotWidth: number;
+  onReservationSelect: (reservation: Reservation) => void;
+  onReservationContextMenu?: (
+    reservation: Reservation,
+    x: number,
+    y: number,
+  ) => void;
+  onReservationResize?: (
+    reservationId: string,
+    newDuration: number,
+    resizeLeft: boolean,
+  ) => void;
 }
 
 const SectorSection = ({
@@ -28,6 +43,9 @@ const SectorSection = ({
   timeSlots,
   reservationsByTable,
   slotWidth,
+  onReservationSelect,
+  onReservationContextMenu,
+  onReservationResize,
 }: SectorSectionProps) => {
   const handleSectorToggle = () => {
     onToggle(sector.id);
@@ -80,6 +98,9 @@ const SectorSection = ({
                 slotsWidth={slotsWidth}
                 timeSlots={timeSlots}
                 slotWidth={slotWidth}
+                onReservationSelect={onReservationSelect}
+                onReservationContextMenu={onReservationContextMenu}
+                onReservationResize={onReservationResize}
               />
             );
           })}
@@ -97,6 +118,9 @@ const TableRow = ({
   slotsWidth,
   timeSlots,
   slotWidth,
+  onReservationSelect,
+  onReservationContextMenu,
+  onReservationResize,
 }: {
   table: any;
   reservations: Reservation[];
@@ -105,8 +129,99 @@ const TableRow = ({
   slotsWidth: number;
   timeSlots: TimeSlot[];
   slotWidth: number;
+  onReservationSelect: (reservation: Reservation) => void;
+  onReservationContextMenu?: (
+    reservation: Reservation,
+    x: number,
+    y: number,
+  ) => void;
+  onReservationResize?: (
+    reservationId: string,
+    newDuration: number,
+    resizeLeft: boolean,
+  ) => void;
 }) => {
   const { setNodeRef, isOver } = useTableDrop(table.id);
+  const rowRef = useRef<HTMLDivElement>(null);
+  const isDraggingRef = useRef(false);
+
+  const {
+    dragToCreate,
+    startDragToCreate,
+    updateDragToCreate,
+    endDragToCreate,
+    cancelDragToCreate,
+  } = useReservationStore();
+
+  const isCreatingOnThisRow =
+    dragToCreate.isActive && dragToCreate.tableId === table.id;
+
+  const handleMouseDown = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (e.button !== 0) return;
+
+    const target = e.target as HTMLElement;
+    if (target.closest("[data-reservation-block]")) return;
+
+    if (!rowRef.current) return;
+
+    const rect = rowRef.current.getBoundingClientRect();
+    const offsetX = e.clientX - rect.left;
+
+    const minutes = pixelToMinutes(offsetX, slotWidth);
+
+    isDraggingRef.current = true;
+    startDragToCreate(table.id, offsetX, minutes);
+
+    e.preventDefault();
+  };
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (!isDraggingRef.current || !isCreatingOnThisRow) return;
+    if (!rowRef.current) return;
+
+    const rect = rowRef.current.getBoundingClientRect();
+    const offsetX = e.clientX - rect.left;
+
+    updateDragToCreate(offsetX);
+  };
+
+  const handleMouseUp = () => {
+    if (!isDraggingRef.current || !isCreatingOnThisRow) return;
+
+    isDraggingRef.current = false;
+    endDragToCreate();
+  };
+
+  const handleMouseLeave = () => {
+  };
+
+  useEffect(() => {
+    if (!isCreatingOnThisRow) return;
+
+    const handleGlobalMouseMove = (e: MouseEvent) => {
+      if (!isDraggingRef.current || !rowRef.current) return;
+
+      const rect = rowRef.current.getBoundingClientRect();
+      const offsetX = e.clientX - rect.left;
+
+      updateDragToCreate(offsetX);
+    };
+
+    const handleGlobalMouseUp = () => {
+      if (!isDraggingRef.current) return;
+
+      isDraggingRef.current = false;
+      endDragToCreate();
+    };
+
+    window.addEventListener("mousemove", handleGlobalMouseMove);
+    window.addEventListener("mouseup", handleGlobalMouseUp);
+
+    return () => {
+      window.removeEventListener("mousemove", handleGlobalMouseMove);
+      window.removeEventListener("mouseup", handleGlobalMouseUp);
+    };
+  }, [isCreatingOnThisRow, updateDragToCreate, endDragToCreate]);
 
   return (
     <div
@@ -132,11 +247,18 @@ const TableRow = ({
         </div>
 
         <div
-          ref={setNodeRef}
+          ref={(node) => {
+            setNodeRef(node);
+            rowRef.current = node;
+          }}
           className={`relative h-full border-b border-slate-100 overflow-hidden transition-colors ${
             isOver ? "bg-blue-50" : "bg-white"
-          }`}
+          } ${isCreatingOnThisRow ? "cursor-col-resize" : "cursor-crosshair"}`}
           style={{ width: slotsWidth }}
+          onMouseDown={handleMouseDown}
+          onMouseMove={handleMouseMove}
+          onMouseUp={handleMouseUp}
+          onMouseLeave={handleMouseLeave}
         >
           <div className="absolute inset-0 pointer-events-none">
             {timeSlots.map((slot, index) => {
@@ -165,9 +287,22 @@ const TableRow = ({
                 key={reservation.id}
                 reservation={reservation}
                 slotWidth={slotWidth}
+                onSelect={onReservationSelect}
+                onContextMenu={onReservationContextMenu}
+                onResize={onReservationResize}
               />
             ))}
           </div>
+
+          {isCreatingOnThisRow && (
+            <div className="absolute inset-x-0 top-1.5 bottom-1.5 z-20">
+              <DragToCreatePreview
+                startX={dragToCreate.startX}
+                currentX={dragToCreate.currentX}
+                slotWidth={slotWidth}
+              />
+            </div>
+          )}
         </div>
       </div>
     </div>
