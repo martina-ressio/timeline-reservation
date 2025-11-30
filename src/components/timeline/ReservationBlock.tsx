@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useDroppable } from "@dnd-kit/core";
 import { Reservation } from "../../types/reservation.ts";
 
 import {
@@ -15,15 +16,36 @@ import {
 import { getReservationBlockStyles } from "../../styles/reservation.ts";
 import FloatingTooltip from "../shared/FloatingTooltip.tsx";
 import Badge from "../shared/Badge.tsx";
+import { useReservationDrag } from "../../hooks/useReservationDrag.ts";
 
 interface ReservationBlockProps {
   reservation: Reservation;
+  isDragging?: boolean;
 }
 
-const ReservationBlock = ({ reservation }: ReservationBlockProps) => {
+const ReservationBlock = ({
+  reservation,
+  isDragging: externalDragging,
+}: ReservationBlockProps) => {
   const blockRef = useRef<HTMLDivElement>(null);
   const [isHovered, setIsHovered] = useState(false);
   const [anchorRect, setAnchorRect] = useState<DOMRect | null>(null);
+
+  const {
+    setNodeRef: setDragRef,
+    attributes,
+    listeners,
+    style: dragStyle,
+    isDragging,
+  } = useReservationDrag(reservation);
+
+  const { setNodeRef: setDropRef } = useDroppable({
+    id: `drop-${reservation.id}`,
+    data: {
+      type: "reservation",
+      reservation,
+    },
+  });
 
   const left = calculateReservationOffset(reservation.startTime);
   const width = calculateReservationWidth(reservation.durationMinutes);
@@ -89,21 +111,33 @@ const ReservationBlock = ({ reservation }: ReservationBlockProps) => {
     };
   }, [isHovered]);
 
+  const mergedRef = useCallback(
+    (node: HTMLDivElement | null) => {
+      blockRef.current = node;
+      setDragRef(node);
+      setDropRef(node);
+    },
+    [setDragRef, setDropRef],
+  );
+
   return (
     <>
       <div
-        ref={blockRef}
-        className="absolute inset-y-0 cursor-pointer z-10"
+        ref={mergedRef}
+        className="absolute inset-y-0 z-10 transition-opacity"
         style={{
           left: `${left}px`,
           width: `${width}px`,
+          ...dragStyle,
         }}
         onMouseEnter={handleMouseEnter}
         onMouseLeave={handleMouseLeave}
         onMouseMove={handleMouseMove}
+        {...attributes}
+        {...listeners}
       >
         <div
-          className="h-full rounded-md px-3 py-2 shadow-sm flex flex-col justify-between"
+          className="h-full rounded-md px-3 py-2 shadow-sm flex flex-col justify-between select-none"
           style={blockStyles}
         >
           <div className="flex flex-wrap items-center gap-1 text-xs font-semibold leading-tight pb-0.5 -mt-0.5">

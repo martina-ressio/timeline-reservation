@@ -1,11 +1,11 @@
 import { ROW_HEIGHT } from "../../constants/timeline";
-import { getGridLineStyles } from "../../styles/timeline";
 import ReservationBlock from "./ReservationBlock.tsx";
 import {
   Reservation,
   SectorWithTables,
   TimeSlot,
 } from "../../types/reservation";
+import { useTableDrop } from "../../hooks/useTableDrop.ts";
 
 interface SectorSectionProps {
   sector: SectorWithTables;
@@ -68,77 +68,109 @@ const SectorSection = ({
           {sector.tables.map((table) => {
             const reservations = reservationsByTable[table.id] ?? [];
             return (
-              <div
+              <TableRow
                 key={table.id}
-                className="relative"
-                style={{ height: `${ROW_HEIGHT}px` }}
-              >
-                <div className="flex h-full relative">
-                  <div
-                    className="sticky left-0 z-50 flex items-center px-3 border-r bg-white border-slate-100 border-b border-slate-100"
-                    style={{
-                      minWidth: tableColumnWidth,
-                      maxWidth: tableColumnWidth,
-                    }}
-                  >
-                    <div className="flex flex-col">
-                      <span className="font-medium text-xs sm:text-sm">
-                        {table.name}
-                      </span>
-                      <span className="text-[11px] text-slate-500">
-                        {table.capacity.min}-{table.capacity.max} people
-                      </span>
-                    </div>
-                  </div>
-
-                  <div
-                    className="relative h-full bg-white border-b border-slate-100 overflow-hidden"
-                    style={{ width: slotsWidth }}
-                  >
-                    <div className="absolute inset-0 pointer-events-none">
-                      {timeSlots.map((slot, index) => {
-                        const isFirst = index === 0;
-                        const isLast = index === timeSlots.length - 1;
-                        if (isFirst || isLast) return null;
-
-                        const getGridLineStyles = () => {
-                          if (slot.isHour)
-                            return { width: "1px", backgroundColor: "#94A3B8" };
-                          if (slot.isHalfHour)
-                            return { width: "1px", backgroundColor: "#CBD5F5" };
-                          return { width: "1px", backgroundColor: "#E2E8F0" };
-                        };
-
-                        return (
-                          <div
-                            key={`grid-${sector.id}-${table.id}-${index}`}
-                            className="absolute pointer-events-none"
-                            style={{
-                              left: `${slot.position}px`,
-                              top: "-1px",
-                              bottom: "-1px",
-                              ...getGridLineStyles(),
-                            }}
-                          />
-                        );
-                      })}
-                    </div>
-
-                    <div className="absolute inset-x-0 top-1.5 bottom-1.5 z-10">
-                      {reservations.map((reservation) => (
-                        <ReservationBlock
-                          key={reservation.id}
-                          reservation={reservation}
-                        />
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              </div>
+                table={table}
+                reservations={reservations}
+                sector={sector}
+                tableColumnWidth={tableColumnWidth}
+                slotsWidth={slotsWidth}
+                timeSlots={timeSlots}
+              />
             );
           })}
         </div>
       )}
+    </div>
+  );
+};
+
+const TableRow = ({
+  table,
+  reservations,
+  sector,
+  tableColumnWidth,
+  slotsWidth,
+  timeSlots,
+}: {
+  table: any;
+  reservations: Reservation[];
+  sector: any;
+  tableColumnWidth: number;
+  slotsWidth: number;
+  timeSlots: TimeSlot[];
+}) => {
+  const { setNodeRef, isOver } = useTableDrop(table.id);
+
+  return (
+    <div
+      key={table.id}
+      className="relative"
+      style={{ height: `${ROW_HEIGHT}px` }}
+    >
+      <div className="flex h-full relative">
+        <div
+          className="sticky left-0 z-5 flex items-center px-3 border-r bg-white border-slate-100 border-b border-slate-100"
+          style={{
+            minWidth: tableColumnWidth,
+            maxWidth: tableColumnWidth,
+            pointerEvents: "none",
+          }}
+        >
+          <div className="flex flex-col">
+            <span className="font-medium text-xs sm:text-sm">{table.name}</span>
+            <span className="text-[11px] text-slate-500">
+              {table.capacity.min}-{table.capacity.max} people
+            </span>
+          </div>
+        </div>
+
+        <div
+          ref={setNodeRef}
+          className={`relative h-full border-b border-slate-100 overflow-hidden transition-colors ${
+            isOver ? "bg-blue-50" : "bg-white"
+          }`}
+          style={{ width: slotsWidth }}
+        >
+          <div className="absolute inset-0 pointer-events-none">
+            {timeSlots.map((slot, index) => {
+              const isFirst = index === 0;
+              const isLast = index === timeSlots.length - 1;
+              if (isFirst || isLast) return null;
+
+              const getGridLineStyles = () => {
+                if (slot.isHour)
+                  return { width: "1px", backgroundColor: "#94A3B8" };
+                if (slot.isHalfHour)
+                  return { width: "1px", backgroundColor: "#CBD5F5" };
+                return { width: "1px", backgroundColor: "#E2E8F0" };
+              };
+
+              return (
+                <div
+                  key={`grid-${sector.id}-${table.id}-${index}`}
+                  className="absolute pointer-events-none"
+                  style={{
+                    left: `${slot.position}px`,
+                    top: "-1px",
+                    bottom: "-1px",
+                    ...getGridLineStyles(),
+                  }}
+                />
+              );
+            })}
+          </div>
+
+          <div className="absolute inset-x-0 top-1.5 bottom-1.5 z-10">
+            {reservations.map((reservation) => (
+              <ReservationBlock
+                key={reservation.id}
+                reservation={reservation}
+              />
+            ))}
+          </div>
+        </div>
+      </div>
     </div>
   );
 };

@@ -98,3 +98,48 @@ export const buildSectorsWithTables = () => {
     ),
   })) as SectorWithTables[];
 };
+
+export const pixelToMinutes = (pixels: number, slotWidth = BASE_SLOT_WIDTH) => {
+  const slots = pixels / slotWidth;
+  return Math.round(slots) * SLOT_MINUTES;
+};
+
+export const snapToGrid = (pixels: number, slotWidth = BASE_SLOT_WIDTH) => {
+  const slots = Math.round(pixels / slotWidth);
+  return slots * slotWidth;
+};
+
+export const minutesToISODateTime = (
+  minutes: number,
+  baseDate: Date = new Date(),
+) => {
+  const totalMinutes = TIMELINE_START_MINUTES + minutes;
+  const hours = Math.floor(totalMinutes / 60);
+  const mins = totalMinutes % 60;
+
+  const originalStr = baseDate.toISOString
+    ? baseDate.toISOString()
+    : baseDate.toString();
+  const timezoneMatch = originalStr.match(/([+-]\d{2}:\d{2})$/);
+  const timezone = timezoneMatch ? timezoneMatch[1] : "-03:00";
+
+  const date = new Date(baseDate);
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+
+  let finalHours = hours;
+  let finalDay = day;
+
+  if (hours >= 24) {
+    finalHours = hours - 24;
+    const nextDay = new Date(date);
+    nextDay.setDate(nextDay.getDate() + 1);
+    finalDay = String(nextDay.getDate()).padStart(2, "0");
+  }
+
+  const hoursStr = String(finalHours).padStart(2, "0");
+  const minsStr = String(mins).padStart(2, "0");
+
+  return `${year}-${month}-${finalDay}T${hoursStr}:${minsStr}:00${timezone}` as ISODateTime;
+};
