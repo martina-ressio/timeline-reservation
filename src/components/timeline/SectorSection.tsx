@@ -6,6 +6,7 @@ import {
   TimeSlot,
 } from "../../types/reservation";
 import { useTableDrop } from "../../hooks/useTableDrop.ts";
+import { getGridLineStyles } from "../../styles/timeline.ts";
 
 interface SectorSectionProps {
   sector: SectorWithTables;
@@ -110,7 +111,7 @@ const TableRow = ({
     >
       <div className="flex h-full relative">
         <div
-          className="sticky left-0 z-5 flex items-center px-3 border-r bg-white border-slate-100 border-b border-slate-100"
+          className="sticky left-0 z-30 flex items-center px-3 border-r bg-white border-slate-100 border-b border-slate-100"
           style={{
             minWidth: tableColumnWidth,
             maxWidth: tableColumnWidth,
@@ -138,14 +139,6 @@ const TableRow = ({
               const isLast = index === timeSlots.length - 1;
               if (isFirst || isLast) return null;
 
-              const getGridLineStyles = () => {
-                if (slot.isHour)
-                  return { width: "1px", backgroundColor: "#94A3B8" };
-                if (slot.isHalfHour)
-                  return { width: "1px", backgroundColor: "#CBD5F5" };
-                return { width: "1px", backgroundColor: "#E2E8F0" };
-              };
-
               return (
                 <div
                   key={`grid-${sector.id}-${table.id}-${index}`}
@@ -154,7 +147,7 @@ const TableRow = ({
                     left: `${slot.position}px`,
                     top: "-1px",
                     bottom: "-1px",
-                    ...getGridLineStyles(),
+                    ...getGridLineStyles(slot),
                   }}
                 />
               );

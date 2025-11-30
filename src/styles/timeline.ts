@@ -3,10 +3,13 @@ import { TimeSlot } from "../types/reservation";
 
 export const getGridLineStyles = (slot: TimeSlot): CSSProperties => {
   if (slot.isHour) {
-    return { width: "1px", backgroundColor: "#94A3B8" };
+    return { width: "1.5px", backgroundColor: "#64748B" };
   }
   if (slot.isHalfHour) {
-    return { width: "1px", backgroundColor: "#CBD5F5" };
+    return { width: "1px", backgroundColor: "#94A3B8" };
+  }
+  if (slot.isQuarter) {
+    return { width: "1px", backgroundColor: "#CBD5E1" };
   }
   return { width: "1px", backgroundColor: "#E2E8F0" };
 };

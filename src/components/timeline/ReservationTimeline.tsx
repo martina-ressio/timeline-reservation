@@ -79,7 +79,6 @@ const ReservationTimeline = () => {
   const [hasConflict, setHasConflict] = useState(false);
   const [dragStartReservation, setDragStartReservation] =
     useState<Reservation | null>(null);
-  const [initialDragX, setInitialDragX] = useState<number>(0);
 
   const sensors = useSensors(
     useSensor(MouseSensor, {
@@ -98,6 +97,7 @@ const ReservationTimeline = () => {
   const timeSlots = buildTimeSlots();
   const slotsWidth = timeSlots.length * BASE_SLOT_WIDTH;
   const timelineWidth = TABLE_COLUMN_WIDTH + slotsWidth;
+  const scrollableTimelineWidth = timelineWidth + EXTRA_RIGHT_PADDING;
   const currentTimeOffset = computeCurrentTimeOffset(BASE_SLOT_WIDTH);
   const sectorsWithTables = buildSectorsWithTables();
 
@@ -308,10 +308,6 @@ const ReservationTimeline = () => {
         setActiveId(active.id as string);
         const reservation = reservations.find((r) => r.id === active.id);
         setDragStartReservation(reservation || null);
-
-        if (activatorEvent && "clientX" in activatorEvent) {
-          setInitialDragX(activatorEvent.clientX);
-        }
       }}
       onDragOver={handleDragOver}
       onDragEnd={handleDragEnd}
@@ -322,6 +318,7 @@ const ReservationTimeline = () => {
           currentTimeOffset={currentTimeOffset}
           timeSlots={timeSlots}
           timelineWidth={timelineWidth}
+          scrollWidth={scrollableTimelineWidth}
           tableColumnWidth={TABLE_COLUMN_WIDTH}
           onScrollSync={handleHeaderScrollSync}
         />
@@ -335,7 +332,7 @@ const ReservationTimeline = () => {
           <div
             className="relative"
             style={{
-              width: timelineWidth + EXTRA_RIGHT_PADDING,
+              width: scrollableTimelineWidth,
               paddingRight: EXTRA_RIGHT_PADDING,
             }}
           >

@@ -2,11 +2,13 @@ import { forwardRef } from "react";
 import { TimeSlot } from "../../types/reservation";
 import { HEADER_HEIGHT } from "../../constants/timeline";
 import { getGridLineStyles, getLabelStyles } from "../../styles/timeline";
+import { BASE_SLOT_WIDTH } from "../../helpers/timeline";
 
 interface TimelineHeaderProps {
   currentTimeOffset: number;
   timeSlots: TimeSlot[];
   timelineWidth: number;
+  scrollWidth?: number;
   tableColumnWidth: number;
   onScrollSync?: (scrollLeft: number) => void;
 }
@@ -17,10 +19,12 @@ const TimelineHeader = forwardRef<HTMLDivElement, TimelineHeaderProps>(
       currentTimeOffset,
       timeSlots,
       timelineWidth,
+      scrollWidth,
       tableColumnWidth,
       onScrollSync,
     } = props;
 
+    const containerWidth = scrollWidth ?? timelineWidth;
     const slotsWidth = timelineWidth - tableColumnWidth;
 
     const handleHeaderScroll = (e: React.UIEvent<HTMLDivElement>) => {
@@ -40,7 +44,7 @@ const TimelineHeader = forwardRef<HTMLDivElement, TimelineHeaderProps>(
           }}
           onScroll={handleHeaderScroll}
         >
-          <div className="relative h-full" style={{ width: timelineWidth }}>
+          <div className="relative h-full" style={{ width: containerWidth }}>
             <div
               className="sticky left-0 z-50 flex items-center justify-center bg-white border-r border-gray-200"
               style={{
@@ -81,11 +85,12 @@ const TimelineHeader = forwardRef<HTMLDivElement, TimelineHeaderProps>(
               {timeSlots.map((slot, index) => (
                 <div
                   key={`header-label-${index}`}
-                  className={`absolute top-0 flex items-end pb-1 ${
+                  className={`absolute top-0 flex items-end justify-start pb-1 ${
                     slot.isHour ? "font-bold" : ""
                   }`}
                   style={{
-                    left: `${slot.position + 4}px`,
+                    left: `${slot.position + 2}px`,
+                    width: `${BASE_SLOT_WIDTH}px`,
                     height: "100%",
                     ...getLabelStyles(slot),
                     zIndex: 2,

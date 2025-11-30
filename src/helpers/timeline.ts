@@ -2,7 +2,7 @@ import { START_HOUR, END_HOUR, SLOT_MINUTES } from "../constants/timeline";
 import { SECTORS, TABLES } from "../data/reservations";
 import { ISODateTime, SectorWithTables, TimeSlot } from "../types/reservation";
 
-export const BASE_SLOT_WIDTH = 60;
+export const BASE_SLOT_WIDTH = 44;
 
 const TIMELINE_START_MINUTES = START_HOUR * 60;
 
@@ -33,6 +33,7 @@ export const buildTimeSlots = () => {
     const mins = minutes % 60;
     const isHour = mins === 0;
     const isHalfHour = mins === 30;
+    const isQuarter = mins === 15 || mins === 45;
 
     let label = "";
     if (isHour) {
@@ -47,6 +48,7 @@ export const buildTimeSlots = () => {
         .padStart(2, "0")}`,
       isHour,
       isHalfHour,
+      isQuarter,
       label,
       position: i * BASE_SLOT_WIDTH,
     });
