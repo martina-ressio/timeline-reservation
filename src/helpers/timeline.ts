@@ -22,7 +22,7 @@ const formatTimeLabel = (isoDate: ISODateTime) => {
   return `${hours}:${minutes}`;
 };
 
-export const buildTimeSlots = () => {
+export const buildTimeSlots = (slotWidth = BASE_SLOT_WIDTH) => {
   const slots: TimeSlot[] = [];
   const totalMinutes = (END_HOUR - START_HOUR) * 60;
   const totalSlots = totalMinutes / SLOT_MINUTES;
@@ -50,7 +50,7 @@ export const buildTimeSlots = () => {
       isHalfHour,
       isQuarter,
       label,
-      position: i * BASE_SLOT_WIDTH,
+      position: i * slotWidth,
     });
   }
 

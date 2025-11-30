@@ -21,11 +21,13 @@ import { useReservationDrag } from "../../hooks/useReservationDrag.ts";
 interface ReservationBlockProps {
   reservation: Reservation;
   isDragging?: boolean;
+  slotWidth?: number;
 }
 
 const ReservationBlock = ({
   reservation,
   isDragging: externalDragging,
+  slotWidth = BASE_SLOT_WIDTH,
 }: ReservationBlockProps) => {
   const blockRef = useRef<HTMLDivElement>(null);
   const [isHovered, setIsHovered] = useState(false);
@@ -47,8 +49,11 @@ const ReservationBlock = ({
     },
   });
 
-  const left = calculateReservationOffset(reservation.startTime);
-  const width = calculateReservationWidth(reservation.durationMinutes);
+  const left = calculateReservationOffset(reservation.startTime, slotWidth);
+  const width = calculateReservationWidth(
+    reservation.durationMinutes,
+    slotWidth,
+  );
   const timeRange = formatReservationTimeRange(
     reservation.startTime,
     reservation.endTime,

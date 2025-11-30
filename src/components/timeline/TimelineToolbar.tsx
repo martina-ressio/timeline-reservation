@@ -1,4 +1,5 @@
-import { ReservationStatus, Sector } from "../../types/reservation";
+import { Priority, ReservationStatus, Sector } from "../../types/reservation";
+import MultiSelectDropdown from "../shared/MultiSelectDropdown";
 
 interface TimelineToolbarProps {
   date: string;
@@ -9,6 +10,9 @@ interface TimelineToolbarProps {
   statuses: ReservationStatus[];
   selectedStatuses: Set<ReservationStatus>;
   onToggleStatus: (status: ReservationStatus) => void;
+  priorities: Priority[];
+  selectedPriorities: Set<Priority>;
+  onTogglePriority: (priority: Priority) => void;
   searchQuery: string;
   onSearchChange: (value: string) => void;
   zoom: number;
@@ -17,9 +21,6 @@ interface TimelineToolbarProps {
   onResetFilters: () => void;
   onCreateReservation: () => void;
 }
-
-const chipBase =
-  "px-3 py-1 rounded-full text-xs font-semibold border transition-colors";
 
 const TimelineToolbar = ({
   date,
@@ -30,6 +31,9 @@ const TimelineToolbar = ({
   statuses,
   selectedStatuses,
   onToggleStatus,
+  priorities,
+  selectedPriorities,
+  onTogglePriority,
   searchQuery,
   onSearchChange,
   zoom,
@@ -38,113 +42,113 @@ const TimelineToolbar = ({
   onResetFilters,
   onCreateReservation,
 }: TimelineToolbarProps) => {
-  return (
-    <div className="mb-2 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
-      <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-        <div className="flex flex-wrap gap-3">
-          <label className="flex items-center gap-2 text-sm text-slate-600">
-            Date
-            <input
-              type="date"
-              value={date}
-              onChange={(e) => onDateChange(e.target.value)}
-              className="rounded-lg border border-slate-200 px-3 py-1.5 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none"
-            />
-          </label>
-          <label className="flex items-center gap-2 text-sm text-slate-600">
-            Search
-            <input
-              type="search"
-              placeholder="Name or phone"
-              value={searchQuery}
-              onChange={(e) => onSearchChange(e.target.value)}
-              className="w-48 rounded-lg border border-slate-200 px-3 py-1.5 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none"
-            />
-          </label>
-          <label className="flex items-center gap-2 text-sm text-slate-600">
-            Zoom
-            <select
-              value={zoom}
-              onChange={(e) => onZoomChange(Number(e.target.value))}
-              className="rounded-lg border border-slate-200 px-3 py-1.5 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none"
-            >
-              {zoomLevels.map((level) => (
-                <option key={level} value={level}>
-                  {level}%
-                </option>
-              ))}
-            </select>
-          </label>
-        </div>
+  const sectorOptions = sectors.map((sector) => ({
+    label: sector.name,
+    value: sector.id,
+  }));
+  const statusOptions = statuses.map((status) => ({
+    label: status,
+    value: status,
+  }));
+  const priorityOptions = priorities.map((priority) => {
+    let label = priority.toLowerCase().replace("_", " ");
+    label = label.replace(/\b\w/g, (char) => char.toUpperCase());
+    return { label, value: priority };
+  });
 
+  return (
+    <div className="mb-2 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm space-y-4">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <label className="flex items-center gap-2 text-sm text-slate-600">
+          <span>Date</span>
+          <input
+            type="date"
+            value={date}
+            onChange={(e) => onDateChange(e.target.value)}
+            className="rounded-xl border border-slate-200 bg-slate-50/80 px-3 py-1.5 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none"
+          />
+        </label>
         <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
             onClick={onResetFilters}
-            className="text-sm font-semibold text-slate-500 hover:text-slate-700"
+            className="rounded-full border border-transparent bg-slate-100 px-4 py-2 text-sm font-semibold text-slate-600 transition-colors hover:border-slate-200"
           >
-            Reset filters
+            Reset
           </button>
           <button
             type="button"
             onClick={onCreateReservation}
-            className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500"
+            className="rounded-full bg-emerald-500 px-4 py-2 text-sm font-semibold text-white shadow-md shadow-emerald-200 transition hover:bg-emerald-400"
           >
             New reservation
           </button>
         </div>
       </div>
 
-      <div className="mt-4 grid gap-3 md:grid-cols-2">
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
-            Sectors
-          </p>
-          <div className="mt-2 flex flex-wrap gap-2">
-            {sectors.map((sector) => {
-              const active = selectedSectors.has(sector.id);
-              return (
-                <button
-                  key={sector.id}
-                  type="button"
-                  onClick={() => onToggleSector(sector.id)}
-                  className={`${chipBase} ${
-                    active
-                      ? "border-indigo-200 bg-indigo-50 text-indigo-700"
-                      : "border-slate-200 text-slate-600 hover:border-slate-300"
-                  }`}
-                >
-                  {sector.name}
-                </button>
-              );
-            })}
+      <div className="flex flex-wrap gap-3 text-sm text-slate-600">
+        <label className="flex items-center gap-2">
+          <span>Search</span>
+          <input
+            type="search"
+            placeholder="Name or phone"
+            value={searchQuery}
+            onChange={(e) => onSearchChange(e.target.value)}
+            className="w-48 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none"
+          />
+        </label>
+        <div className="flex items-center gap-2">
+          <span className="text-sm text-slate-600">Zoom</span>
+          <div className="flex overflow-hidden rounded-xl border border-slate-200 bg-white text-sm text-slate-700 shadow-sm">
+            <button
+              type="button"
+              className="px-3 py-1.5 hover:bg-slate-100"
+              onClick={() =>
+                onZoomChange(
+                  zoomLevels[Math.max(0, zoomLevels.indexOf(zoom) - 1)] ??
+                    zoomLevels[0],
+                )
+              }
+            >
+              −
+            </button>
+            <div className="px-4 py-1.5 text-sm font-semibold">{zoom}%</div>
+            <button
+              type="button"
+              className="px-3 py-1.5 hover:bg-slate-100"
+              onClick={() =>
+                onZoomChange(
+                  zoomLevels[
+                    Math.min(
+                      zoomLevels.length - 1,
+                      zoomLevels.indexOf(zoom) + 1,
+                    )
+                  ] ?? zoomLevels[zoomLevels.length - 1],
+                )
+              }
+            >
+              +
+            </button>
           </div>
         </div>
-
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
-            Status
-          </p>
-          <div className="mt-2 flex flex-wrap gap-2">
-            {statuses.map((status) => {
-              const active = selectedStatuses.has(status);
-              return (
-                <button
-                  key={status}
-                  type="button"
-                  onClick={() => onToggleStatus(status)}
-                  className={`${chipBase} ${
-                    active
-                      ? "border-emerald-200 bg-emerald-50 text-emerald-700"
-                      : "border-slate-200 text-slate-600 hover:border-slate-300"
-                  }`}
-                >
-                  {status}
-                </button>
-              );
-            })}
-          </div>
-        </div>
+        <MultiSelectDropdown
+          label="Sectors"
+          options={sectorOptions}
+          selectedValues={selectedSectors}
+          onToggle={onToggleSector}
+        />
+        <MultiSelectDropdown
+          label="Status"
+          options={statusOptions}
+          selectedValues={selectedStatuses}
+          onToggle={onToggleStatus}
+        />
+        <MultiSelectDropdown
+          label="Priority"
+          options={priorityOptions}
+          selectedValues={selectedPriorities}
+          onToggle={onTogglePriority}
+        />
       </div>
     </div>
   );

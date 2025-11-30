@@ -2,8 +2,6 @@ import { forwardRef } from "react";
 import { TimeSlot } from "../../types/reservation";
 import { HEADER_HEIGHT } from "../../constants/timeline";
 import { getGridLineStyles, getLabelStyles } from "../../styles/timeline";
-import { BASE_SLOT_WIDTH } from "../../helpers/timeline";
-
 interface TimelineHeaderProps {
   currentTimeOffset: number;
   timeSlots: TimeSlot[];
@@ -11,6 +9,7 @@ interface TimelineHeaderProps {
   scrollWidth?: number;
   tableColumnWidth: number;
   onScrollSync?: (scrollLeft: number) => void;
+  slotWidth: number;
 }
 
 const TimelineHeader = forwardRef<HTMLDivElement, TimelineHeaderProps>(
@@ -22,6 +21,7 @@ const TimelineHeader = forwardRef<HTMLDivElement, TimelineHeaderProps>(
       scrollWidth,
       tableColumnWidth,
       onScrollSync,
+      slotWidth,
     } = props;
 
     const containerWidth = scrollWidth ?? timelineWidth;
@@ -90,7 +90,7 @@ const TimelineHeader = forwardRef<HTMLDivElement, TimelineHeaderProps>(
                   }`}
                   style={{
                     left: `${slot.position + 2}px`,
-                    width: `${BASE_SLOT_WIDTH}px`,
+                    width: `${slotWidth}px`,
                     height: "100%",
                     ...getLabelStyles(slot),
                     zIndex: 2,

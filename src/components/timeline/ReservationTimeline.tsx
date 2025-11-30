@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   DndContext,
   DragEndEvent,
@@ -11,7 +11,12 @@ import {
 } from "@dnd-kit/core";
 import TimelineHeader from "./TimelineHeader.tsx";
 import SectorSection from "./SectorSection.tsx";
-import { INITIAL_RESERVATIONS, SECTORS } from "../../data/reservations.ts";
+import TimelineToolbar from "./TimelineToolbar.tsx";
+import {
+  INITIAL_RESERVATIONS,
+  SECTORS,
+  TABLES,
+} from "../../data/reservations.ts";
 
 import {
   TABLE_COLUMN_WIDTH,
@@ -29,41 +34,31 @@ import {
   minutesToISODateTime,
 } from "../../helpers/timeline.ts";
 
-import { Reservation } from "../../types/reservation.ts";
+import {
+  Priority,
+  Reservation,
+  ReservationStatus,
+  Table,
+} from "../../types/reservation.ts";
 import { checkReservationConflict } from "../../helpers/conflicts.ts";
 import DraggingReservation from "./DraggingReservation.tsx";
 
-const reservationsByTable = (() => {
-  const map: Record<string, Reservation[]> = {};
+const STATUS_OPTIONS: ReservationStatus[] = [
+  "PENDING",
+  "CONFIRMED",
+  "SEATED",
+  "FINISHED",
+  "NO_SHOW",
+  "CANCELLED",
+];
 
-  INITIAL_RESERVATIONS.forEach((reservation) => {
-    if (!map[reservation.tableId]) {
-      map[reservation.tableId] = [];
-    }
-    map[reservation.tableId].push(reservation);
-  });
+const ZOOM_LEVELS = [50, 75, 100, 125, 150];
 
-  Object.values(map).forEach((reservations) =>
-    reservations.sort(
-      (a, b) =>
-        new Date(a.startTime).getTime() - new Date(b.startTime).getTime(),
-    ),
-  );
+const DEFAULT_DATE =
+  INITIAL_RESERVATIONS[0]?.startTime.slice(0, 10) ??
+  new Date().toISOString().slice(0, 10);
 
-  return map;
-})();
-
-const earliestReservationOffset = (() => {
-  if (INITIAL_RESERVATIONS.length === 0) return 0;
-  const earliestReservation = INITIAL_RESERVATIONS.reduce(
-    (earliest, current) =>
-      new Date(current.startTime) < new Date(earliest.startTime)
-        ? current
-        : earliest,
-    INITIAL_RESERVATIONS[0],
-  );
-  return calculateReservationOffset(earliestReservation.startTime);
-})();
+const PRIORITY_OPTIONS: Priority[] = ["STANDARD", "VIP", "LARGE_GROUP"];
 
 const ReservationTimeline = () => {
   const headerRef = useRef<HTMLDivElement>(null);
@@ -74,8 +69,19 @@ const ReservationTimeline = () => {
   );
   const [reservations, setReservations] =
     useState<Reservation[]>(INITIAL_RESERVATIONS);
+  const [selectedSectors, setSelectedSectors] = useState<Set<string>>(
+    () => new Set(SECTORS.map((s) => s.id)),
+  );
+  const [selectedStatuses, setSelectedStatuses] = useState<
+    Set<ReservationStatus>
+  >(() => new Set(STATUS_OPTIONS));
+  const [selectedPriorities, setSelectedPriorities] = useState<Set<Priority>>(
+    () => new Set(PRIORITY_OPTIONS),
+  );
+  const [searchQuery, setSearchQuery] = useState("");
+  const [selectedDate, setSelectedDate] = useState(DEFAULT_DATE);
+  const [zoom, setZoom] = useState(100);
   const [activeId, setActiveId] = useState<string | null>(null);
-  const [overId, setOverId] = useState<string | null>(null);
   const [hasConflict, setHasConflict] = useState(false);
   const [dragStartReservation, setDragStartReservation] =
     useState<Reservation | null>(null);
@@ -94,29 +100,93 @@ const ReservationTimeline = () => {
     }),
   );
 
-  const timeSlots = buildTimeSlots();
-  const slotsWidth = timeSlots.length * BASE_SLOT_WIDTH;
+  const slotWidth = (BASE_SLOT_WIDTH * zoom) / 100;
+  const timeSlots = useMemo(() => buildTimeSlots(slotWidth), [slotWidth]);
+  const slotsWidth = timeSlots.length * slotWidth;
   const timelineWidth = TABLE_COLUMN_WIDTH + slotsWidth;
   const scrollableTimelineWidth = timelineWidth + EXTRA_RIGHT_PADDING;
-  const currentTimeOffset = computeCurrentTimeOffset(BASE_SLOT_WIDTH);
-  const sectorsWithTables = buildSectorsWithTables();
+  const currentTimeOffset = computeCurrentTimeOffset(slotWidth);
+  const sectorsWithTables = useMemo(() => buildSectorsWithTables(), []);
+  const tablesById = useMemo(() => {
+    return TABLES.reduce(
+      (acc, table) => {
+        acc[table.id] = table;
+        return acc;
+      },
+      {} as Record<string, Table>,
+    );
+  }, []);
 
-  const updatedReservationsByTable = (() => {
+  const normalizedSearchQuery = searchQuery.trim().toLowerCase();
+
+  const filteredReservations = useMemo(() => {
+    return reservations.filter((reservation) => {
+      const table = tablesById[reservation.tableId];
+      if (!table) return false;
+      if (!selectedSectors.has(table.sectorId)) return false;
+      if (!selectedStatuses.has(reservation.status)) return false;
+      if (!selectedPriorities.has(reservation.priority)) return false;
+      if (selectedDate) {
+        const reservationDate = reservation.startTime.slice(0, 10);
+        if (reservationDate !== selectedDate) {
+          return false;
+        }
+      }
+
+      if (normalizedSearchQuery) {
+        const combinedFields = `${reservation.customer.name} ${
+          reservation.customer.phone ?? ""
+        }`.toLowerCase();
+        if (!combinedFields.includes(normalizedSearchQuery)) {
+          return false;
+        }
+      }
+
+      return true;
+    });
+  }, [
+    reservations,
+    tablesById,
+    selectedSectors,
+    selectedStatuses,
+    selectedPriorities,
+    selectedDate,
+    normalizedSearchQuery,
+  ]);
+
+  const filteredReservationsByTable = useMemo(() => {
     const map: Record<string, Reservation[]> = {};
-    reservations.forEach((reservation) => {
+    filteredReservations.forEach((reservation) => {
       if (!map[reservation.tableId]) {
         map[reservation.tableId] = [];
       }
       map[reservation.tableId].push(reservation);
     });
-    Object.values(map).forEach((res) =>
-      res.sort(
+    Object.values(map).forEach((entries) =>
+      entries.sort(
         (a, b) =>
           new Date(a.startTime).getTime() - new Date(b.startTime).getTime(),
       ),
     );
     return map;
-  })();
+  }, [filteredReservations]);
+
+  const visibleSectors = useMemo(
+    () => sectorsWithTables.filter((sector) => selectedSectors.has(sector.id)),
+    [sectorsWithTables, selectedSectors],
+  );
+
+  const earliestReservationOffset = useMemo(() => {
+    if (filteredReservations.length === 0) return 0;
+    const earliestReservation = filteredReservations.reduce(
+      (earliest, curr) =>
+        new Date(curr.startTime) < new Date(earliest.startTime)
+          ? curr
+          : earliest,
+      filteredReservations[0],
+    );
+    return calculateReservationOffset(earliestReservation.startTime, slotWidth);
+  }, [filteredReservations, slotWidth]);
 
   const toggleSector = (sectorId: string) => {
     setExpandedSectors((prev) => {
@@ -134,6 +204,69 @@ const ReservationTimeline = () => {
     return expandedSectors.has(sectorId);
   };
 
+  const handleFilterSectorToggle = (sectorId: string) => {
+    setSelectedSectors((prev) => {
+      const next = new Set(prev);
+      if (next.has(sectorId)) {
+        next.delete(sectorId);
+      } else {
+        next.add(sectorId);
+      }
+      return next;
+    });
+  };
+
+  const handleStatusToggle = (status: ReservationStatus) => {
+    setSelectedStatuses((prev) => {
+      const next = new Set(prev);
+      if (next.has(status)) {
+        next.delete(status);
+      } else {
+        next.add(status);
+      }
+      return next;
+    });
+  };
+
+  const handlePriorityToggle = (priority: Priority) => {
+    setSelectedPriorities((prev) => {
+      const next = new Set(prev);
+      if (next.has(priority)) {
+        next.delete(priority);
+      } else {
+        next.add(priority);
+      }
+      return next;
+    });
+  };
+
+  const handleResetFilters = () => {
+    setSelectedSectors(new Set(SECTORS.map((s) => s.id)));
+    setSelectedStatuses(new Set(STATUS_OPTIONS));
+    setSelectedPriorities(new Set(PRIORITY_OPTIONS));
+    setSearchQuery("");
+    setSelectedDate(DEFAULT_DATE);
+    setZoom(100);
+  };
+
+  const handleCreateReservation = () => {};
+
+  const hasVisibleSectors = visibleSectors.length > 0;
+  const hasReservationsToShow = filteredReservations.length > 0;
+  const shouldRenderTimeline = hasVisibleSectors && hasReservationsToShow;
+
+  let emptyStateTitle = "";
+  let emptyStateSubtitle = "";
+
+  if (!hasVisibleSectors) {
+    emptyStateTitle = "Select at least one sector to display tables.";
+    emptyStateSubtitle =
+      "Use the sector filter above to bring tables into view.";
+  } else if (!hasReservationsToShow) {
+    emptyStateTitle = "No reservations match your filters.";
+    emptyStateSubtitle = "Try adjusting your filters or resetting them.";
+  }
+
   const handleContentScroll = (e: React.UIEvent<HTMLDivElement>) => {
     if (headerRef.current) {
       headerRef.current.scrollLeft = e.currentTarget.scrollLeft;
@@ -148,7 +281,6 @@ const ReservationTimeline = () => {
 
   const handleDragOver = (event: DragOverEvent) => {
     const { over, active, delta } = event;
-    setOverId((over?.id as string) || null);
 
     if (!over || !active) {
       setHasConflict(false);
@@ -174,8 +306,8 @@ const ReservationTimeline = () => {
       return;
     }
 
-    const snappedDeltaX = snapToGrid(delta.x);
-    const minutesDelta = pixelToMinutes(snappedDeltaX);
+    const snappedDeltaX = snapToGrid(delta.x, slotWidth);
+    const minutesDelta = pixelToMinutes(snappedDeltaX, slotWidth);
 
     const dragStartDate = new Date(dragStartReservation.startTime);
     const dragStartHours = dragStartDate.getHours();
@@ -216,7 +348,6 @@ const ReservationTimeline = () => {
     const { active, over, delta } = event;
 
     setActiveId(null);
-    setOverId(null);
     setHasConflict(false);
     setDragStartReservation(null);
 
@@ -236,8 +367,8 @@ const ReservationTimeline = () => {
 
     if (!targetTableId) return;
 
-    const snappedDeltaX = snapToGrid(delta.x);
-    const minutesDelta = pixelToMinutes(snappedDeltaX);
+    const snappedDeltaX = snapToGrid(delta.x, slotWidth);
+    const minutesDelta = pixelToMinutes(snappedDeltaX, slotWidth);
 
     const dragStartDate = new Date(draggedReservation.startTime);
     const dragStartHours = dragStartDate.getHours();
@@ -281,21 +412,18 @@ const ReservationTimeline = () => {
   };
 
   useEffect(() => {
-    if (hasInitializedScroll.current) return;
+    if (!shouldRenderTimeline) return;
     if (!headerRef.current || !contentRef.current) return;
-
     const targetOffset =
       currentTimeOffset > 0 ? currentTimeOffset : earliestReservationOffset;
 
     if (targetOffset < 0) {
-      hasInitializedScroll.current = true;
       return;
     }
 
     headerRef.current.scrollLeft = targetOffset;
     contentRef.current.scrollLeft = targetOffset;
-    hasInitializedScroll.current = true;
-  }, [currentTimeOffset, earliestReservationOffset]);
+  }, [currentTimeOffset, earliestReservationOffset, shouldRenderTimeline]);
 
   const activeReservation = activeId
     ? reservations.find((r) => r.id === activeId)
@@ -313,53 +441,91 @@ const ReservationTimeline = () => {
       onDragEnd={handleDragEnd}
     >
       <div className="flex flex-col bg-slate-50 text-slate-900 w-full h-screen">
-        <TimelineHeader
-          ref={headerRef}
-          currentTimeOffset={currentTimeOffset}
-          timeSlots={timeSlots}
-          timelineWidth={timelineWidth}
-          scrollWidth={scrollableTimelineWidth}
-          tableColumnWidth={TABLE_COLUMN_WIDTH}
-          onScrollSync={handleHeaderScrollSync}
-        />
+        <div className="mb-4">
+          <TimelineToolbar
+            date={selectedDate}
+            onDateChange={setSelectedDate}
+            sectors={SECTORS}
+            selectedSectors={selectedSectors}
+            onToggleSector={handleFilterSectorToggle}
+            statuses={STATUS_OPTIONS}
+            selectedStatuses={selectedStatuses}
+            onToggleStatus={handleStatusToggle}
+            priorities={PRIORITY_OPTIONS}
+            selectedPriorities={selectedPriorities}
+            onTogglePriority={handlePriorityToggle}
+            searchQuery={searchQuery}
+            onSearchChange={setSearchQuery}
+            zoom={zoom}
+            zoomLevels={ZOOM_LEVELS}
+            onZoomChange={setZoom}
+            onResetFilters={handleResetFilters}
+            onCreateReservation={handleCreateReservation}
+          />
+        </div>
 
-        <div
-          ref={contentRef}
-          className="relative bg-white overflow-x-auto overflow-y-auto border-b border-slate-200 flex-1"
-          onScroll={handleContentScroll}
-          style={{ scrollbarWidth: "thin" }}
-        >
-          <div
-            className="relative"
-            style={{
-              width: scrollableTimelineWidth,
-              paddingRight: EXTRA_RIGHT_PADDING,
-            }}
-          >
-            {currentTimeOffset > 0 && (
-              <div
-                className="pointer-events-none absolute top-0 bottom-0 bg-red-500"
-                style={{
-                  left: TABLE_COLUMN_WIDTH + currentTimeOffset,
-                  width: "2px",
-                  zIndex: 15,
-                }}
-              />
-            )}
-
-            {sectorsWithTables.map((sector) => (
-              <SectorSection
-                key={sector.id}
-                sector={sector}
-                expanded={isExpanded(sector.id)}
-                onToggle={toggleSector}
-                slotsWidth={slotsWidth}
-                tableColumnWidth={TABLE_COLUMN_WIDTH}
+        <div className="flex flex-col flex-1 min-h-0 w-full">
+          {shouldRenderTimeline ? (
+            <>
+              <TimelineHeader
+                ref={headerRef}
+                currentTimeOffset={currentTimeOffset}
                 timeSlots={timeSlots}
-                reservationsByTable={updatedReservationsByTable}
+                timelineWidth={timelineWidth}
+                scrollWidth={scrollableTimelineWidth}
+                tableColumnWidth={TABLE_COLUMN_WIDTH}
+                onScrollSync={handleHeaderScrollSync}
+                slotWidth={slotWidth}
               />
-            ))}
-          </div>
+
+              <div
+                ref={contentRef}
+                className="relative bg-white overflow-x-auto overflow-y-auto border-b border-slate-200 flex-1"
+                onScroll={handleContentScroll}
+                style={{ scrollbarWidth: "thin" }}
+              >
+                <div
+                  className="relative"
+                  style={{
+                    width: scrollableTimelineWidth,
+                    paddingRight: EXTRA_RIGHT_PADDING,
+                  }}
+                >
+                  {currentTimeOffset > 0 && (
+                    <div
+                      className="pointer-events-none absolute top-0 bottom-0 bg-red-500"
+                      style={{
+                        left: TABLE_COLUMN_WIDTH + currentTimeOffset,
+                        width: "2px",
+                        zIndex: 15,
+                      }}
+                    />
+                  )}
+
+                  {visibleSectors.map((sector) => (
+                    <SectorSection
+                      key={sector.id}
+                      sector={sector}
+                      expanded={isExpanded(sector.id)}
+                      onToggle={toggleSector}
+                      slotsWidth={slotsWidth}
+                      tableColumnWidth={TABLE_COLUMN_WIDTH}
+                      timeSlots={timeSlots}
+                      reservationsByTable={filteredReservationsByTable}
+                      slotWidth={slotWidth}
+                    />
+                  ))}
+                </div>
+              </div>
+            </>
+          ) : (
+            <div className="flex flex-1 items-center justify-center rounded-2xl border border-dashed border-slate-200 bg-white/70 px-8 text-center">
+              <div className="space-y-2 text-slate-600">
+                <p className="text-base font-semibold">{emptyStateTitle}</p>
+                <p className="text-sm text-slate-500">{emptyStateSubtitle}</p>
+              </div>
+            </div>
+          )}
         </div>
       </div>
 
@@ -368,6 +534,7 @@ const ReservationTimeline = () => {
           <DraggingReservation
             reservation={activeReservation}
             hasConflict={hasConflict}
+            slotWidth={slotWidth}
           />
         ) : null}
       </DragOverlay>

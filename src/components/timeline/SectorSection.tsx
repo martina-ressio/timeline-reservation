@@ -16,6 +16,7 @@ interface SectorSectionProps {
   tableColumnWidth: number;
   timeSlots: TimeSlot[];
   reservationsByTable: Record<string, Reservation[]>;
+  slotWidth: number;
 }
 
 const SectorSection = ({
@@ -26,6 +27,7 @@ const SectorSection = ({
   tableColumnWidth,
   timeSlots,
   reservationsByTable,
+  slotWidth,
 }: SectorSectionProps) => {
   const handleSectorToggle = () => {
     onToggle(sector.id);
@@ -77,6 +79,7 @@ const SectorSection = ({
                 tableColumnWidth={tableColumnWidth}
                 slotsWidth={slotsWidth}
                 timeSlots={timeSlots}
+                slotWidth={slotWidth}
               />
             );
           })}
@@ -93,6 +96,7 @@ const TableRow = ({
   tableColumnWidth,
   slotsWidth,
   timeSlots,
+  slotWidth,
 }: {
   table: any;
   reservations: Reservation[];
@@ -100,6 +104,7 @@ const TableRow = ({
   tableColumnWidth: number;
   slotsWidth: number;
   timeSlots: TimeSlot[];
+  slotWidth: number;
 }) => {
   const { setNodeRef, isOver } = useTableDrop(table.id);
 
@@ -159,6 +164,7 @@ const TableRow = ({
               <ReservationBlock
                 key={reservation.id}
                 reservation={reservation}
+                slotWidth={slotWidth}
               />
             ))}
           </div>

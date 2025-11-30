@@ -13,13 +13,18 @@ import Badge from "../shared/Badge";
 interface DraggingReservationProps {
   reservation: Reservation;
   hasConflict?: boolean;
+  slotWidth: number;
 }
 
 const DraggingReservation = ({
   reservation,
   hasConflict = false,
+  slotWidth,
 }: DraggingReservationProps) => {
-  const width = calculateReservationWidth(reservation.durationMinutes);
+  const width = calculateReservationWidth(
+    reservation.durationMinutes,
+    slotWidth,
+  );
   const timeRange = formatReservationTimeRange(
     reservation.startTime,
     reservation.endTime,
