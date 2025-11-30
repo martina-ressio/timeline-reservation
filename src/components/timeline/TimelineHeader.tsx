@@ -1,5 +1,7 @@
 import { forwardRef } from "react";
 import { TimeSlot } from "../../types/reservation";
+import { HEADER_HEIGHT } from "../../constants/timeline";
+import { getGridLineStyles, getLabelStyles } from "../../styles/timeline";
 
 interface TimelineHeaderProps {
   currentTimeOffset: number;
@@ -7,19 +9,7 @@ interface TimelineHeaderProps {
   timelineWidth: number;
   tableColumnWidth: number;
   onScrollSync?: (scrollLeft: number) => void;
-  theme: "light" | "dark";
 }
-
-const getGridLineStyles = (slot: TimeSlot) => {
-  if (slot.isHour) return { width: "1px", backgroundColor: "#D1D5DB" };
-  if (slot.isHalfHour) return { width: "1px", backgroundColor: "#E5E7EB" };
-  return { width: "1px", backgroundColor: "#F3F4F6" };
-};
-
-const getLabelStyles = (slot: TimeSlot) => ({
-  fontSize: slot.isHour ? "12px" : "10px",
-  color: slot.isHour ? "#000000" : "#6B7280",
-});
 
 const TimelineHeader = forwardRef<HTMLDivElement, TimelineHeaderProps>(
   (props, ref) => {
@@ -29,31 +19,22 @@ const TimelineHeader = forwardRef<HTMLDivElement, TimelineHeaderProps>(
       timelineWidth,
       tableColumnWidth,
       onScrollSync,
-      theme,
     } = props;
 
     const slotsWidth = timelineWidth - tableColumnWidth;
-    const isDark = theme === "dark";
 
     const handleHeaderScroll = (e: React.UIEvent<HTMLDivElement>) => {
       const scrollLeft = e.currentTarget.scrollLeft;
       onScrollSync?.(scrollLeft);
     };
 
-    const containerClass = isDark
-      ? "sticky top-0 z-30 bg-slate-900"
-      : "sticky top-0 z-30 bg-white";
-
-    const tableHeaderClass = isDark
-      ? "sticky left-0 z-30 flex items-center justify-center bg-slate-900 border-r border-slate-700"
-      : "sticky left-0 z-30 flex items-center justify-center bg-white border-r border-gray-200";
-
     return (
-      <div className={containerClass}>
+      <div className="sticky top-0 z-30 bg-white">
         <div
           ref={ref}
-          className="relative h-[50px] overflow-x-auto overflow-y-hidden no-scrollbar"
+          className="relative overflow-x-auto overflow-y-hidden no-scrollbar"
           style={{
+            height: `${HEADER_HEIGHT}px`,
             scrollbarWidth: "none",
             msOverflowStyle: "none",
           }}
@@ -61,7 +42,7 @@ const TimelineHeader = forwardRef<HTMLDivElement, TimelineHeaderProps>(
         >
           <div className="relative h-full" style={{ width: timelineWidth }}>
             <div
-              className={tableHeaderClass}
+              className="sticky left-0 z-50 flex items-center justify-center bg-white border-r border-gray-200"
               style={{
                 width: tableColumnWidth,
                 minWidth: tableColumnWidth,
@@ -117,10 +98,11 @@ const TimelineHeader = forwardRef<HTMLDivElement, TimelineHeaderProps>(
 
               {currentTimeOffset > 0 && (
                 <div
-                  className="absolute top-0 bottom-0 bg-red-500 pointer-events-none z-10"
+                  className="absolute top-0 bottom-0 bg-red-500 pointer-events-none"
                   style={{
                     left: `${currentTimeOffset}px`,
-                    width: "3px",
+                    width: "2px",
+                    zIndex: 10,
                   }}
                 />
               )}

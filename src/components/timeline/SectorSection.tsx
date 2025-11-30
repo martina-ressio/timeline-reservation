@@ -1,5 +1,11 @@
 import { ROW_HEIGHT } from "../../constants/timeline";
-import { SectorWithTables, TimeSlot } from "../../types/reservation";
+import { getGridLineStyles } from "../../styles/timeline";
+import ReservationBlock from "./ReservationBlock.tsx";
+import {
+  Reservation,
+  SectorWithTables,
+  TimeSlot,
+} from "../../types/reservation";
 
 interface SectorSectionProps {
   sector: SectorWithTables;
@@ -8,7 +14,7 @@ interface SectorSectionProps {
   slotsWidth: number;
   tableColumnWidth: number;
   timeSlots: TimeSlot[];
-  currentTimeOffset: number;
+  reservationsByTable: Record<string, Reservation[]>;
 }
 
 const SectorSection = ({
@@ -18,14 +24,14 @@ const SectorSection = ({
   slotsWidth,
   tableColumnWidth,
   timeSlots,
-  currentTimeOffset,
+  reservationsByTable,
 }: SectorSectionProps) => {
   const handleSectorToggle = () => {
     onToggle(sector.id);
   };
 
   return (
-    <div className="border-b border-slate-200 bg-white">
+    <div className="border-b border-slate-200 bg-white relative">
       <div
         className="relative flex h-10 group cursor-pointer"
         onClick={handleSectorToggle}
@@ -59,74 +65,78 @@ const SectorSection = ({
 
       {expanded && (
         <div>
-          {sector.tables.map((table) => (
-            <div
-              key={table.id}
-              className="relative"
-              style={{ height: `${ROW_HEIGHT}px` }}
-            >
-              <div className="flex h-full relative z-10">
-                <div
-                  className="sticky left-0 z-20 flex items-center px-3 border-r bg-white border-slate-100 border-b border-slate-100"
-                  style={{
-                    minWidth: tableColumnWidth,
-                    maxWidth: tableColumnWidth,
-                  }}
-                >
-                  <div className="flex flex-col">
-                    <span className="font-medium text-xs sm:text-sm">
-                      {table.name}
-                    </span>
-                    <span className="text-[11px] text-slate-500">
-                      {table.capacity.min}-{table.capacity.max} pax
-                    </span>
+          {sector.tables.map((table) => {
+            const reservations = reservationsByTable[table.id] ?? [];
+            return (
+              <div
+                key={table.id}
+                className="relative"
+                style={{ height: `${ROW_HEIGHT}px` }}
+              >
+                <div className="flex h-full relative">
+                  <div
+                    className="sticky left-0 z-50 flex items-center px-3 border-r bg-white border-slate-100 border-b border-slate-100"
+                    style={{
+                      minWidth: tableColumnWidth,
+                      maxWidth: tableColumnWidth,
+                    }}
+                  >
+                    <div className="flex flex-col">
+                      <span className="font-medium text-xs sm:text-sm">
+                        {table.name}
+                      </span>
+                      <span className="text-[11px] text-slate-500">
+                        {table.capacity.min}-{table.capacity.max} people
+                      </span>
+                    </div>
+                  </div>
+
+                  <div
+                    className="relative h-full bg-white border-b border-slate-100 overflow-hidden"
+                    style={{ width: slotsWidth }}
+                  >
+                    <div className="absolute inset-0 pointer-events-none">
+                      {timeSlots.map((slot, index) => {
+                        const isFirst = index === 0;
+                        const isLast = index === timeSlots.length - 1;
+                        if (isFirst || isLast) return null;
+
+                        const getGridLineStyles = () => {
+                          if (slot.isHour)
+                            return { width: "1px", backgroundColor: "#94A3B8" };
+                          if (slot.isHalfHour)
+                            return { width: "1px", backgroundColor: "#CBD5F5" };
+                          return { width: "1px", backgroundColor: "#E2E8F0" };
+                        };
+
+                        return (
+                          <div
+                            key={`grid-${sector.id}-${table.id}-${index}`}
+                            className="absolute pointer-events-none"
+                            style={{
+                              left: `${slot.position}px`,
+                              top: "-1px",
+                              bottom: "-1px",
+                              ...getGridLineStyles(),
+                            }}
+                          />
+                        );
+                      })}
+                    </div>
+
+                    <div className="absolute inset-x-0 top-1.5 bottom-1.5 z-10">
+                      {reservations.map((reservation) => (
+                        <ReservationBlock
+                          key={reservation.id}
+                          reservation={reservation}
+                        />
+                      ))}
+                    </div>
                   </div>
                 </div>
-
-                <div
-                  className="relative h-full bg-white border-b border-slate-100"
-                  style={{ width: slotsWidth }}
-                >
-                  {timeSlots.map((slot, index) => {
-                    const isFirst = index === 0;
-                    const isLast = index === timeSlots.length - 1;
-                    if (isFirst || isLast) return null;
-
-                    const getGridLineStyles = () => {
-                      if (slot.isHour)
-                        return { width: "1px", backgroundColor: "#D1D5DB" };
-                      if (slot.isHalfHour)
-                        return { width: "1px", backgroundColor: "#E5E7EB" };
-                      return { width: "1px", backgroundColor: "#F3F4F6" };
-                    };
-
-                    return (
-                      <div
-                        key={`grid-${table.id}-${index}`}
-                        className="absolute top-0 bottom-0"
-                        style={{
-                          left: `${slot.position}px`,
-                          ...getGridLineStyles(),
-                          zIndex: 1,
-                        }}
-                      />
-                    );
-                  })}
-
-                  {currentTimeOffset > 0 && (
-                    <div
-                      className="absolute top-0 bottom-0 bg-red-500 pointer-events-none"
-                      style={{
-                        left: `${currentTimeOffset}px`,
-                        width: "3px",
-                        zIndex: 5,
-                      }}
-                    />
-                  )}
-                </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       )}
     </div>
