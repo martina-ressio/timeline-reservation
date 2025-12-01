@@ -57,18 +57,20 @@ describe("ReservationTimeline filters", () => {
   test("shows sector empty state when all sectors are deselected", async () => {
     render(<ReservationTimeline />);
 
-    await screen.findByText("John Doe");
+    await screen.findByText("Sample Guest 1");
 
     const sectorButton = screen.getByRole("button", { name: /Sectors/i });
     fireEvent.click(sectorButton);
 
-    const mainHallCheckbox = screen.getByRole("checkbox", {
-      name: /Main Hall/i,
+    const mainRoomCheckbox = await screen.findByRole("checkbox", {
+      name: /Main Room/i,
     });
-    const terraceCheckbox = screen.getByRole("checkbox", { name: /Terrace/i });
+    const terraceCheckbox = await screen.findByRole("checkbox", {
+      name: /Terrace/i,
+    });
 
-    if ((mainHallCheckbox as HTMLInputElement).checked) {
-      fireEvent.click(mainHallCheckbox);
+    if ((mainRoomCheckbox as HTMLInputElement).checked) {
+      fireEvent.click(mainRoomCheckbox);
     }
     if ((terraceCheckbox as HTMLInputElement).checked) {
       fireEvent.click(terraceCheckbox);
@@ -84,7 +86,7 @@ describe("ReservationTimeline filters", () => {
   test("shows no-results empty state when filters match nothing", async () => {
     render(<ReservationTimeline />);
 
-    await screen.findByText("John Doe");
+    await screen.findByText("Sample Guest 1");
 
     const searchInput = screen.getByPlaceholderText("Name or phone");
     fireEvent.change(searchInput, { target: { value: "No Match" } });

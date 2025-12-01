@@ -145,14 +145,14 @@ export const TABLES: Table[] = [
     id: "T19",
     sectorId: "S2",
     name: "Table 19",
-    capacity: { min: 4, max: 8 },
+    capacity: { min: 6, max: 8 },
     sortOrder: 5,
   },
   {
     id: "T20",
     sectorId: "S2",
     name: "Table 20",
-    capacity: { min: 4, max: 8 },
+    capacity: { min: 6, max: 8 },
     sortOrder: 6,
   },
 ];

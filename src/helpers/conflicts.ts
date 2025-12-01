@@ -1,6 +1,37 @@
 import { START_HOUR, END_HOUR } from "../constants/timeline";
 import { Reservation, Table, UUID } from "../types/reservation";
 
+const MINUTE_IN_MS = 60_000;
+
+const getReservationBounds = (reservation: Reservation) => {
+  const startDate = new Date(reservation.startTime);
+  const startMs = startDate.getTime();
+
+  const hasDuration =
+    typeof reservation.durationMinutes === "number" &&
+    reservation.durationMinutes > 0;
+
+  if (!Number.isNaN(startMs) && hasDuration) {
+    const endMs = startMs + reservation.durationMinutes * MINUTE_IN_MS;
+    return {
+      startMs,
+      endMs,
+      endDate: new Date(endMs),
+    };
+  }
+
+  const fallbackEnd = new Date(reservation.endTime);
+
+  return {
+    startMs,
+    endMs: fallbackEnd.getTime(),
+    endDate: fallbackEnd,
+  };
+};
+
+const minutesFromDate = (date: Date) =>
+  date.getHours() * 60 + date.getMinutes();
+
 export type ConflictReason =
   | "overlap"
   | "capacity_exceeded"
@@ -19,15 +50,15 @@ export const checkReservationConflict = (
 ): ConflictCheck => {
   const conflicts: UUID[] = [];
 
-  const startTime = new Date(reservation.startTime).getTime();
-  const endTime = new Date(reservation.endTime).getTime();
+  const { startMs: startTime, endMs: endTime } =
+    getReservationBounds(reservation);
 
   for (const other of allReservations) {
     if (other.id === excludeId || other.id === reservation.id) continue;
     if (other.tableId !== reservation.tableId) continue;
 
-    const otherStart = new Date(other.startTime).getTime();
-    const otherEnd = new Date(other.endTime).getTime();
+    const { startMs: otherStart, endMs: otherEnd } =
+      getReservationBounds(other);
 
     const overlaps = startTime < otherEnd && endTime > otherStart;
 
@@ -103,17 +134,17 @@ export const evaluateReservationConflicts = (
       const current = sorted[i];
       const currentEntry = ensureEntry(result, current.id);
       const table = tablesById[current.tableId];
+      const currentBounds = getReservationBounds(current);
+      const currentStart = currentBounds.startMs;
+      const currentEnd = currentBounds.endMs;
       if (table) {
-        if (
-          current.partySize < table.capacity.min ||
-          current.partySize > table.capacity.max
-        ) {
+        if (current.partySize > table.capacity.max) {
           addReason(result, current.id, "capacity_exceeded");
         }
       }
 
       const startMinutes = minutesFromISO(current.startTime);
-      const endMinutes = minutesFromISO(current.endTime);
+      const endMinutes = minutesFromDate(currentBounds.endDate);
       const serviceStart = START_HOUR * 60;
       const serviceEnd = END_HOUR * 60;
 
@@ -123,10 +154,9 @@ export const evaluateReservationConflicts = (
 
       for (let j = i + 1; j < sorted.length; j++) {
         const next = sorted[j];
-        const currentStart = new Date(current.startTime).getTime();
-        const currentEnd = new Date(current.endTime).getTime();
-        const nextStart = new Date(next.startTime).getTime();
-        const nextEnd = new Date(next.endTime).getTime();
+        const nextBounds = getReservationBounds(next);
+        const nextStart = nextBounds.startMs;
+        const nextEnd = nextBounds.endMs;
 
         const overlaps = currentStart < nextEnd && currentEnd > nextStart;
 

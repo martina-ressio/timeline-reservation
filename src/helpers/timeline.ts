@@ -6,7 +6,7 @@ export const BASE_SLOT_WIDTH = 44;
 
 const TIMELINE_START_MINUTES = START_HOUR * 60;
 
-const getMinutesIntoTimeline = (isoDate: ISODateTime) => {
+export const getMinutesIntoTimeline = (isoDate: ISODateTime) => {
   const timestamp = new Date(isoDate);
   const hours = timestamp.getHours();
   const minutes = timestamp.getMinutes();
@@ -87,7 +87,7 @@ export const calculateReservationWidth = (
   slotWidth = BASE_SLOT_WIDTH,
 ) => {
   const slots = durationMinutes / SLOT_MINUTES;
-  return slots * slotWidth;
+  return Math.max(0, slots * slotWidth);
 };
 
 export const formatReservationTimeRange = (

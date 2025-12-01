@@ -2,6 +2,8 @@
 
 Single-day reservation board for restaurants. You get a drag-enabled timeline (11:00–00:00, 15‑minute slots), basic filtering, and conflict validation. There is no backend, reporting, or autoscheduling logic here—data is in-memory.
 
+![Reservation timeline preview](docs/timeline.png)
+
 ## Stack
 - React 18 + TypeScript + Vite (plain SPA, no routing)
 - Zustand for reservation state + undo/redo history

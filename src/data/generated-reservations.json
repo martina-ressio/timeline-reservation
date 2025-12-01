@@ -1,2 +1,3618 @@
 [
+  {
+    "id": "RES_GEN_1",
+    "tableId": "T1",
+    "customer": {
+      "name": "Guest 1",
+      "phone": "+1-555-0101",
+      "email": "guest1@example.com"
+    },
+    "partySize": 2,
+    "startTime": "2025-12-01T11:15:00Z",
+    "endTime": "2025-12-01T13:45:00Z",
+    "durationMinutes": 150,
+    "status": "CONFIRMED",
+    "priority": "STANDARD",
+    "source": "phone",
+    "createdAt": "2025-12-01T11:15:00Z",
+    "updatedAt": "2025-12-01T13:45:00Z"
+  },
+  {
+    "id": "RES_GEN_2",
+    "tableId": "T1",
+    "customer": {
+      "name": "Guest 2",
+      "phone": "+1-555-0102",
+      "email": "guest2@example.com"
+    },
+    "partySize": 2,
+    "startTime": "2025-12-01T14:30:00Z",
+    "endTime": "2025-12-01T16:15:00Z",
+    "durationMinutes": 105,
+    "status": "CONFIRMED",
+    "priority": "STANDARD",
+    "source": "app",
+    "createdAt": "2025-12-01T14:30:00Z",
+    "updatedAt": "2025-12-01T16:15:00Z"
+  },
+  {
+    "id": "RES_GEN_3",
+    "tableId": "T1",
+    "customer": {
+      "name": "Guest 3",
+      "phone": "+1-555-0103",
+      "email": "guest3@example.com"
+    },
+    "partySize": 2,
+    "startTime": "2025-12-01T16:45:00Z",
+    "endTime": "2025-12-01T20:00:00Z",
+    "durationMinutes": 195,
+    "status": "FINISHED",
+    "priority": "VIP",
+    "source": "app",
+    "createdAt": "2025-12-01T16:45:00Z",
+    "updatedAt": "2025-12-01T20:00:00Z"
+  },
+  {
+    "id": "RES_GEN_4",
+    "tableId": "T1",
+    "customer": {
+      "name": "Guest 4",
+      "phone": "+1-555-0104",
+      "email": "guest4@example.com"
+    },
+    "partySize": 2,
+    "startTime": "2025-12-01T20:15:00Z",
+    "endTime": "2025-12-01T23:45:00Z",
+    "durationMinutes": 210,
+    "status": "CONFIRMED",
+    "priority": "VIP",
+    "notes": "Generated for stress testing",
+    "source": "web",
+    "createdAt": "2025-12-01T20:15:00Z",
+    "updatedAt": "2025-12-01T23:45:00Z"
+  },
+  {
+    "id": "RES_GEN_5",
+    "tableId": "T2",
+    "customer": {
+      "name": "Guest 5",
+      "phone": "+1-555-0105",
+      "email": "guest5@example.com"
+    },
+    "partySize": 2,
+    "startTime": "2025-12-01T11:00:00Z",
+    "endTime": "2025-12-01T15:00:00Z",
+    "durationMinutes": 240,
+    "status": "CONFIRMED",
+    "priority": "STANDARD",
+    "source": "phone",
+    "createdAt": "2025-12-01T11:00:00Z",
+    "updatedAt": "2025-12-01T15:00:00Z"
+  },
+  {
+    "id": "RES_GEN_6",
+    "tableId": "T2",
+    "customer": {
+      "name": "Guest 6",
+      "phone": "+1-555-0106",
+      "email": "guest6@example.com"
+    },
+    "partySize": 2,
+    "startTime": "2025-12-01T15:30:00Z",
+    "endTime": "2025-12-01T19:30:00Z",
+    "durationMinutes": 240,
+    "status": "PENDING",
+    "priority": "VIP",
+    "source": "walkin",
+    "createdAt": "2025-12-01T15:30:00Z",
+    "updatedAt": "2025-12-01T19:30:00Z"
+  },
+  {
+    "id": "RES_GEN_7",
+    "tableId": "T2",
+    "customer": {
+      "name": "Guest 7",
+      "phone": "+1-555-0107",
+      "email": "guest7@example.com"
+    },
+    "partySize": 2,
+    "startTime": "2025-12-01T20:00:00Z",
+    "endTime": "2025-12-01T21:45:00Z",
+    "durationMinutes": 105,
+    "status": "SEATED",
+    "priority": "STANDARD",
+    "source": "web",
+    "createdAt": "2025-12-01T20:00:00Z",
+    "updatedAt": "2025-12-01T21:45:00Z"
+  },
+  {
+    "id": "RES_GEN_8",
+    "tableId": "T3",
+    "customer": {
+      "name": "Guest 8",
+      "phone": "+1-555-0108",
+      "email": "guest8@example.com"
+    },
+    "partySize": 4,
+    "startTime": "2025-12-01T11:15:00Z",
+    "endTime": "2025-12-01T13:45:00Z",
+    "durationMinutes": 150,
+    "status": "CONFIRMED",
+    "priority": "VIP",
+    "source": "walkin",
+    "createdAt": "2025-12-01T11:15:00Z",
+    "updatedAt": "2025-12-01T13:45:00Z"
+  },
+  {
+    "id": "RES_GEN_9",
+    "tableId": "T3",
+    "customer": {
+      "name": "Guest 9",
+      "phone": "+1-555-0109",
+      "email": "guest9@example.com"
+    },
+    "partySize": 2,
+    "startTime": "2025-12-01T14:30:00Z",
+    "endTime": "2025-12-01T17:30:00Z",
+    "durationMinutes": 180,
+    "status": "FINISHED",
+    "priority": "STANDARD",
+    "source": "app",
+    "createdAt": "2025-12-01T14:30:00Z",
+    "updatedAt": "2025-12-01T17:30:00Z"
+  },
+  {
+    "id": "RES_GEN_10",
+    "tableId": "T3",
+    "customer": {
+      "name": "Guest 10",
+      "phone": "+1-555-0110",
+      "email": "guest10@example.com"
+    },
+    "partySize": 4,
+    "startTime": "2025-12-01T17:45:00Z",
+    "endTime": "2025-12-01T21:15:00Z",
+    "durationMinutes": 210,
+    "status": "CONFIRMED",
+    "priority": "VIP",
+    "source": "phone",
+    "createdAt": "2025-12-01T17:45:00Z",
+    "updatedAt": "2025-12-01T21:15:00Z"
+  },
+  {
+    "id": "RES_GEN_11",
+    "tableId": "T4",
+    "customer": {
+      "name": "Guest 11",
+      "phone": "+1-555-0111",
+      "email": "guest11@example.com"
+    },
+    "partySize": 4,
+    "startTime": "2025-12-01T11:00:00Z",
+    "endTime": "2025-12-01T14:00:00Z",
+    "durationMinutes": 180,
+    "status": "CONFIRMED",
+    "priority": "VIP",
+    "source": "phone",
+    "createdAt": "2025-12-01T11:00:00Z",
+    "updatedAt": "2025-12-01T14:00:00Z"
+  },
+  {
+    "id": "RES_GEN_12",
+    "tableId": "T4",
+    "customer": {
+      "name": "Guest 12",
+      "phone": "+1-555-0112",
+      "email": "guest12@example.com"
+    },
+    "partySize": 4,
+    "startTime": "2025-12-01T14:45:00Z",
+    "endTime": "2025-12-01T18:00:00Z",
+    "durationMinutes": 195,
+    "status": "CANCELLED",
+    "priority": "VIP",
+    "source": "walkin",
+    "createdAt": "2025-12-01T14:45:00Z",
+    "updatedAt": "2025-12-01T18:00:00Z"
+  },
+  {
+    "id": "RES_GEN_13",
+    "tableId": "T4",
+    "customer": {
+      "name": "Guest 13",
+      "phone": "+1-555-0113",
+      "email": "guest13@example.com"
+    },
+    "partySize": 2,
+    "startTime": "2025-12-01T18:45:00Z",
+    "endTime": "2025-12-01T22:30:00Z",
+    "durationMinutes": 225,
+    "status": "CANCELLED",
+    "priority": "STANDARD",
+    "source": "walkin",
+    "createdAt": "2025-12-01T18:45:00Z",
+    "updatedAt": "2025-12-01T22:30:00Z"
+  },
+  {
+    "id": "RES_GEN_14",
+    "tableId": "T5",
+    "customer": {
+      "name": "Guest 14",
+      "phone": "+1-555-0114",
+      "email": "guest14@example.com"
+    },
+    "partySize": 2,
+    "startTime": "2025-12-01T11:15:00Z",
+    "endTime": "2025-12-01T14:45:00Z",
+    "durationMinutes": 210,
+    "status": "SEATED",
+    "priority": "VIP",
+    "source": "phone",
+    "createdAt": "2025-12-01T11:15:00Z",
+    "updatedAt": "2025-12-01T14:45:00Z"
+  },
+  {
+    "id": "RES_GEN_15",
+    "tableId": "T5",
+    "customer": {
+      "name": "Guest 15",
+      "phone": "+1-555-0115",
+      "email": "guest15@example.com"
+    },
+    "partySize": 2,
+    "startTime": "2025-12-01T15:15:00Z",
+    "endTime": "2025-12-01T17:45:00Z",
+    "durationMinutes": 150,
+    "status": "CANCELLED",
+    "priority": "STANDARD",
+    "source": "walkin",
+    "createdAt": "2025-12-01T15:15:00Z",
+    "updatedAt": "2025-12-01T17:45:00Z"
+  },
+  {
+    "id": "RES_GEN_16",
+    "tableId": "T5",
+    "customer": {
+      "name": "Guest 16",
+      "phone": "+1-555-0116",
+      "email": "guest16@example.com"
+    },
+    "partySize": 3,
+    "startTime": "2025-12-01T18:00:00Z",
+    "endTime": "2025-12-01T20:30:00Z",
+    "durationMinutes": 150,
+    "status": "SEATED",
+    "priority": "VIP",
+    "source": "walkin",
+    "createdAt": "2025-12-01T18:00:00Z",
+    "updatedAt": "2025-12-01T20:30:00Z"
+  },
+  {
+    "id": "RES_GEN_17",
+    "tableId": "T6",
+    "customer": {
+      "name": "Guest 17",
+      "phone": "+1-555-0117",
+      "email": "guest17@example.com"
+    },
+    "partySize": 6,
+    "startTime": "2025-12-01T11:00:00Z",
+    "endTime": "2025-12-01T13:30:00Z",
+    "durationMinutes": 150,
+    "status": "SEATED",
+    "priority": "LARGE_GROUP",
+    "source": "walkin",
+    "createdAt": "2025-12-01T11:00:00Z",
+    "updatedAt": "2025-12-01T13:30:00Z"
+  },
+  {
+    "id": "RES_GEN_18",
+    "tableId": "T6",
+    "customer": {
+      "name": "Guest 18",
+      "phone": "+1-555-0118",
+      "email": "guest18@example.com"
+    },
+    "partySize": 6,
+    "startTime": "2025-12-01T14:15:00Z",
+    "endTime": "2025-12-01T18:00:00Z",
+    "durationMinutes": 225,
+    "status": "CONFIRMED",
+    "priority": "LARGE_GROUP",
+    "source": "walkin",
+    "createdAt": "2025-12-01T14:15:00Z",
+    "updatedAt": "2025-12-01T18:00:00Z"
+  },
+  {
+    "id": "RES_GEN_19",
+    "tableId": "T6",
+    "customer": {
+      "name": "Guest 19",
+      "phone": "+1-555-0119",
+      "email": "guest19@example.com"
+    },
+    "partySize": 5,
+    "startTime": "2025-12-01T18:45:00Z",
+    "endTime": "2025-12-01T22:15:00Z",
+    "durationMinutes": 210,
+    "status": "NO_SHOW",
+    "priority": "VIP",
+    "source": "app",
+    "createdAt": "2025-12-01T18:45:00Z",
+    "updatedAt": "2025-12-01T22:15:00Z"
+  },
+  {
+    "id": "RES_GEN_20",
+    "tableId": "T7",
+    "customer": {
+      "name": "Guest 20",
+      "phone": "+1-555-0120",
+      "email": "guest20@example.com"
+    },
+    "partySize": 4,
+    "startTime": "2025-12-01T11:30:00Z",
+    "endTime": "2025-12-01T15:00:00Z",
+    "durationMinutes": 210,
+    "status": "FINISHED",
+    "priority": "VIP",
+    "source": "web",
+    "createdAt": "2025-12-01T11:30:00Z",
+    "updatedAt": "2025-12-01T15:00:00Z"
+  },
+  {
+    "id": "RES_GEN_21",
+    "tableId": "T7",
+    "customer": {
+      "name": "Guest 21",
+      "phone": "+1-555-0121",
+      "email": "guest21@example.com"
+    },
+    "partySize": 4,
+    "startTime": "2025-12-01T15:30:00Z",
+    "endTime": "2025-12-01T17:00:00Z",
+    "durationMinutes": 90,
+    "status": "CONFIRMED",
+    "priority": "STANDARD",
+    "source": "web",
+    "createdAt": "2025-12-01T15:30:00Z",
+    "updatedAt": "2025-12-01T17:00:00Z"
+  },
+  {
+    "id": "RES_GEN_22",
+    "tableId": "T7",
+    "customer": {
+      "name": "Guest 22",
+      "phone": "+1-555-0122",
+      "email": "guest22@example.com"
+    },
+    "partySize": 4,
+    "startTime": "2025-12-01T17:30:00Z",
+    "endTime": "2025-12-01T20:15:00Z",
+    "durationMinutes": 165,
+    "status": "FINISHED",
+    "priority": "VIP",
+    "source": "walkin",
+    "createdAt": "2025-12-01T17:30:00Z",
+    "updatedAt": "2025-12-01T20:15:00Z"
+  },
+  {
+    "id": "RES_GEN_23",
+    "tableId": "T7",
+    "customer": {
+      "name": "Guest 23",
+      "phone": "+1-555-0123",
+      "email": "guest23@example.com"
+    },
+    "partySize": 4,
+    "startTime": "2025-12-01T20:30:00Z",
+    "endTime": "2025-12-02T00:00:00Z",
+    "durationMinutes": 210,
+    "status": "NO_SHOW",
+    "priority": "VIP",
+    "source": "phone",
+    "createdAt": "2025-12-01T20:30:00Z",
+    "updatedAt": "2025-12-02T00:00:00Z"
+  },
+  {
+    "id": "RES_GEN_24",
+    "tableId": "T8",
+    "customer": {
+      "name": "Guest 24",
+      "phone": "+1-555-0124",
+      "email": "guest24@example.com"
+    },
+    "partySize": 6,
+    "startTime": "2025-12-01T11:30:00Z",
+    "endTime": "2025-12-01T13:45:00Z",
+    "durationMinutes": 135,
+    "status": "FINISHED",
+    "priority": "LARGE_GROUP",
+    "source": "walkin",
+    "createdAt": "2025-12-01T11:30:00Z",
+    "updatedAt": "2025-12-01T13:45:00Z"
+  },
+  {
+    "id": "RES_GEN_25",
+    "tableId": "T8",
+    "customer": {
+      "name": "Guest 25",
+      "phone": "+1-555-0125",
+      "email": "guest25@example.com"
+    },
+    "partySize": 5,
+    "startTime": "2025-12-01T14:15:00Z",
+    "endTime": "2025-12-01T17:30:00Z",
+    "durationMinutes": 195,
+    "status": "CONFIRMED",
+    "priority": "STANDARD",
+    "source": "phone",
+    "createdAt": "2025-12-01T14:15:00Z",
+    "updatedAt": "2025-12-01T17:30:00Z"
+  },
+  {
+    "id": "RES_GEN_26",
+    "tableId": "T8",
+    "customer": {
+      "name": "Guest 26",
+      "phone": "+1-555-0126",
+      "email": "guest26@example.com"
+    },
+    "partySize": 4,
+    "startTime": "2025-12-01T18:15:00Z",
+    "endTime": "2025-12-01T20:45:00Z",
+    "durationMinutes": 150,
+    "status": "NO_SHOW",
+    "priority": "STANDARD",
+    "source": "phone",
+    "createdAt": "2025-12-01T18:15:00Z",
+    "updatedAt": "2025-12-01T20:45:00Z"
+  },
+  {
+    "id": "RES_GEN_27",
+    "tableId": "T8",
+    "customer": {
+      "name": "Guest 27",
+      "phone": "+1-555-0127",
+      "email": "guest27@example.com"
+    },
+    "partySize": 5,
+    "startTime": "2025-12-01T21:30:00Z",
+    "endTime": "2025-12-02T00:00:00Z",
+    "durationMinutes": 150,
+    "status": "CANCELLED",
+    "priority": "STANDARD",
+    "source": "walkin",
+    "createdAt": "2025-12-01T21:30:00Z",
+    "updatedAt": "2025-12-02T00:00:00Z"
+  },
+  {
+    "id": "RES_GEN_28",
+    "tableId": "T9",
+    "customer": {
+      "name": "Guest 28",
+      "phone": "+1-555-0128",
+      "email": "guest28@example.com"
+    },
+    "partySize": 8,
+    "startTime": "2025-12-01T11:15:00Z",
+    "endTime": "2025-12-01T14:45:00Z",
+    "durationMinutes": 210,
+    "status": "SEATED",
+    "priority": "LARGE_GROUP",
+    "source": "phone",
+    "createdAt": "2025-12-01T11:15:00Z",
+    "updatedAt": "2025-12-01T14:45:00Z"
+  },
+  {
+    "id": "RES_GEN_29",
+    "tableId": "T9",
+    "customer": {
+      "name": "Guest 29",
+      "phone": "+1-555-0129",
+      "email": "guest29@example.com"
+    },
+    "partySize": 6,
+    "startTime": "2025-12-01T15:00:00Z",
+    "endTime": "2025-12-01T16:45:00Z",
+    "durationMinutes": 105,
+    "status": "PENDING",
+    "priority": "LARGE_GROUP",
+    "source": "app",
+    "createdAt": "2025-12-01T15:00:00Z",
+    "updatedAt": "2025-12-01T16:45:00Z"
+  },
+  {
+    "id": "RES_GEN_30",
+    "tableId": "T9",
+    "customer": {
+      "name": "Guest 30",
+      "phone": "+1-555-0130",
+      "email": "guest30@example.com"
+    },
+    "partySize": 8,
+    "startTime": "2025-12-01T17:00:00Z",
+    "endTime": "2025-12-01T19:30:00Z",
+    "durationMinutes": 150,
+    "status": "NO_SHOW",
+    "priority": "LARGE_GROUP",
+    "source": "phone",
+    "createdAt": "2025-12-01T17:00:00Z",
+    "updatedAt": "2025-12-01T19:30:00Z"
+  },
+  {
+    "id": "RES_GEN_31",
+    "tableId": "T9",
+    "customer": {
+      "name": "Guest 31",
+      "phone": "+1-555-0131",
+      "email": "guest31@example.com"
+    },
+    "partySize": 8,
+    "startTime": "2025-12-01T20:00:00Z",
+    "endTime": "2025-12-01T23:15:00Z",
+    "durationMinutes": 195,
+    "status": "SEATED",
+    "priority": "LARGE_GROUP",
+    "notes": "Generated for stress testing",
+    "source": "phone",
+    "createdAt": "2025-12-01T20:00:00Z",
+    "updatedAt": "2025-12-01T23:15:00Z"
+  },
+  {
+    "id": "RES_GEN_32",
+    "tableId": "T10",
+    "customer": {
+      "name": "Guest 32",
+      "phone": "+1-555-0132",
+      "email": "guest32@example.com"
+    },
+    "partySize": 3,
+    "startTime": "2025-12-01T11:30:00Z",
+    "endTime": "2025-12-01T13:45:00Z",
+    "durationMinutes": 135,
+    "status": "CANCELLED",
+    "priority": "VIP",
+    "source": "walkin",
+    "createdAt": "2025-12-01T11:30:00Z",
+    "updatedAt": "2025-12-01T13:45:00Z"
+  },
+  {
+    "id": "RES_GEN_33",
+    "tableId": "T10",
+    "customer": {
+      "name": "Guest 33",
+      "phone": "+1-555-0133",
+      "email": "guest33@example.com"
+    },
+    "partySize": 3,
+    "startTime": "2025-12-01T14:30:00Z",
+    "endTime": "2025-12-01T16:00:00Z",
+    "durationMinutes": 90,
+    "status": "CANCELLED",
+    "priority": "STANDARD",
+    "source": "app",
+    "createdAt": "2025-12-01T14:30:00Z",
+    "updatedAt": "2025-12-01T16:00:00Z"
+  },
+  {
+    "id": "RES_GEN_34",
+    "tableId": "T10",
+    "customer": {
+      "name": "Guest 34",
+      "phone": "+1-555-0134",
+      "email": "guest34@example.com"
+    },
+    "partySize": 4,
+    "startTime": "2025-12-01T16:30:00Z",
+    "endTime": "2025-12-01T18:30:00Z",
+    "durationMinutes": 120,
+    "status": "CANCELLED",
+    "priority": "STANDARD",
+    "source": "phone",
+    "createdAt": "2025-12-01T16:30:00Z",
+    "updatedAt": "2025-12-01T18:30:00Z"
+  },
+  {
+    "id": "RES_GEN_35",
+    "tableId": "T10",
+    "customer": {
+      "name": "Guest 35",
+      "phone": "+1-555-0135",
+      "email": "guest35@example.com"
+    },
+    "partySize": 4,
+    "startTime": "2025-12-01T19:00:00Z",
+    "endTime": "2025-12-01T22:15:00Z",
+    "durationMinutes": 195,
+    "status": "NO_SHOW",
+    "priority": "VIP",
+    "source": "walkin",
+    "createdAt": "2025-12-01T19:00:00Z",
+    "updatedAt": "2025-12-01T22:15:00Z"
+  },
+  {
+    "id": "RES_GEN_36",
+    "tableId": "T11",
+    "customer": {
+      "name": "Guest 36",
+      "phone": "+1-555-0136",
+      "email": "guest36@example.com"
+    },
+    "partySize": 2,
+    "startTime": "2025-12-01T11:15:00Z",
+    "endTime": "2025-12-01T13:00:00Z",
+    "durationMinutes": 105,
+    "status": "NO_SHOW",
+    "priority": "STANDARD",
+    "notes": "Generated for stress testing",
+    "source": "phone",
+    "createdAt": "2025-12-01T11:15:00Z",
+    "updatedAt": "2025-12-01T13:00:00Z"
+  },
+  {
+    "id": "RES_GEN_37",
+    "tableId": "T11",
+    "customer": {
+      "name": "Guest 37",
+      "phone": "+1-555-0137",
+      "email": "guest37@example.com"
+    },
+    "partySize": 2,
+    "startTime": "2025-12-01T13:15:00Z",
+    "endTime": "2025-12-01T16:00:00Z",
+    "durationMinutes": 165,
+    "status": "CANCELLED",
+    "priority": "VIP",
+    "source": "walkin",
+    "createdAt": "2025-12-01T13:15:00Z",
+    "updatedAt": "2025-12-01T16:00:00Z"
+  },
+  {
+    "id": "RES_GEN_38",
+    "tableId": "T11",
+    "customer": {
+      "name": "Guest 38",
+      "phone": "+1-555-0138",
+      "email": "guest38@example.com"
+    },
+    "partySize": 2,
+    "startTime": "2025-12-01T16:30:00Z",
+    "endTime": "2025-12-01T20:30:00Z",
+    "durationMinutes": 240,
+    "status": "SEATED",
+    "priority": "STANDARD",
+    "source": "web",
+    "createdAt": "2025-12-01T16:30:00Z",
+    "updatedAt": "2025-12-01T20:30:00Z"
+  },
+  {
+    "id": "RES_GEN_39",
+    "tableId": "T12",
+    "customer": {
+      "name": "Guest 39",
+      "phone": "+1-555-0139",
+      "email": "guest39@example.com"
+    },
+    "partySize": 2,
+    "startTime": "2025-12-01T11:15:00Z",
+    "endTime": "2025-12-01T14:15:00Z",
+    "durationMinutes": 180,
+    "status": "FINISHED",
+    "priority": "STANDARD",
+    "source": "app",
+    "createdAt": "2025-12-01T11:15:00Z",
+    "updatedAt": "2025-12-01T14:15:00Z"
+  },
+  {
+    "id": "RES_GEN_40",
+    "tableId": "T12",
+    "customer": {
+      "name": "Guest 40",
+      "phone": "+1-555-0140",
+      "email": "guest40@example.com"
+    },
+    "partySize": 2,
+    "startTime": "2025-12-01T15:00:00Z",
+    "endTime": "2025-12-01T17:15:00Z",
+    "durationMinutes": 135,
+    "status": "CONFIRMED",
+    "priority": "STANDARD",
+    "source": "app",
+    "createdAt": "2025-12-01T15:00:00Z",
+    "updatedAt": "2025-12-01T17:15:00Z"
+  },
+  {
+    "id": "RES_GEN_41",
+    "tableId": "T12",
+    "customer": {
+      "name": "Guest 41",
+      "phone": "+1-555-0141",
+      "email": "guest41@example.com"
+    },
+    "partySize": 3,
+    "startTime": "2025-12-01T17:45:00Z",
+    "endTime": "2025-12-01T20:30:00Z",
+    "durationMinutes": 165,
+    "status": "CONFIRMED",
+    "priority": "VIP",
+    "source": "web",
+    "createdAt": "2025-12-01T17:45:00Z",
+    "updatedAt": "2025-12-01T20:30:00Z"
+  },
+  {
+    "id": "RES_GEN_42",
+    "tableId": "T12",
+    "customer": {
+      "name": "Guest 42",
+      "phone": "+1-555-0142",
+      "email": "guest42@example.com"
+    },
+    "partySize": 3,
+    "startTime": "2025-12-01T20:45:00Z",
+    "endTime": "2025-12-01T22:30:00Z",
+    "durationMinutes": 105,
+    "status": "PENDING",
+    "priority": "VIP",
+    "source": "walkin",
+    "createdAt": "2025-12-01T20:45:00Z",
+    "updatedAt": "2025-12-01T22:30:00Z"
+  },
+  {
+    "id": "RES_GEN_43",
+    "tableId": "T13",
+    "customer": {
+      "name": "Guest 43",
+      "phone": "+1-555-0143",
+      "email": "guest43@example.com"
+    },
+    "partySize": 2,
+    "startTime": "2025-12-01T11:30:00Z",
+    "endTime": "2025-12-01T13:45:00Z",
+    "durationMinutes": 135,
+    "status": "SEATED",
+    "priority": "VIP",
+    "source": "app",
+    "createdAt": "2025-12-01T11:30:00Z",
+    "updatedAt": "2025-12-01T13:45:00Z"
+  },
+  {
+    "id": "RES_GEN_44",
+    "tableId": "T13",
+    "customer": {
+      "name": "Guest 44",
+      "phone": "+1-555-0144",
+      "email": "guest44@example.com"
+    },
+    "partySize": 3,
+    "startTime": "2025-12-01T14:30:00Z",
+    "endTime": "2025-12-01T18:15:00Z",
+    "durationMinutes": 225,
+    "status": "FINISHED",
+    "priority": "VIP",
+    "source": "web",
+    "createdAt": "2025-12-01T14:30:00Z",
+    "updatedAt": "2025-12-01T18:15:00Z"
+  },
+  {
+    "id": "RES_GEN_45",
+    "tableId": "T13",
+    "customer": {
+      "name": "Guest 45",
+      "phone": "+1-555-0145",
+      "email": "guest45@example.com"
+    },
+    "partySize": 3,
+    "startTime": "2025-12-01T18:30:00Z",
+    "endTime": "2025-12-01T21:15:00Z",
+    "durationMinutes": 165,
+    "status": "PENDING",
+    "priority": "VIP",
+    "notes": "Generated for stress testing",
+    "source": "app",
+    "createdAt": "2025-12-01T18:30:00Z",
+    "updatedAt": "2025-12-01T21:15:00Z"
+  },
+  {
+    "id": "RES_GEN_46",
+    "tableId": "T14",
+    "customer": {
+      "name": "Guest 46",
+      "phone": "+1-555-0146",
+      "email": "guest46@example.com"
+    },
+    "partySize": 2,
+    "startTime": "2025-12-01T11:15:00Z",
+    "endTime": "2025-12-01T14:45:00Z",
+    "durationMinutes": 210,
+    "status": "CONFIRMED",
+    "priority": "STANDARD",
+    "notes": "Generated for stress testing",
+    "source": "web",
+    "createdAt": "2025-12-01T11:15:00Z",
+    "updatedAt": "2025-12-01T14:45:00Z"
+  },
+  {
+    "id": "RES_GEN_47",
+    "tableId": "T14",
+    "customer": {
+      "name": "Guest 47",
+      "phone": "+1-555-0147",
+      "email": "guest47@example.com"
+    },
+    "partySize": 3,
+    "startTime": "2025-12-01T15:30:00Z",
+    "endTime": "2025-12-01T19:30:00Z",
+    "durationMinutes": 240,
+    "status": "CANCELLED",
+    "priority": "VIP",
+    "source": "app",
+    "createdAt": "2025-12-01T15:30:00Z",
+    "updatedAt": "2025-12-01T19:30:00Z"
+  },
+  {
+    "id": "RES_GEN_48",
+    "tableId": "T14",
+    "customer": {
+      "name": "Guest 48",
+      "phone": "+1-555-0148",
+      "email": "guest48@example.com"
+    },
+    "partySize": 3,
+    "startTime": "2025-12-01T20:15:00Z",
+    "endTime": "2025-12-01T23:00:00Z",
+    "durationMinutes": 165,
+    "status": "SEATED",
+    "priority": "STANDARD",
+    "source": "phone",
+    "createdAt": "2025-12-01T20:15:00Z",
+    "updatedAt": "2025-12-01T23:00:00Z"
+  },
+  {
+    "id": "RES_GEN_49",
+    "tableId": "T15",
+    "customer": {
+      "name": "Guest 49",
+      "phone": "+1-555-0149",
+      "email": "guest49@example.com"
+    },
+    "partySize": 3,
+    "startTime": "2025-12-01T11:30:00Z",
+    "endTime": "2025-12-01T13:45:00Z",
+    "durationMinutes": 135,
+    "status": "CANCELLED",
+    "priority": "STANDARD",
+    "source": "app",
+    "createdAt": "2025-12-01T11:30:00Z",
+    "updatedAt": "2025-12-01T13:45:00Z"
+  },
+  {
+    "id": "RES_GEN_50",
+    "tableId": "T15",
+    "customer": {
+      "name": "Guest 50",
+      "phone": "+1-555-0150",
+      "email": "guest50@example.com"
+    },
+    "partySize": 2,
+    "startTime": "2025-12-01T14:15:00Z",
+    "endTime": "2025-12-01T17:45:00Z",
+    "durationMinutes": 210,
+    "status": "NO_SHOW",
+    "priority": "VIP",
+    "source": "walkin",
+    "createdAt": "2025-12-01T14:15:00Z",
+    "updatedAt": "2025-12-01T17:45:00Z"
+  },
+  {
+    "id": "RES_GEN_51",
+    "tableId": "T15",
+    "customer": {
+      "name": "Guest 51",
+      "phone": "+1-555-0151",
+      "email": "guest51@example.com"
+    },
+    "partySize": 2,
+    "startTime": "2025-12-01T18:00:00Z",
+    "endTime": "2025-12-01T20:45:00Z",
+    "durationMinutes": 165,
+    "status": "FINISHED",
+    "priority": "VIP",
+    "source": "web",
+    "createdAt": "2025-12-01T18:00:00Z",
+    "updatedAt": "2025-12-01T20:45:00Z"
+  },
+  {
+    "id": "RES_GEN_52",
+    "tableId": "T16",
+    "customer": {
+      "name": "Guest 52",
+      "phone": "+1-555-0152",
+      "email": "guest52@example.com"
+    },
+    "partySize": 3,
+    "startTime": "2025-12-01T11:30:00Z",
+    "endTime": "2025-12-01T13:45:00Z",
+    "durationMinutes": 135,
+    "status": "CANCELLED",
+    "priority": "STANDARD",
+    "source": "walkin",
+    "createdAt": "2025-12-01T11:30:00Z",
+    "updatedAt": "2025-12-01T13:45:00Z"
+  },
+  {
+    "id": "RES_GEN_53",
+    "tableId": "T16",
+    "customer": {
+      "name": "Guest 53",
+      "phone": "+1-555-0153",
+      "email": "guest53@example.com"
+    },
+    "partySize": 2,
+    "startTime": "2025-12-01T14:30:00Z",
+    "endTime": "2025-12-01T18:00:00Z",
+    "durationMinutes": 210,
+    "status": "PENDING",
+    "priority": "STANDARD",
+    "source": "web",
+    "createdAt": "2025-12-01T14:30:00Z",
+    "updatedAt": "2025-12-01T18:00:00Z"
+  },
+  {
+    "id": "RES_GEN_54",
+    "tableId": "T16",
+    "customer": {
+      "name": "Guest 54",
+      "phone": "+1-555-0154",
+      "email": "guest54@example.com"
+    },
+    "partySize": 3,
+    "startTime": "2025-12-01T18:45:00Z",
+    "endTime": "2025-12-01T22:00:00Z",
+    "durationMinutes": 195,
+    "status": "NO_SHOW",
+    "priority": "VIP",
+    "source": "web",
+    "createdAt": "2025-12-01T18:45:00Z",
+    "updatedAt": "2025-12-01T22:00:00Z"
+  },
+  {
+    "id": "RES_GEN_55",
+    "tableId": "T17",
+    "customer": {
+      "name": "Guest 55",
+      "phone": "+1-555-0155",
+      "email": "guest55@example.com"
+    },
+    "partySize": 2,
+    "startTime": "2025-12-01T11:15:00Z",
+    "endTime": "2025-12-01T13:45:00Z",
+    "durationMinutes": 150,
+    "status": "SEATED",
+    "priority": "STANDARD",
+    "source": "app",
+    "createdAt": "2025-12-01T11:15:00Z",
+    "updatedAt": "2025-12-01T13:45:00Z"
+  },
+  {
+    "id": "RES_GEN_56",
+    "tableId": "T17",
+    "customer": {
+      "name": "Guest 56",
+      "phone": "+1-555-0156",
+      "email": "guest56@example.com"
+    },
+    "partySize": 3,
+    "startTime": "2025-12-01T14:15:00Z",
+    "endTime": "2025-12-01T15:45:00Z",
+    "durationMinutes": 90,
+    "status": "FINISHED",
+    "priority": "VIP",
+    "source": "app",
+    "createdAt": "2025-12-01T14:15:00Z",
+    "updatedAt": "2025-12-01T15:45:00Z"
+  },
+  {
+    "id": "RES_GEN_57",
+    "tableId": "T17",
+    "customer": {
+      "name": "Guest 57",
+      "phone": "+1-555-0157",
+      "email": "guest57@example.com"
+    },
+    "partySize": 3,
+    "startTime": "2025-12-01T16:00:00Z",
+    "endTime": "2025-12-01T17:30:00Z",
+    "durationMinutes": 90,
+    "status": "NO_SHOW",
+    "priority": "VIP",
+    "source": "web",
+    "createdAt": "2025-12-01T16:00:00Z",
+    "updatedAt": "2025-12-01T17:30:00Z"
+  },
+  {
+    "id": "RES_GEN_58",
+    "tableId": "T17",
+    "customer": {
+      "name": "Guest 58",
+      "phone": "+1-555-0158",
+      "email": "guest58@example.com"
+    },
+    "partySize": 4,
+    "startTime": "2025-12-01T17:45:00Z",
+    "endTime": "2025-12-01T20:45:00Z",
+    "durationMinutes": 180,
+    "status": "CANCELLED",
+    "priority": "STANDARD",
+    "source": "app",
+    "createdAt": "2025-12-01T17:45:00Z",
+    "updatedAt": "2025-12-01T20:45:00Z"
+  },
+  {
+    "id": "RES_GEN_59",
+    "tableId": "T17",
+    "customer": {
+      "name": "Guest 59",
+      "phone": "+1-555-0159",
+      "email": "guest59@example.com"
+    },
+    "partySize": 3,
+    "startTime": "2025-12-01T21:00:00Z",
+    "endTime": "2025-12-01T23:30:00Z",
+    "durationMinutes": 150,
+    "status": "CONFIRMED",
+    "priority": "VIP",
+    "source": "phone",
+    "createdAt": "2025-12-01T21:00:00Z",
+    "updatedAt": "2025-12-01T23:30:00Z"
+  },
+  {
+    "id": "RES_GEN_60",
+    "tableId": "T18",
+    "customer": {
+      "name": "Guest 60",
+      "phone": "+1-555-0160",
+      "email": "guest60@example.com"
+    },
+    "partySize": 5,
+    "startTime": "2025-12-01T11:30:00Z",
+    "endTime": "2025-12-01T14:15:00Z",
+    "durationMinutes": 165,
+    "status": "PENDING",
+    "priority": "STANDARD",
+    "source": "app",
+    "createdAt": "2025-12-01T11:30:00Z",
+    "updatedAt": "2025-12-01T14:15:00Z"
+  },
+  {
+    "id": "RES_GEN_61",
+    "tableId": "T18",
+    "customer": {
+      "name": "Guest 61",
+      "phone": "+1-555-0161",
+      "email": "guest61@example.com"
+    },
+    "partySize": 5,
+    "startTime": "2025-12-01T15:00:00Z",
+    "endTime": "2025-12-01T16:30:00Z",
+    "durationMinutes": 90,
+    "status": "CONFIRMED",
+    "priority": "VIP",
+    "source": "web",
+    "createdAt": "2025-12-01T15:00:00Z",
+    "updatedAt": "2025-12-01T16:30:00Z"
+  },
+  {
+    "id": "RES_GEN_62",
+    "tableId": "T18",
+    "customer": {
+      "name": "Guest 62",
+      "phone": "+1-555-0162",
+      "email": "guest62@example.com"
+    },
+    "partySize": 6,
+    "startTime": "2025-12-01T17:15:00Z",
+    "endTime": "2025-12-01T19:00:00Z",
+    "durationMinutes": 105,
+    "status": "CONFIRMED",
+    "priority": "LARGE_GROUP",
+    "source": "phone",
+    "createdAt": "2025-12-01T17:15:00Z",
+    "updatedAt": "2025-12-01T19:00:00Z"
+  },
+  {
+    "id": "RES_GEN_63",
+    "tableId": "T18",
+    "customer": {
+      "name": "Guest 63",
+      "phone": "+1-555-0163",
+      "email": "guest63@example.com"
+    },
+    "partySize": 5,
+    "startTime": "2025-12-01T19:30:00Z",
+    "endTime": "2025-12-01T23:30:00Z",
+    "durationMinutes": 240,
+    "status": "SEATED",
+    "priority": "STANDARD",
+    "source": "walkin",
+    "createdAt": "2025-12-01T19:30:00Z",
+    "updatedAt": "2025-12-01T23:30:00Z"
+  },
+  {
+    "id": "RES_GEN_64",
+    "tableId": "T19",
+    "customer": {
+      "name": "Guest 64",
+      "phone": "+1-555-0164",
+      "email": "guest64@example.com"
+    },
+    "partySize": 7,
+    "startTime": "2025-12-01T11:15:00Z",
+    "endTime": "2025-12-01T13:45:00Z",
+    "durationMinutes": 150,
+    "status": "CONFIRMED",
+    "priority": "LARGE_GROUP",
+    "source": "app",
+    "createdAt": "2025-12-01T11:15:00Z",
+    "updatedAt": "2025-12-01T13:45:00Z"
+  },
+  {
+    "id": "RES_GEN_65",
+    "tableId": "T19",
+    "customer": {
+      "name": "Guest 65",
+      "phone": "+1-555-0165",
+      "email": "guest65@example.com"
+    },
+    "partySize": 7,
+    "startTime": "2025-12-01T14:15:00Z",
+    "endTime": "2025-12-01T17:30:00Z",
+    "durationMinutes": 195,
+    "status": "NO_SHOW",
+    "priority": "LARGE_GROUP",
+    "source": "app",
+    "createdAt": "2025-12-01T14:15:00Z",
+    "updatedAt": "2025-12-01T17:30:00Z"
+  },
+  {
+    "id": "RES_GEN_66",
+    "tableId": "T19",
+    "customer": {
+      "name": "Guest 66",
+      "phone": "+1-555-0166",
+      "email": "guest66@example.com"
+    },
+    "partySize": 8,
+    "startTime": "2025-12-01T18:15:00Z",
+    "endTime": "2025-12-01T19:45:00Z",
+    "durationMinutes": 90,
+    "status": "PENDING",
+    "priority": "LARGE_GROUP",
+    "source": "phone",
+    "createdAt": "2025-12-01T18:15:00Z",
+    "updatedAt": "2025-12-01T19:45:00Z"
+  },
+  {
+    "id": "RES_GEN_67",
+    "tableId": "T19",
+    "customer": {
+      "name": "Guest 67",
+      "phone": "+1-555-0167",
+      "email": "guest67@example.com"
+    },
+    "partySize": 5,
+    "startTime": "2025-12-01T20:15:00Z",
+    "endTime": "2025-12-01T22:15:00Z",
+    "durationMinutes": 120,
+    "status": "NO_SHOW",
+    "priority": "STANDARD",
+    "source": "app",
+    "createdAt": "2025-12-01T20:15:00Z",
+    "updatedAt": "2025-12-01T22:15:00Z"
+  },
+  {
+    "id": "RES_GEN_68",
+    "tableId": "T20",
+    "customer": {
+      "name": "Guest 68",
+      "phone": "+1-555-0168",
+      "email": "guest68@example.com"
+    },
+    "partySize": 6,
+    "startTime": "2025-12-01T11:15:00Z",
+    "endTime": "2025-12-01T14:15:00Z",
+    "durationMinutes": 180,
+    "status": "CONFIRMED",
+    "priority": "LARGE_GROUP",
+    "source": "app",
+    "createdAt": "2025-12-01T11:15:00Z",
+    "updatedAt": "2025-12-01T14:15:00Z"
+  },
+  {
+    "id": "RES_GEN_69",
+    "tableId": "T20",
+    "customer": {
+      "name": "Guest 69",
+      "phone": "+1-555-0169",
+      "email": "guest69@example.com"
+    },
+    "partySize": 4,
+    "startTime": "2025-12-01T15:00:00Z",
+    "endTime": "2025-12-01T17:00:00Z",
+    "durationMinutes": 120,
+    "status": "SEATED",
+    "priority": "VIP",
+    "source": "phone",
+    "createdAt": "2025-12-01T15:00:00Z",
+    "updatedAt": "2025-12-01T17:00:00Z"
+  },
+  {
+    "id": "RES_GEN_70",
+    "tableId": "T20",
+    "customer": {
+      "name": "Guest 70",
+      "phone": "+1-555-0170",
+      "email": "guest70@example.com"
+    },
+    "partySize": 7,
+    "startTime": "2025-12-01T17:15:00Z",
+    "endTime": "2025-12-01T19:00:00Z",
+    "durationMinutes": 105,
+    "status": "PENDING",
+    "priority": "LARGE_GROUP",
+    "source": "walkin",
+    "createdAt": "2025-12-01T17:15:00Z",
+    "updatedAt": "2025-12-01T19:00:00Z"
+  },
+  {
+    "id": "RES_GEN_71",
+    "tableId": "T20",
+    "customer": {
+      "name": "Guest 71",
+      "phone": "+1-555-0171",
+      "email": "guest71@example.com"
+    },
+    "partySize": 4,
+    "startTime": "2025-12-01T19:45:00Z",
+    "endTime": "2025-12-01T22:30:00Z",
+    "durationMinutes": 165,
+    "status": "SEATED",
+    "priority": "VIP",
+    "source": "web",
+    "createdAt": "2025-12-01T19:45:00Z",
+    "updatedAt": "2025-12-01T22:30:00Z"
+  },
+  {
+    "id": "RES_GEN_72",
+    "tableId": "T1",
+    "customer": {
+      "name": "Guest 72",
+      "phone": "+1-555-0172",
+      "email": "guest72@example.com"
+    },
+    "partySize": 2,
+    "startTime": "2025-12-02T11:15:00Z",
+    "endTime": "2025-12-02T14:00:00Z",
+    "durationMinutes": 165,
+    "status": "PENDING",
+    "priority": "VIP",
+    "source": "walkin",
+    "createdAt": "2025-12-02T11:15:00Z",
+    "updatedAt": "2025-12-02T14:00:00Z"
+  },
+  {
+    "id": "RES_GEN_73",
+    "tableId": "T1",
+    "customer": {
+      "name": "Guest 73",
+      "phone": "+1-555-0173",
+      "email": "guest73@example.com"
+    },
+    "partySize": 2,
+    "startTime": "2025-12-02T14:45:00Z",
+    "endTime": "2025-12-02T18:45:00Z",
+    "durationMinutes": 240,
+    "status": "CONFIRMED",
+    "priority": "VIP",
+    "source": "app",
+    "createdAt": "2025-12-02T14:45:00Z",
+    "updatedAt": "2025-12-02T18:45:00Z"
+  },
+  {
+    "id": "RES_GEN_74",
+    "tableId": "T1",
+    "customer": {
+      "name": "Guest 74",
+      "phone": "+1-555-0174",
+      "email": "guest74@example.com"
+    },
+    "partySize": 2,
+    "startTime": "2025-12-02T19:00:00Z",
+    "endTime": "2025-12-02T22:30:00Z",
+    "durationMinutes": 210,
+    "status": "PENDING",
+    "priority": "STANDARD",
+    "source": "phone",
+    "createdAt": "2025-12-02T19:00:00Z",
+    "updatedAt": "2025-12-02T22:30:00Z"
+  },
+  {
+    "id": "RES_GEN_75",
+    "tableId": "T2",
+    "customer": {
+      "name": "Guest 75",
+      "phone": "+1-555-0175",
+      "email": "guest75@example.com"
+    },
+    "partySize": 2,
+    "startTime": "2025-12-02T11:30:00Z",
+    "endTime": "2025-12-02T14:00:00Z",
+    "durationMinutes": 150,
+    "status": "CANCELLED",
+    "priority": "STANDARD",
+    "notes": "Generated for stress testing",
+    "source": "app",
+    "createdAt": "2025-12-02T11:30:00Z",
+    "updatedAt": "2025-12-02T14:00:00Z"
+  },
+  {
+    "id": "RES_GEN_76",
+    "tableId": "T2",
+    "customer": {
+      "name": "Guest 76",
+      "phone": "+1-555-0176",
+      "email": "guest76@example.com"
+    },
+    "partySize": 2,
+    "startTime": "2025-12-02T14:30:00Z",
+    "endTime": "2025-12-02T16:15:00Z",
+    "durationMinutes": 105,
+    "status": "CONFIRMED",
+    "priority": "VIP",
+    "source": "web",
+    "createdAt": "2025-12-02T14:30:00Z",
+    "updatedAt": "2025-12-02T16:15:00Z"
+  },
+  {
+    "id": "RES_GEN_77",
+    "tableId": "T2",
+    "customer": {
+      "name": "Guest 77",
+      "phone": "+1-555-0177",
+      "email": "guest77@example.com"
+    },
+    "partySize": 2,
+    "startTime": "2025-12-02T16:30:00Z",
+    "endTime": "2025-12-02T18:30:00Z",
+    "durationMinutes": 120,
+    "status": "NO_SHOW",
+    "priority": "VIP",
+    "source": "web",
+    "createdAt": "2025-12-02T16:30:00Z",
+    "updatedAt": "2025-12-02T18:30:00Z"
+  },
+  {
+    "id": "RES_GEN_78",
+    "tableId": "T2",
+    "customer": {
+      "name": "Guest 78",
+      "phone": "+1-555-0178",
+      "email": "guest78@example.com"
+    },
+    "partySize": 2,
+    "startTime": "2025-12-02T18:45:00Z",
+    "endTime": "2025-12-02T21:45:00Z",
+    "durationMinutes": 180,
+    "status": "CANCELLED",
+    "priority": "STANDARD",
+    "source": "app",
+    "createdAt": "2025-12-02T18:45:00Z",
+    "updatedAt": "2025-12-02T21:45:00Z"
+  },
+  {
+    "id": "RES_GEN_79",
+    "tableId": "T3",
+    "customer": {
+      "name": "Guest 79",
+      "phone": "+1-555-0179",
+      "email": "guest79@example.com"
+    },
+    "partySize": 2,
+    "startTime": "2025-12-02T11:15:00Z",
+    "endTime": "2025-12-02T15:15:00Z",
+    "durationMinutes": 240,
+    "status": "FINISHED",
+    "priority": "VIP",
+    "source": "web",
+    "createdAt": "2025-12-02T11:15:00Z",
+    "updatedAt": "2025-12-02T15:15:00Z"
+  },
+  {
+    "id": "RES_GEN_80",
+    "tableId": "T3",
+    "customer": {
+      "name": "Guest 80",
+      "phone": "+1-555-0180",
+      "email": "guest80@example.com"
+    },
+    "partySize": 3,
+    "startTime": "2025-12-02T15:45:00Z",
+    "endTime": "2025-12-02T17:30:00Z",
+    "durationMinutes": 105,
+    "status": "FINISHED",
+    "priority": "VIP",
+    "source": "phone",
+    "createdAt": "2025-12-02T15:45:00Z",
+    "updatedAt": "2025-12-02T17:30:00Z"
+  },
+  {
+    "id": "RES_GEN_81",
+    "tableId": "T3",
+    "customer": {
+      "name": "Guest 81",
+      "phone": "+1-555-0181",
+      "email": "guest81@example.com"
+    },
+    "partySize": 2,
+    "startTime": "2025-12-02T18:00:00Z",
+    "endTime": "2025-12-02T19:30:00Z",
+    "durationMinutes": 90,
+    "status": "CONFIRMED",
+    "priority": "STANDARD",
+    "source": "walkin",
+    "createdAt": "2025-12-02T18:00:00Z",
+    "updatedAt": "2025-12-02T19:30:00Z"
+  },
+  {
+    "id": "RES_GEN_82",
+    "tableId": "T4",
+    "customer": {
+      "name": "Guest 82",
+      "phone": "+1-555-0182",
+      "email": "guest82@example.com"
+    },
+    "partySize": 3,
+    "startTime": "2025-12-02T11:00:00Z",
+    "endTime": "2025-12-02T13:30:00Z",
+    "durationMinutes": 150,
+    "status": "PENDING",
+    "priority": "STANDARD",
+    "source": "web",
+    "createdAt": "2025-12-02T11:00:00Z",
+    "updatedAt": "2025-12-02T13:30:00Z"
+  },
+  {
+    "id": "RES_GEN_83",
+    "tableId": "T4",
+    "customer": {
+      "name": "Guest 83",
+      "phone": "+1-555-0183",
+      "email": "guest83@example.com"
+    },
+    "partySize": 2,
+    "startTime": "2025-12-02T13:45:00Z",
+    "endTime": "2025-12-02T15:45:00Z",
+    "durationMinutes": 120,
+    "status": "PENDING",
+    "priority": "VIP",
+    "source": "walkin",
+    "createdAt": "2025-12-02T13:45:00Z",
+    "updatedAt": "2025-12-02T15:45:00Z"
+  },
+  {
+    "id": "RES_GEN_84",
+    "tableId": "T4",
+    "customer": {
+      "name": "Guest 84",
+      "phone": "+1-555-0184",
+      "email": "guest84@example.com"
+    },
+    "partySize": 4,
+    "startTime": "2025-12-02T16:30:00Z",
+    "endTime": "2025-12-02T19:45:00Z",
+    "durationMinutes": 195,
+    "status": "FINISHED",
+    "priority": "VIP",
+    "notes": "Generated for stress testing",
+    "source": "phone",
+    "createdAt": "2025-12-02T16:30:00Z",
+    "updatedAt": "2025-12-02T19:45:00Z"
+  },
+  {
+    "id": "RES_GEN_85",
+    "tableId": "T5",
+    "customer": {
+      "name": "Guest 85",
+      "phone": "+1-555-0185",
+      "email": "guest85@example.com"
+    },
+    "partySize": 2,
+    "startTime": "2025-12-02T11:30:00Z",
+    "endTime": "2025-12-02T15:00:00Z",
+    "durationMinutes": 210,
+    "status": "CANCELLED",
+    "priority": "STANDARD",
+    "source": "phone",
+    "createdAt": "2025-12-02T11:30:00Z",
+    "updatedAt": "2025-12-02T15:00:00Z"
+  },
+  {
+    "id": "RES_GEN_86",
+    "tableId": "T5",
+    "customer": {
+      "name": "Guest 86",
+      "phone": "+1-555-0186",
+      "email": "guest86@example.com"
+    },
+    "partySize": 2,
+    "startTime": "2025-12-02T15:15:00Z",
+    "endTime": "2025-12-02T18:45:00Z",
+    "durationMinutes": 210,
+    "status": "PENDING",
+    "priority": "VIP",
+    "source": "walkin",
+    "createdAt": "2025-12-02T15:15:00Z",
+    "updatedAt": "2025-12-02T18:45:00Z"
+  },
+  {
+    "id": "RES_GEN_87",
+    "tableId": "T5",
+    "customer": {
+      "name": "Guest 87",
+      "phone": "+1-555-0187",
+      "email": "guest87@example.com"
+    },
+    "partySize": 2,
+    "startTime": "2025-12-02T19:00:00Z",
+    "endTime": "2025-12-02T22:45:00Z",
+    "durationMinutes": 225,
+    "status": "PENDING",
+    "priority": "STANDARD",
+    "source": "walkin",
+    "createdAt": "2025-12-02T19:00:00Z",
+    "updatedAt": "2025-12-02T22:45:00Z"
+  },
+  {
+    "id": "RES_GEN_88",
+    "tableId": "T6",
+    "customer": {
+      "name": "Guest 88",
+      "phone": "+1-555-0188",
+      "email": "guest88@example.com"
+    },
+    "partySize": 4,
+    "startTime": "2025-12-02T11:30:00Z",
+    "endTime": "2025-12-02T15:30:00Z",
+    "durationMinutes": 240,
+    "status": "CANCELLED",
+    "priority": "STANDARD",
+    "source": "walkin",
+    "createdAt": "2025-12-02T11:30:00Z",
+    "updatedAt": "2025-12-02T15:30:00Z"
+  },
+  {
+    "id": "RES_GEN_89",
+    "tableId": "T6",
+    "customer": {
+      "name": "Guest 89",
+      "phone": "+1-555-0189",
+      "email": "guest89@example.com"
+    },
+    "partySize": 5,
+    "startTime": "2025-12-02T15:45:00Z",
+    "endTime": "2025-12-02T18:15:00Z",
+    "durationMinutes": 150,
+    "status": "PENDING",
+    "priority": "STANDARD",
+    "source": "app",
+    "createdAt": "2025-12-02T15:45:00Z",
+    "updatedAt": "2025-12-02T18:15:00Z"
+  },
+  {
+    "id": "RES_GEN_90",
+    "tableId": "T6",
+    "customer": {
+      "name": "Guest 90",
+      "phone": "+1-555-0190",
+      "email": "guest90@example.com"
+    },
+    "partySize": 6,
+    "startTime": "2025-12-02T18:30:00Z",
+    "endTime": "2025-12-02T20:15:00Z",
+    "durationMinutes": 105,
+    "status": "NO_SHOW",
+    "priority": "LARGE_GROUP",
+    "source": "web",
+    "createdAt": "2025-12-02T18:30:00Z",
+    "updatedAt": "2025-12-02T20:15:00Z"
+  },
+  {
+    "id": "RES_GEN_91",
+    "tableId": "T6",
+    "customer": {
+      "name": "Guest 91",
+      "phone": "+1-555-0191",
+      "email": "guest91@example.com"
+    },
+    "partySize": 4,
+    "startTime": "2025-12-02T20:45:00Z",
+    "endTime": "2025-12-02T23:00:00Z",
+    "durationMinutes": 135,
+    "status": "CANCELLED",
+    "priority": "VIP",
+    "source": "app",
+    "createdAt": "2025-12-02T20:45:00Z",
+    "updatedAt": "2025-12-02T23:00:00Z"
+  },
+  {
+    "id": "RES_GEN_92",
+    "tableId": "T7",
+    "customer": {
+      "name": "Guest 92",
+      "phone": "+1-555-0192",
+      "email": "guest92@example.com"
+    },
+    "partySize": 5,
+    "startTime": "2025-12-02T11:30:00Z",
+    "endTime": "2025-12-02T13:15:00Z",
+    "durationMinutes": 105,
+    "status": "CANCELLED",
+    "priority": "STANDARD",
+    "source": "walkin",
+    "createdAt": "2025-12-02T11:30:00Z",
+    "updatedAt": "2025-12-02T13:15:00Z"
+  },
+  {
+    "id": "RES_GEN_93",
+    "tableId": "T7",
+    "customer": {
+      "name": "Guest 93",
+      "phone": "+1-555-0193",
+      "email": "guest93@example.com"
+    },
+    "partySize": 6,
+    "startTime": "2025-12-02T13:30:00Z",
+    "endTime": "2025-12-02T17:15:00Z",
+    "durationMinutes": 225,
+    "status": "FINISHED",
+    "priority": "LARGE_GROUP",
+    "source": "phone",
+    "createdAt": "2025-12-02T13:30:00Z",
+    "updatedAt": "2025-12-02T17:15:00Z"
+  },
+  {
+    "id": "RES_GEN_94",
+    "tableId": "T7",
+    "customer": {
+      "name": "Guest 94",
+      "phone": "+1-555-0194",
+      "email": "guest94@example.com"
+    },
+    "partySize": 4,
+    "startTime": "2025-12-02T17:30:00Z",
+    "endTime": "2025-12-02T19:30:00Z",
+    "durationMinutes": 120,
+    "status": "CONFIRMED",
+    "priority": "STANDARD",
+    "source": "walkin",
+    "createdAt": "2025-12-02T17:30:00Z",
+    "updatedAt": "2025-12-02T19:30:00Z"
+  },
+  {
+    "id": "RES_GEN_95",
+    "tableId": "T7",
+    "customer": {
+      "name": "Guest 95",
+      "phone": "+1-555-0195",
+      "email": "guest95@example.com"
+    },
+    "partySize": 5,
+    "startTime": "2025-12-02T19:45:00Z",
+    "endTime": "2025-12-02T21:30:00Z",
+    "durationMinutes": 105,
+    "status": "FINISHED",
+    "priority": "STANDARD",
+    "source": "walkin",
+    "createdAt": "2025-12-02T19:45:00Z",
+    "updatedAt": "2025-12-02T21:30:00Z"
+  },
+  {
+    "id": "RES_GEN_96",
+    "tableId": "T8",
+    "customer": {
+      "name": "Guest 96",
+      "phone": "+1-555-0196",
+      "email": "guest96@example.com"
+    },
+    "partySize": 4,
+    "startTime": "2025-12-02T11:30:00Z",
+    "endTime": "2025-12-02T13:45:00Z",
+    "durationMinutes": 135,
+    "status": "CONFIRMED",
+    "priority": "VIP",
+    "source": "walkin",
+    "createdAt": "2025-12-02T11:30:00Z",
+    "updatedAt": "2025-12-02T13:45:00Z"
+  },
+  {
+    "id": "RES_GEN_97",
+    "tableId": "T8",
+    "customer": {
+      "name": "Guest 97",
+      "phone": "+1-555-0197",
+      "email": "guest97@example.com"
+    },
+    "partySize": 6,
+    "startTime": "2025-12-02T14:00:00Z",
+    "endTime": "2025-12-02T17:30:00Z",
+    "durationMinutes": 210,
+    "status": "CONFIRMED",
+    "priority": "LARGE_GROUP",
+    "source": "walkin",
+    "createdAt": "2025-12-02T14:00:00Z",
+    "updatedAt": "2025-12-02T17:30:00Z"
+  },
+  {
+    "id": "RES_GEN_98",
+    "tableId": "T8",
+    "customer": {
+      "name": "Guest 98",
+      "phone": "+1-555-0198",
+      "email": "guest98@example.com"
+    },
+    "partySize": 7,
+    "startTime": "2025-12-02T18:15:00Z",
+    "endTime": "2025-12-02T19:45:00Z",
+    "durationMinutes": 90,
+    "status": "FINISHED",
+    "priority": "LARGE_GROUP",
+    "source": "app",
+    "createdAt": "2025-12-02T18:15:00Z",
+    "updatedAt": "2025-12-02T19:45:00Z"
+  },
+  {
+    "id": "RES_GEN_99",
+    "tableId": "T8",
+    "customer": {
+      "name": "Guest 99",
+      "phone": "+1-555-0199",
+      "email": "guest99@example.com"
+    },
+    "partySize": 6,
+    "startTime": "2025-12-02T20:30:00Z",
+    "endTime": "2025-12-03T00:00:00Z",
+    "durationMinutes": 210,
+    "status": "CANCELLED",
+    "priority": "LARGE_GROUP",
+    "source": "walkin",
+    "createdAt": "2025-12-02T20:30:00Z",
+    "updatedAt": "2025-12-03T00:00:00Z"
+  },
+  {
+    "id": "RES_GEN_100",
+    "tableId": "T9",
+    "customer": {
+      "name": "Guest 100",
+      "phone": "+1-555-0100",
+      "email": "guest100@example.com"
+    },
+    "partySize": 8,
+    "startTime": "2025-12-02T11:00:00Z",
+    "endTime": "2025-12-02T13:15:00Z",
+    "durationMinutes": 135,
+    "status": "CANCELLED",
+    "priority": "LARGE_GROUP",
+    "source": "walkin",
+    "createdAt": "2025-12-02T11:00:00Z",
+    "updatedAt": "2025-12-02T13:15:00Z"
+  },
+  {
+    "id": "RES_GEN_101",
+    "tableId": "T9",
+    "customer": {
+      "name": "Guest 101",
+      "phone": "+1-555-0101",
+      "email": "guest101@example.com"
+    },
+    "partySize": 7,
+    "startTime": "2025-12-02T14:00:00Z",
+    "endTime": "2025-12-02T16:30:00Z",
+    "durationMinutes": 150,
+    "status": "FINISHED",
+    "priority": "LARGE_GROUP",
+    "source": "app",
+    "createdAt": "2025-12-02T14:00:00Z",
+    "updatedAt": "2025-12-02T16:30:00Z"
+  },
+  {
+    "id": "RES_GEN_102",
+    "tableId": "T9",
+    "customer": {
+      "name": "Guest 102",
+      "phone": "+1-555-0102",
+      "email": "guest102@example.com"
+    },
+    "partySize": 6,
+    "startTime": "2025-12-02T17:15:00Z",
+    "endTime": "2025-12-02T18:45:00Z",
+    "durationMinutes": 90,
+    "status": "SEATED",
+    "priority": "LARGE_GROUP",
+    "source": "app",
+    "createdAt": "2025-12-02T17:15:00Z",
+    "updatedAt": "2025-12-02T18:45:00Z"
+  },
+  {
+    "id": "RES_GEN_103",
+    "tableId": "T9",
+    "customer": {
+      "name": "Guest 103",
+      "phone": "+1-555-0103",
+      "email": "guest103@example.com"
+    },
+    "partySize": 7,
+    "startTime": "2025-12-02T19:30:00Z",
+    "endTime": "2025-12-02T23:00:00Z",
+    "durationMinutes": 210,
+    "status": "SEATED",
+    "priority": "LARGE_GROUP",
+    "source": "app",
+    "createdAt": "2025-12-02T19:30:00Z",
+    "updatedAt": "2025-12-02T23:00:00Z"
+  },
+  {
+    "id": "RES_GEN_104",
+    "tableId": "T10",
+    "customer": {
+      "name": "Guest 104",
+      "phone": "+1-555-0104",
+      "email": "guest104@example.com"
+    },
+    "partySize": 4,
+    "startTime": "2025-12-02T11:15:00Z",
+    "endTime": "2025-12-02T14:15:00Z",
+    "durationMinutes": 180,
+    "status": "FINISHED",
+    "priority": "VIP",
+    "source": "walkin",
+    "createdAt": "2025-12-02T11:15:00Z",
+    "updatedAt": "2025-12-02T14:15:00Z"
+  },
+  {
+    "id": "RES_GEN_105",
+    "tableId": "T10",
+    "customer": {
+      "name": "Guest 105",
+      "phone": "+1-555-0105",
+      "email": "guest105@example.com"
+    },
+    "partySize": 3,
+    "startTime": "2025-12-02T15:00:00Z",
+    "endTime": "2025-12-02T18:00:00Z",
+    "durationMinutes": 180,
+    "status": "NO_SHOW",
+    "priority": "STANDARD",
+    "source": "phone",
+    "createdAt": "2025-12-02T15:00:00Z",
+    "updatedAt": "2025-12-02T18:00:00Z"
+  },
+  {
+    "id": "RES_GEN_106",
+    "tableId": "T10",
+    "customer": {
+      "name": "Guest 106",
+      "phone": "+1-555-0106",
+      "email": "guest106@example.com"
+    },
+    "partySize": 3,
+    "startTime": "2025-12-02T18:45:00Z",
+    "endTime": "2025-12-02T21:15:00Z",
+    "durationMinutes": 150,
+    "status": "NO_SHOW",
+    "priority": "VIP",
+    "source": "walkin",
+    "createdAt": "2025-12-02T18:45:00Z",
+    "updatedAt": "2025-12-02T21:15:00Z"
+  },
+  {
+    "id": "RES_GEN_107",
+    "tableId": "T10",
+    "customer": {
+      "name": "Guest 107",
+      "phone": "+1-555-0107",
+      "email": "guest107@example.com"
+    },
+    "partySize": 4,
+    "startTime": "2025-12-02T21:30:00Z",
+    "endTime": "2025-12-02T23:45:00Z",
+    "durationMinutes": 135,
+    "status": "NO_SHOW",
+    "priority": "VIP",
+    "source": "web",
+    "createdAt": "2025-12-02T21:30:00Z",
+    "updatedAt": "2025-12-02T23:45:00Z"
+  },
+  {
+    "id": "RES_GEN_108",
+    "tableId": "T11",
+    "customer": {
+      "name": "Guest 108",
+      "phone": "+1-555-0108",
+      "email": "guest108@example.com"
+    },
+    "partySize": 2,
+    "startTime": "2025-12-02T11:30:00Z",
+    "endTime": "2025-12-02T13:00:00Z",
+    "durationMinutes": 90,
+    "status": "FINISHED",
+    "priority": "VIP",
+    "source": "phone",
+    "createdAt": "2025-12-02T11:30:00Z",
+    "updatedAt": "2025-12-02T13:00:00Z"
+  },
+  {
+    "id": "RES_GEN_109",
+    "tableId": "T11",
+    "customer": {
+      "name": "Guest 109",
+      "phone": "+1-555-0109",
+      "email": "guest109@example.com"
+    },
+    "partySize": 2,
+    "startTime": "2025-12-02T13:30:00Z",
+    "endTime": "2025-12-02T15:15:00Z",
+    "durationMinutes": 105,
+    "status": "CONFIRMED",
+    "priority": "VIP",
+    "source": "walkin",
+    "createdAt": "2025-12-02T13:30:00Z",
+    "updatedAt": "2025-12-02T15:15:00Z"
+  },
+  {
+    "id": "RES_GEN_110",
+    "tableId": "T11",
+    "customer": {
+      "name": "Guest 110",
+      "phone": "+1-555-0110",
+      "email": "guest110@example.com"
+    },
+    "partySize": 2,
+    "startTime": "2025-12-02T15:45:00Z",
+    "endTime": "2025-12-02T18:45:00Z",
+    "durationMinutes": 180,
+    "status": "SEATED",
+    "priority": "VIP",
+    "source": "web",
+    "createdAt": "2025-12-02T15:45:00Z",
+    "updatedAt": "2025-12-02T18:45:00Z"
+  },
+  {
+    "id": "RES_GEN_111",
+    "tableId": "T11",
+    "customer": {
+      "name": "Guest 111",
+      "phone": "+1-555-0111",
+      "email": "guest111@example.com"
+    },
+    "partySize": 2,
+    "startTime": "2025-12-02T19:30:00Z",
+    "endTime": "2025-12-02T21:00:00Z",
+    "durationMinutes": 90,
+    "status": "FINISHED",
+    "priority": "VIP",
+    "source": "app",
+    "createdAt": "2025-12-02T19:30:00Z",
+    "updatedAt": "2025-12-02T21:00:00Z"
+  },
+  {
+    "id": "RES_GEN_112",
+    "tableId": "T12",
+    "customer": {
+      "name": "Guest 112",
+      "phone": "+1-555-0112",
+      "email": "guest112@example.com"
+    },
+    "partySize": 2,
+    "startTime": "2025-12-02T11:15:00Z",
+    "endTime": "2025-12-02T14:30:00Z",
+    "durationMinutes": 195,
+    "status": "SEATED",
+    "priority": "VIP",
+    "source": "app",
+    "createdAt": "2025-12-02T11:15:00Z",
+    "updatedAt": "2025-12-02T14:30:00Z"
+  },
+  {
+    "id": "RES_GEN_113",
+    "tableId": "T12",
+    "customer": {
+      "name": "Guest 113",
+      "phone": "+1-555-0113",
+      "email": "guest113@example.com"
+    },
+    "partySize": 2,
+    "startTime": "2025-12-02T14:45:00Z",
+    "endTime": "2025-12-02T18:00:00Z",
+    "durationMinutes": 195,
+    "status": "FINISHED",
+    "priority": "STANDARD",
+    "source": "app",
+    "createdAt": "2025-12-02T14:45:00Z",
+    "updatedAt": "2025-12-02T18:00:00Z"
+  },
+  {
+    "id": "RES_GEN_114",
+    "tableId": "T12",
+    "customer": {
+      "name": "Guest 114",
+      "phone": "+1-555-0114",
+      "email": "guest114@example.com"
+    },
+    "partySize": 2,
+    "startTime": "2025-12-02T18:15:00Z",
+    "endTime": "2025-12-02T21:15:00Z",
+    "durationMinutes": 180,
+    "status": "SEATED",
+    "priority": "VIP",
+    "source": "web",
+    "createdAt": "2025-12-02T18:15:00Z",
+    "updatedAt": "2025-12-02T21:15:00Z"
+  },
+  {
+    "id": "RES_GEN_115",
+    "tableId": "T12",
+    "customer": {
+      "name": "Guest 115",
+      "phone": "+1-555-0115",
+      "email": "guest115@example.com"
+    },
+    "partySize": 2,
+    "startTime": "2025-12-02T22:00:00Z",
+    "endTime": "2025-12-03T00:00:00Z",
+    "durationMinutes": 120,
+    "status": "SEATED",
+    "priority": "STANDARD",
+    "source": "walkin",
+    "createdAt": "2025-12-02T22:00:00Z",
+    "updatedAt": "2025-12-03T00:00:00Z"
+  },
+  {
+    "id": "RES_GEN_116",
+    "tableId": "T13",
+    "customer": {
+      "name": "Guest 116",
+      "phone": "+1-555-0116",
+      "email": "guest116@example.com"
+    },
+    "partySize": 3,
+    "startTime": "2025-12-02T11:30:00Z",
+    "endTime": "2025-12-02T15:30:00Z",
+    "durationMinutes": 240,
+    "status": "FINISHED",
+    "priority": "STANDARD",
+    "source": "web",
+    "createdAt": "2025-12-02T11:30:00Z",
+    "updatedAt": "2025-12-02T15:30:00Z"
+  },
+  {
+    "id": "RES_GEN_117",
+    "tableId": "T13",
+    "customer": {
+      "name": "Guest 117",
+      "phone": "+1-555-0117",
+      "email": "guest117@example.com"
+    },
+    "partySize": 3,
+    "startTime": "2025-12-02T16:15:00Z",
+    "endTime": "2025-12-02T19:15:00Z",
+    "durationMinutes": 180,
+    "status": "CANCELLED",
+    "priority": "VIP",
+    "source": "web",
+    "createdAt": "2025-12-02T16:15:00Z",
+    "updatedAt": "2025-12-02T19:15:00Z"
+  },
+  {
+    "id": "RES_GEN_118",
+    "tableId": "T13",
+    "customer": {
+      "name": "Guest 118",
+      "phone": "+1-555-0118",
+      "email": "guest118@example.com"
+    },
+    "partySize": 3,
+    "startTime": "2025-12-02T20:00:00Z",
+    "endTime": "2025-12-02T23:30:00Z",
+    "durationMinutes": 210,
+    "status": "SEATED",
+    "priority": "STANDARD",
+    "notes": "Generated for stress testing",
+    "source": "walkin",
+    "createdAt": "2025-12-02T20:00:00Z",
+    "updatedAt": "2025-12-02T23:30:00Z"
+  },
+  {
+    "id": "RES_GEN_119",
+    "tableId": "T14",
+    "customer": {
+      "name": "Guest 119",
+      "phone": "+1-555-0119",
+      "email": "guest119@example.com"
+    },
+    "partySize": 4,
+    "startTime": "2025-12-02T11:30:00Z",
+    "endTime": "2025-12-02T15:15:00Z",
+    "durationMinutes": 225,
+    "status": "NO_SHOW",
+    "priority": "STANDARD",
+    "source": "walkin",
+    "createdAt": "2025-12-02T11:30:00Z",
+    "updatedAt": "2025-12-02T15:15:00Z"
+  },
+  {
+    "id": "RES_GEN_120",
+    "tableId": "T14",
+    "customer": {
+      "name": "Guest 120",
+      "phone": "+1-555-0120",
+      "email": "guest120@example.com"
+    },
+    "partySize": 3,
+    "startTime": "2025-12-02T16:00:00Z",
+    "endTime": "2025-12-02T19:15:00Z",
+    "durationMinutes": 195,
+    "status": "PENDING",
+    "priority": "VIP",
+    "source": "phone",
+    "createdAt": "2025-12-02T16:00:00Z",
+    "updatedAt": "2025-12-02T19:15:00Z"
+  },
+  {
+    "id": "RES_GEN_121",
+    "tableId": "T14",
+    "customer": {
+      "name": "Guest 121",
+      "phone": "+1-555-0121",
+      "email": "guest121@example.com"
+    },
+    "partySize": 4,
+    "startTime": "2025-12-02T19:30:00Z",
+    "endTime": "2025-12-02T22:15:00Z",
+    "durationMinutes": 165,
+    "status": "NO_SHOW",
+    "priority": "VIP",
+    "notes": "Generated for stress testing",
+    "source": "walkin",
+    "createdAt": "2025-12-02T19:30:00Z",
+    "updatedAt": "2025-12-02T22:15:00Z"
+  },
+  {
+    "id": "RES_GEN_122",
+    "tableId": "T15",
+    "customer": {
+      "name": "Guest 122",
+      "phone": "+1-555-0122",
+      "email": "guest122@example.com"
+    },
+    "partySize": 4,
+    "startTime": "2025-12-02T11:30:00Z",
+    "endTime": "2025-12-02T14:30:00Z",
+    "durationMinutes": 180,
+    "status": "NO_SHOW",
+    "priority": "STANDARD",
+    "source": "app",
+    "createdAt": "2025-12-02T11:30:00Z",
+    "updatedAt": "2025-12-02T14:30:00Z"
+  },
+  {
+    "id": "RES_GEN_123",
+    "tableId": "T15",
+    "customer": {
+      "name": "Guest 123",
+      "phone": "+1-555-0123",
+      "email": "guest123@example.com"
+    },
+    "partySize": 4,
+    "startTime": "2025-12-02T14:45:00Z",
+    "endTime": "2025-12-02T17:15:00Z",
+    "durationMinutes": 150,
+    "status": "NO_SHOW",
+    "priority": "VIP",
+    "source": "app",
+    "createdAt": "2025-12-02T14:45:00Z",
+    "updatedAt": "2025-12-02T17:15:00Z"
+  },
+  {
+    "id": "RES_GEN_124",
+    "tableId": "T15",
+    "customer": {
+      "name": "Guest 124",
+      "phone": "+1-555-0124",
+      "email": "guest124@example.com"
+    },
+    "partySize": 2,
+    "startTime": "2025-12-02T17:45:00Z",
+    "endTime": "2025-12-02T21:00:00Z",
+    "durationMinutes": 195,
+    "status": "SEATED",
+    "priority": "STANDARD",
+    "source": "web",
+    "createdAt": "2025-12-02T17:45:00Z",
+    "updatedAt": "2025-12-02T21:00:00Z"
+  },
+  {
+    "id": "RES_GEN_125",
+    "tableId": "T16",
+    "customer": {
+      "name": "Guest 125",
+      "phone": "+1-555-0125",
+      "email": "guest125@example.com"
+    },
+    "partySize": 2,
+    "startTime": "2025-12-02T11:15:00Z",
+    "endTime": "2025-12-02T14:00:00Z",
+    "durationMinutes": 165,
+    "status": "FINISHED",
+    "priority": "VIP",
+    "source": "app",
+    "createdAt": "2025-12-02T11:15:00Z",
+    "updatedAt": "2025-12-02T14:00:00Z"
+  },
+  {
+    "id": "RES_GEN_126",
+    "tableId": "T16",
+    "customer": {
+      "name": "Guest 126",
+      "phone": "+1-555-0126",
+      "email": "guest126@example.com"
+    },
+    "partySize": 2,
+    "startTime": "2025-12-02T14:45:00Z",
+    "endTime": "2025-12-02T16:15:00Z",
+    "durationMinutes": 90,
+    "status": "PENDING",
+    "priority": "STANDARD",
+    "source": "web",
+    "createdAt": "2025-12-02T14:45:00Z",
+    "updatedAt": "2025-12-02T16:15:00Z"
+  },
+  {
+    "id": "RES_GEN_127",
+    "tableId": "T16",
+    "customer": {
+      "name": "Guest 127",
+      "phone": "+1-555-0127",
+      "email": "guest127@example.com"
+    },
+    "partySize": 2,
+    "startTime": "2025-12-02T16:45:00Z",
+    "endTime": "2025-12-02T19:45:00Z",
+    "durationMinutes": 180,
+    "status": "CANCELLED",
+    "priority": "VIP",
+    "source": "phone",
+    "createdAt": "2025-12-02T16:45:00Z",
+    "updatedAt": "2025-12-02T19:45:00Z"
+  },
+  {
+    "id": "RES_GEN_128",
+    "tableId": "T16",
+    "customer": {
+      "name": "Guest 128",
+      "phone": "+1-555-0128",
+      "email": "guest128@example.com"
+    },
+    "partySize": 3,
+    "startTime": "2025-12-02T20:00:00Z",
+    "endTime": "2025-12-02T22:00:00Z",
+    "durationMinutes": 120,
+    "status": "CONFIRMED",
+    "priority": "VIP",
+    "source": "web",
+    "createdAt": "2025-12-02T20:00:00Z",
+    "updatedAt": "2025-12-02T22:00:00Z"
+  },
+  {
+    "id": "RES_GEN_129",
+    "tableId": "T16",
+    "customer": {
+      "name": "Guest 129",
+      "phone": "+1-555-0129",
+      "email": "guest129@example.com"
+    },
+    "partySize": 3,
+    "startTime": "2025-12-02T22:15:00Z",
+    "endTime": "2025-12-03T00:00:00Z",
+    "durationMinutes": 105,
+    "status": "CANCELLED",
+    "priority": "VIP",
+    "source": "web",
+    "createdAt": "2025-12-02T22:15:00Z",
+    "updatedAt": "2025-12-03T00:00:00Z"
+  },
+  {
+    "id": "RES_GEN_130",
+    "tableId": "T17",
+    "customer": {
+      "name": "Guest 130",
+      "phone": "+1-555-0130",
+      "email": "guest130@example.com"
+    },
+    "partySize": 4,
+    "startTime": "2025-12-02T11:00:00Z",
+    "endTime": "2025-12-02T12:45:00Z",
+    "durationMinutes": 105,
+    "status": "FINISHED",
+    "priority": "STANDARD",
+    "source": "walkin",
+    "createdAt": "2025-12-02T11:00:00Z",
+    "updatedAt": "2025-12-02T12:45:00Z"
+  },
+  {
+    "id": "RES_GEN_131",
+    "tableId": "T17",
+    "customer": {
+      "name": "Guest 131",
+      "phone": "+1-555-0131",
+      "email": "guest131@example.com"
+    },
+    "partySize": 4,
+    "startTime": "2025-12-02T13:00:00Z",
+    "endTime": "2025-12-02T16:00:00Z",
+    "durationMinutes": 180,
+    "status": "CONFIRMED",
+    "priority": "STANDARD",
+    "notes": "Generated for stress testing",
+    "source": "phone",
+    "createdAt": "2025-12-02T13:00:00Z",
+    "updatedAt": "2025-12-02T16:00:00Z"
+  },
+  {
+    "id": "RES_GEN_132",
+    "tableId": "T17",
+    "customer": {
+      "name": "Guest 132",
+      "phone": "+1-555-0132",
+      "email": "guest132@example.com"
+    },
+    "partySize": 4,
+    "startTime": "2025-12-02T16:30:00Z",
+    "endTime": "2025-12-02T20:00:00Z",
+    "durationMinutes": 210,
+    "status": "NO_SHOW",
+    "priority": "STANDARD",
+    "source": "web",
+    "createdAt": "2025-12-02T16:30:00Z",
+    "updatedAt": "2025-12-02T20:00:00Z"
+  },
+  {
+    "id": "RES_GEN_133",
+    "tableId": "T17",
+    "customer": {
+      "name": "Guest 133",
+      "phone": "+1-555-0133",
+      "email": "guest133@example.com"
+    },
+    "partySize": 3,
+    "startTime": "2025-12-02T20:30:00Z",
+    "endTime": "2025-12-02T22:30:00Z",
+    "durationMinutes": 120,
+    "status": "FINISHED",
+    "priority": "STANDARD",
+    "source": "walkin",
+    "createdAt": "2025-12-02T20:30:00Z",
+    "updatedAt": "2025-12-02T22:30:00Z"
+  },
+  {
+    "id": "RES_GEN_134",
+    "tableId": "T18",
+    "customer": {
+      "name": "Guest 134",
+      "phone": "+1-555-0134",
+      "email": "guest134@example.com"
+    },
+    "partySize": 4,
+    "startTime": "2025-12-02T11:30:00Z",
+    "endTime": "2025-12-02T15:30:00Z",
+    "durationMinutes": 240,
+    "status": "NO_SHOW",
+    "priority": "VIP",
+    "notes": "Generated for stress testing",
+    "source": "web",
+    "createdAt": "2025-12-02T11:30:00Z",
+    "updatedAt": "2025-12-02T15:30:00Z"
+  },
+  {
+    "id": "RES_GEN_135",
+    "tableId": "T18",
+    "customer": {
+      "name": "Guest 135",
+      "phone": "+1-555-0135",
+      "email": "guest135@example.com"
+    },
+    "partySize": 6,
+    "startTime": "2025-12-02T15:45:00Z",
+    "endTime": "2025-12-02T18:00:00Z",
+    "durationMinutes": 135,
+    "status": "FINISHED",
+    "priority": "LARGE_GROUP",
+    "source": "walkin",
+    "createdAt": "2025-12-02T15:45:00Z",
+    "updatedAt": "2025-12-02T18:00:00Z"
+  },
+  {
+    "id": "RES_GEN_136",
+    "tableId": "T18",
+    "customer": {
+      "name": "Guest 136",
+      "phone": "+1-555-0136",
+      "email": "guest136@example.com"
+    },
+    "partySize": 6,
+    "startTime": "2025-12-02T18:45:00Z",
+    "endTime": "2025-12-02T22:00:00Z",
+    "durationMinutes": 195,
+    "status": "CANCELLED",
+    "priority": "LARGE_GROUP",
+    "source": "phone",
+    "createdAt": "2025-12-02T18:45:00Z",
+    "updatedAt": "2025-12-02T22:00:00Z"
+  },
+  {
+    "id": "RES_GEN_137",
+    "tableId": "T19",
+    "customer": {
+      "name": "Guest 137",
+      "phone": "+1-555-0137",
+      "email": "guest137@example.com"
+    },
+    "partySize": 8,
+    "startTime": "2025-12-02T11:00:00Z",
+    "endTime": "2025-12-02T14:30:00Z",
+    "durationMinutes": 210,
+    "status": "FINISHED",
+    "priority": "LARGE_GROUP",
+    "source": "walkin",
+    "createdAt": "2025-12-02T11:00:00Z",
+    "updatedAt": "2025-12-02T14:30:00Z"
+  },
+  {
+    "id": "RES_GEN_138",
+    "tableId": "T19",
+    "customer": {
+      "name": "Guest 138",
+      "phone": "+1-555-0138",
+      "email": "guest138@example.com"
+    },
+    "partySize": 5,
+    "startTime": "2025-12-02T14:45:00Z",
+    "endTime": "2025-12-02T17:00:00Z",
+    "durationMinutes": 135,
+    "status": "NO_SHOW",
+    "priority": "STANDARD",
+    "source": "app",
+    "createdAt": "2025-12-02T14:45:00Z",
+    "updatedAt": "2025-12-02T17:00:00Z"
+  },
+  {
+    "id": "RES_GEN_139",
+    "tableId": "T19",
+    "customer": {
+      "name": "Guest 139",
+      "phone": "+1-555-0139",
+      "email": "guest139@example.com"
+    },
+    "partySize": 4,
+    "startTime": "2025-12-02T17:45:00Z",
+    "endTime": "2025-12-02T20:00:00Z",
+    "durationMinutes": 135,
+    "status": "CONFIRMED",
+    "priority": "STANDARD",
+    "source": "app",
+    "createdAt": "2025-12-02T17:45:00Z",
+    "updatedAt": "2025-12-02T20:00:00Z"
+  },
+  {
+    "id": "RES_GEN_140",
+    "tableId": "T20",
+    "customer": {
+      "name": "Guest 140",
+      "phone": "+1-555-0140",
+      "email": "guest140@example.com"
+    },
+    "partySize": 7,
+    "startTime": "2025-12-02T11:00:00Z",
+    "endTime": "2025-12-02T14:00:00Z",
+    "durationMinutes": 180,
+    "status": "NO_SHOW",
+    "priority": "LARGE_GROUP",
+    "source": "walkin",
+    "createdAt": "2025-12-02T11:00:00Z",
+    "updatedAt": "2025-12-02T14:00:00Z"
+  },
+  {
+    "id": "RES_GEN_141",
+    "tableId": "T20",
+    "customer": {
+      "name": "Guest 141",
+      "phone": "+1-555-0141",
+      "email": "guest141@example.com"
+    },
+    "partySize": 7,
+    "startTime": "2025-12-02T14:45:00Z",
+    "endTime": "2025-12-02T17:45:00Z",
+    "durationMinutes": 180,
+    "status": "PENDING",
+    "priority": "LARGE_GROUP",
+    "source": "walkin",
+    "createdAt": "2025-12-02T14:45:00Z",
+    "updatedAt": "2025-12-02T17:45:00Z"
+  },
+  {
+    "id": "RES_GEN_142",
+    "tableId": "T20",
+    "customer": {
+      "name": "Guest 142",
+      "phone": "+1-555-0142",
+      "email": "guest142@example.com"
+    },
+    "partySize": 6,
+    "startTime": "2025-12-02T18:15:00Z",
+    "endTime": "2025-12-02T21:00:00Z",
+    "durationMinutes": 165,
+    "status": "FINISHED",
+    "priority": "LARGE_GROUP",
+    "notes": "Generated for stress testing",
+    "source": "walkin",
+    "createdAt": "2025-12-02T18:15:00Z",
+    "updatedAt": "2025-12-02T21:00:00Z"
+  },
+  {
+    "id": "RES_GEN_143",
+    "tableId": "T20",
+    "customer": {
+      "name": "Guest 143",
+      "phone": "+1-555-0143",
+      "email": "guest143@example.com"
+    },
+    "partySize": 7,
+    "startTime": "2025-12-02T21:45:00Z",
+    "endTime": "2025-12-03T00:00:00Z",
+    "durationMinutes": 135,
+    "status": "NO_SHOW",
+    "priority": "LARGE_GROUP",
+    "source": "app",
+    "createdAt": "2025-12-02T21:45:00Z",
+    "updatedAt": "2025-12-03T00:00:00Z"
+  },
+  {
+    "id": "RES_GEN_144",
+    "tableId": "T1",
+    "customer": {
+      "name": "Guest 144",
+      "phone": "+1-555-0144",
+      "email": "guest144@example.com"
+    },
+    "partySize": 2,
+    "startTime": "2025-12-03T11:30:00Z",
+    "endTime": "2025-12-03T14:00:00Z",
+    "durationMinutes": 150,
+    "status": "NO_SHOW",
+    "priority": "VIP",
+    "notes": "Generated for stress testing",
+    "source": "walkin",
+    "createdAt": "2025-12-03T11:30:00Z",
+    "updatedAt": "2025-12-03T14:00:00Z"
+  },
+  {
+    "id": "RES_GEN_145",
+    "tableId": "T1",
+    "customer": {
+      "name": "Guest 145",
+      "phone": "+1-555-0145",
+      "email": "guest145@example.com"
+    },
+    "partySize": 2,
+    "startTime": "2025-12-03T14:30:00Z",
+    "endTime": "2025-12-03T18:15:00Z",
+    "durationMinutes": 225,
+    "status": "FINISHED",
+    "priority": "STANDARD",
+    "source": "walkin",
+    "createdAt": "2025-12-03T14:30:00Z",
+    "updatedAt": "2025-12-03T18:15:00Z"
+  },
+  {
+    "id": "RES_GEN_146",
+    "tableId": "T1",
+    "customer": {
+      "name": "Guest 146",
+      "phone": "+1-555-0146",
+      "email": "guest146@example.com"
+    },
+    "partySize": 2,
+    "startTime": "2025-12-03T19:00:00Z",
+    "endTime": "2025-12-03T20:30:00Z",
+    "durationMinutes": 90,
+    "status": "SEATED",
+    "priority": "STANDARD",
+    "source": "phone",
+    "createdAt": "2025-12-03T19:00:00Z",
+    "updatedAt": "2025-12-03T20:30:00Z"
+  },
+  {
+    "id": "RES_GEN_147",
+    "tableId": "T1",
+    "customer": {
+      "name": "Guest 147",
+      "phone": "+1-555-0147",
+      "email": "guest147@example.com"
+    },
+    "partySize": 2,
+    "startTime": "2025-12-03T21:00:00Z",
+    "endTime": "2025-12-03T22:45:00Z",
+    "durationMinutes": 105,
+    "status": "NO_SHOW",
+    "priority": "STANDARD",
+    "source": "walkin",
+    "createdAt": "2025-12-03T21:00:00Z",
+    "updatedAt": "2025-12-03T22:45:00Z"
+  },
+  {
+    "id": "RES_GEN_148",
+    "tableId": "T2",
+    "customer": {
+      "name": "Guest 148",
+      "phone": "+1-555-0148",
+      "email": "guest148@example.com"
+    },
+    "partySize": 2,
+    "startTime": "2025-12-03T11:15:00Z",
+    "endTime": "2025-12-03T12:45:00Z",
+    "durationMinutes": 90,
+    "status": "CONFIRMED",
+    "priority": "STANDARD",
+    "source": "walkin",
+    "createdAt": "2025-12-03T11:15:00Z",
+    "updatedAt": "2025-12-03T12:45:00Z"
+  },
+  {
+    "id": "RES_GEN_149",
+    "tableId": "T2",
+    "customer": {
+      "name": "Guest 149",
+      "phone": "+1-555-0149",
+      "email": "guest149@example.com"
+    },
+    "partySize": 2,
+    "startTime": "2025-12-03T13:15:00Z",
+    "endTime": "2025-12-03T15:15:00Z",
+    "durationMinutes": 120,
+    "status": "PENDING",
+    "priority": "STANDARD",
+    "source": "web",
+    "createdAt": "2025-12-03T13:15:00Z",
+    "updatedAt": "2025-12-03T15:15:00Z"
+  },
+  {
+    "id": "RES_GEN_150",
+    "tableId": "T2",
+    "customer": {
+      "name": "Guest 150",
+      "phone": "+1-555-0150",
+      "email": "guest150@example.com"
+    },
+    "partySize": 2,
+    "startTime": "2025-12-03T15:30:00Z",
+    "endTime": "2025-12-03T18:30:00Z",
+    "durationMinutes": 180,
+    "status": "CONFIRMED",
+    "priority": "STANDARD",
+    "source": "phone",
+    "createdAt": "2025-12-03T15:30:00Z",
+    "updatedAt": "2025-12-03T18:30:00Z"
+  },
+  {
+    "id": "RES_GEN_151",
+    "tableId": "T2",
+    "customer": {
+      "name": "Guest 151",
+      "phone": "+1-555-0151",
+      "email": "guest151@example.com"
+    },
+    "partySize": 2,
+    "startTime": "2025-12-03T19:00:00Z",
+    "endTime": "2025-12-03T22:30:00Z",
+    "durationMinutes": 210,
+    "status": "SEATED",
+    "priority": "STANDARD",
+    "source": "phone",
+    "createdAt": "2025-12-03T19:00:00Z",
+    "updatedAt": "2025-12-03T22:30:00Z"
+  },
+  {
+    "id": "RES_GEN_152",
+    "tableId": "T3",
+    "customer": {
+      "name": "Guest 152",
+      "phone": "+1-555-0152",
+      "email": "guest152@example.com"
+    },
+    "partySize": 4,
+    "startTime": "2025-12-03T11:15:00Z",
+    "endTime": "2025-12-03T15:15:00Z",
+    "durationMinutes": 240,
+    "status": "CONFIRMED",
+    "priority": "VIP",
+    "source": "phone",
+    "createdAt": "2025-12-03T11:15:00Z",
+    "updatedAt": "2025-12-03T15:15:00Z"
+  },
+  {
+    "id": "RES_GEN_153",
+    "tableId": "T3",
+    "customer": {
+      "name": "Guest 153",
+      "phone": "+1-555-0153",
+      "email": "guest153@example.com"
+    },
+    "partySize": 4,
+    "startTime": "2025-12-03T16:00:00Z",
+    "endTime": "2025-12-03T18:15:00Z",
+    "durationMinutes": 135,
+    "status": "FINISHED",
+    "priority": "STANDARD",
+    "source": "phone",
+    "createdAt": "2025-12-03T16:00:00Z",
+    "updatedAt": "2025-12-03T18:15:00Z"
+  },
+  {
+    "id": "RES_GEN_154",
+    "tableId": "T3",
+    "customer": {
+      "name": "Guest 154",
+      "phone": "+1-555-0154",
+      "email": "guest154@example.com"
+    },
+    "partySize": 4,
+    "startTime": "2025-12-03T18:45:00Z",
+    "endTime": "2025-12-03T22:15:00Z",
+    "durationMinutes": 210,
+    "status": "SEATED",
+    "priority": "VIP",
+    "source": "phone",
+    "createdAt": "2025-12-03T18:45:00Z",
+    "updatedAt": "2025-12-03T22:15:00Z"
+  },
+  {
+    "id": "RES_GEN_155",
+    "tableId": "T4",
+    "customer": {
+      "name": "Guest 155",
+      "phone": "+1-555-0155",
+      "email": "guest155@example.com"
+    },
+    "partySize": 4,
+    "startTime": "2025-12-03T11:30:00Z",
+    "endTime": "2025-12-03T15:15:00Z",
+    "durationMinutes": 225,
+    "status": "NO_SHOW",
+    "priority": "STANDARD",
+    "source": "walkin",
+    "createdAt": "2025-12-03T11:30:00Z",
+    "updatedAt": "2025-12-03T15:15:00Z"
+  },
+  {
+    "id": "RES_GEN_156",
+    "tableId": "T4",
+    "customer": {
+      "name": "Guest 156",
+      "phone": "+1-555-0156",
+      "email": "guest156@example.com"
+    },
+    "partySize": 3,
+    "startTime": "2025-12-03T15:45:00Z",
+    "endTime": "2025-12-03T18:00:00Z",
+    "durationMinutes": 135,
+    "status": "PENDING",
+    "priority": "STANDARD",
+    "source": "walkin",
+    "createdAt": "2025-12-03T15:45:00Z",
+    "updatedAt": "2025-12-03T18:00:00Z"
+  },
+  {
+    "id": "RES_GEN_157",
+    "tableId": "T4",
+    "customer": {
+      "name": "Guest 157",
+      "phone": "+1-555-0157",
+      "email": "guest157@example.com"
+    },
+    "partySize": 3,
+    "startTime": "2025-12-03T18:45:00Z",
+    "endTime": "2025-12-03T22:45:00Z",
+    "durationMinutes": 240,
+    "status": "SEATED",
+    "priority": "STANDARD",
+    "source": "web",
+    "createdAt": "2025-12-03T18:45:00Z",
+    "updatedAt": "2025-12-03T22:45:00Z"
+  },
+  {
+    "id": "RES_GEN_158",
+    "tableId": "T5",
+    "customer": {
+      "name": "Guest 158",
+      "phone": "+1-555-0158",
+      "email": "guest158@example.com"
+    },
+    "partySize": 4,
+    "startTime": "2025-12-03T11:30:00Z",
+    "endTime": "2025-12-03T15:15:00Z",
+    "durationMinutes": 225,
+    "status": "CONFIRMED",
+    "priority": "VIP",
+    "notes": "Generated for stress testing",
+    "source": "app",
+    "createdAt": "2025-12-03T11:30:00Z",
+    "updatedAt": "2025-12-03T15:15:00Z"
+  },
+  {
+    "id": "RES_GEN_159",
+    "tableId": "T5",
+    "customer": {
+      "name": "Guest 159",
+      "phone": "+1-555-0159",
+      "email": "guest159@example.com"
+    },
+    "partySize": 2,
+    "startTime": "2025-12-03T15:45:00Z",
+    "endTime": "2025-12-03T17:30:00Z",
+    "durationMinutes": 105,
+    "status": "NO_SHOW",
+    "priority": "VIP",
+    "source": "web",
+    "createdAt": "2025-12-03T15:45:00Z",
+    "updatedAt": "2025-12-03T17:30:00Z"
+  },
+  {
+    "id": "RES_GEN_160",
+    "tableId": "T5",
+    "customer": {
+      "name": "Guest 160",
+      "phone": "+1-555-0160",
+      "email": "guest160@example.com"
+    },
+    "partySize": 2,
+    "startTime": "2025-12-03T18:15:00Z",
+    "endTime": "2025-12-03T20:30:00Z",
+    "durationMinutes": 135,
+    "status": "SEATED",
+    "priority": "STANDARD",
+    "source": "web",
+    "createdAt": "2025-12-03T18:15:00Z",
+    "updatedAt": "2025-12-03T20:30:00Z"
+  },
+  {
+    "id": "RES_GEN_161",
+    "tableId": "T5",
+    "customer": {
+      "name": "Guest 161",
+      "phone": "+1-555-0161",
+      "email": "guest161@example.com"
+    },
+    "partySize": 2,
+    "startTime": "2025-12-03T21:15:00Z",
+    "endTime": "2025-12-03T23:45:00Z",
+    "durationMinutes": 150,
+    "status": "PENDING",
+    "priority": "VIP",
+    "source": "app",
+    "createdAt": "2025-12-03T21:15:00Z",
+    "updatedAt": "2025-12-03T23:45:00Z"
+  },
+  {
+    "id": "RES_GEN_162",
+    "tableId": "T6",
+    "customer": {
+      "name": "Guest 162",
+      "phone": "+1-555-0162",
+      "email": "guest162@example.com"
+    },
+    "partySize": 5,
+    "startTime": "2025-12-03T11:30:00Z",
+    "endTime": "2025-12-03T13:15:00Z",
+    "durationMinutes": 105,
+    "status": "CONFIRMED",
+    "priority": "VIP",
+    "source": "walkin",
+    "createdAt": "2025-12-03T11:30:00Z",
+    "updatedAt": "2025-12-03T13:15:00Z"
+  },
+  {
+    "id": "RES_GEN_163",
+    "tableId": "T6",
+    "customer": {
+      "name": "Guest 163",
+      "phone": "+1-555-0163",
+      "email": "guest163@example.com"
+    },
+    "partySize": 6,
+    "startTime": "2025-12-03T13:45:00Z",
+    "endTime": "2025-12-03T16:45:00Z",
+    "durationMinutes": 180,
+    "status": "CANCELLED",
+    "priority": "LARGE_GROUP",
+    "source": "web",
+    "createdAt": "2025-12-03T13:45:00Z",
+    "updatedAt": "2025-12-03T16:45:00Z"
+  },
+  {
+    "id": "RES_GEN_164",
+    "tableId": "T6",
+    "customer": {
+      "name": "Guest 164",
+      "phone": "+1-555-0164",
+      "email": "guest164@example.com"
+    },
+    "partySize": 4,
+    "startTime": "2025-12-03T17:30:00Z",
+    "endTime": "2025-12-03T20:45:00Z",
+    "durationMinutes": 195,
+    "status": "NO_SHOW",
+    "priority": "STANDARD",
+    "source": "app",
+    "createdAt": "2025-12-03T17:30:00Z",
+    "updatedAt": "2025-12-03T20:45:00Z"
+  },
+  {
+    "id": "RES_GEN_165",
+    "tableId": "T6",
+    "customer": {
+      "name": "Guest 165",
+      "phone": "+1-555-0165",
+      "email": "guest165@example.com"
+    },
+    "partySize": 5,
+    "startTime": "2025-12-03T21:30:00Z",
+    "endTime": "2025-12-03T23:45:00Z",
+    "durationMinutes": 135,
+    "status": "CONFIRMED",
+    "priority": "STANDARD",
+    "source": "phone",
+    "createdAt": "2025-12-03T21:30:00Z",
+    "updatedAt": "2025-12-03T23:45:00Z"
+  },
+  {
+    "id": "RES_GEN_166",
+    "tableId": "T7",
+    "customer": {
+      "name": "Guest 166",
+      "phone": "+1-555-0166",
+      "email": "guest166@example.com"
+    },
+    "partySize": 4,
+    "startTime": "2025-12-03T11:30:00Z",
+    "endTime": "2025-12-03T14:45:00Z",
+    "durationMinutes": 195,
+    "status": "SEATED",
+    "priority": "VIP",
+    "source": "phone",
+    "createdAt": "2025-12-03T11:30:00Z",
+    "updatedAt": "2025-12-03T14:45:00Z"
+  },
+  {
+    "id": "RES_GEN_167",
+    "tableId": "T7",
+    "customer": {
+      "name": "Guest 167",
+      "phone": "+1-555-0167",
+      "email": "guest167@example.com"
+    },
+    "partySize": 4,
+    "startTime": "2025-12-03T15:30:00Z",
+    "endTime": "2025-12-03T19:30:00Z",
+    "durationMinutes": 240,
+    "status": "CANCELLED",
+    "priority": "VIP",
+    "source": "app",
+    "createdAt": "2025-12-03T15:30:00Z",
+    "updatedAt": "2025-12-03T19:30:00Z"
+  },
+  {
+    "id": "RES_GEN_168",
+    "tableId": "T7",
+    "customer": {
+      "name": "Guest 168",
+      "phone": "+1-555-0168",
+      "email": "guest168@example.com"
+    },
+    "partySize": 5,
+    "startTime": "2025-12-03T20:00:00Z",
+    "endTime": "2025-12-03T22:15:00Z",
+    "durationMinutes": 135,
+    "status": "SEATED",
+    "priority": "VIP",
+    "source": "app",
+    "createdAt": "2025-12-03T20:00:00Z",
+    "updatedAt": "2025-12-03T22:15:00Z"
+  },
+  {
+    "id": "RES_GEN_169",
+    "tableId": "T8",
+    "customer": {
+      "name": "Guest 169",
+      "phone": "+1-555-0169",
+      "email": "guest169@example.com"
+    },
+    "partySize": 8,
+    "startTime": "2025-12-03T11:15:00Z",
+    "endTime": "2025-12-03T13:00:00Z",
+    "durationMinutes": 105,
+    "status": "PENDING",
+    "priority": "LARGE_GROUP",
+    "source": "walkin",
+    "createdAt": "2025-12-03T11:15:00Z",
+    "updatedAt": "2025-12-03T13:00:00Z"
+  },
+  {
+    "id": "RES_GEN_170",
+    "tableId": "T8",
+    "customer": {
+      "name": "Guest 170",
+      "phone": "+1-555-0170",
+      "email": "guest170@example.com"
+    },
+    "partySize": 4,
+    "startTime": "2025-12-03T13:45:00Z",
+    "endTime": "2025-12-03T17:15:00Z",
+    "durationMinutes": 210,
+    "status": "FINISHED",
+    "priority": "VIP",
+    "source": "walkin",
+    "createdAt": "2025-12-03T13:45:00Z",
+    "updatedAt": "2025-12-03T17:15:00Z"
+  },
+  {
+    "id": "RES_GEN_171",
+    "tableId": "T8",
+    "customer": {
+      "name": "Guest 171",
+      "phone": "+1-555-0171",
+      "email": "guest171@example.com"
+    },
+    "partySize": 6,
+    "startTime": "2025-12-03T17:30:00Z",
+    "endTime": "2025-12-03T19:45:00Z",
+    "durationMinutes": 135,
+    "status": "FINISHED",
+    "priority": "LARGE_GROUP",
+    "source": "phone",
+    "createdAt": "2025-12-03T17:30:00Z",
+    "updatedAt": "2025-12-03T19:45:00Z"
+  },
+  {
+    "id": "RES_GEN_172",
+    "tableId": "T8",
+    "customer": {
+      "name": "Guest 172",
+      "phone": "+1-555-0172",
+      "email": "guest172@example.com"
+    },
+    "partySize": 4,
+    "startTime": "2025-12-03T20:15:00Z",
+    "endTime": "2025-12-03T23:00:00Z",
+    "durationMinutes": 165,
+    "status": "SEATED",
+    "priority": "VIP",
+    "source": "walkin",
+    "createdAt": "2025-12-03T20:15:00Z",
+    "updatedAt": "2025-12-03T23:00:00Z"
+  },
+  {
+    "id": "RES_GEN_173",
+    "tableId": "T9",
+    "customer": {
+      "name": "Guest 173",
+      "phone": "+1-555-0173",
+      "email": "guest173@example.com"
+    },
+    "partySize": 6,
+    "startTime": "2025-12-03T11:15:00Z",
+    "endTime": "2025-12-03T12:45:00Z",
+    "durationMinutes": 90,
+    "status": "NO_SHOW",
+    "priority": "LARGE_GROUP",
+    "source": "phone",
+    "createdAt": "2025-12-03T11:15:00Z",
+    "updatedAt": "2025-12-03T12:45:00Z"
+  },
+  {
+    "id": "RES_GEN_174",
+    "tableId": "T9",
+    "customer": {
+      "name": "Guest 174",
+      "phone": "+1-555-0174",
+      "email": "guest174@example.com"
+    },
+    "partySize": 4,
+    "startTime": "2025-12-03T13:00:00Z",
+    "endTime": "2025-12-03T15:00:00Z",
+    "durationMinutes": 120,
+    "status": "PENDING",
+    "priority": "VIP",
+    "source": "walkin",
+    "createdAt": "2025-12-03T13:00:00Z",
+    "updatedAt": "2025-12-03T15:00:00Z"
+  },
+  {
+    "id": "RES_GEN_175",
+    "tableId": "T9",
+    "customer": {
+      "name": "Guest 175",
+      "phone": "+1-555-0175",
+      "email": "guest175@example.com"
+    },
+    "partySize": 7,
+    "startTime": "2025-12-03T15:30:00Z",
+    "endTime": "2025-12-03T17:00:00Z",
+    "durationMinutes": 90,
+    "status": "PENDING",
+    "priority": "LARGE_GROUP",
+    "source": "web",
+    "createdAt": "2025-12-03T15:30:00Z",
+    "updatedAt": "2025-12-03T17:00:00Z"
+  },
+  {
+    "id": "RES_GEN_176",
+    "tableId": "T9",
+    "customer": {
+      "name": "Guest 176",
+      "phone": "+1-555-0176",
+      "email": "guest176@example.com"
+    },
+    "partySize": 4,
+    "startTime": "2025-12-03T17:30:00Z",
+    "endTime": "2025-12-03T20:15:00Z",
+    "durationMinutes": 165,
+    "status": "CONFIRMED",
+    "priority": "STANDARD",
+    "source": "walkin",
+    "createdAt": "2025-12-03T17:30:00Z",
+    "updatedAt": "2025-12-03T20:15:00Z"
+  },
+  {
+    "id": "RES_GEN_177",
+    "tableId": "T10",
+    "customer": {
+      "name": "Guest 177",
+      "phone": "+1-555-0177",
+      "email": "guest177@example.com"
+    },
+    "partySize": 3,
+    "startTime": "2025-12-03T11:15:00Z",
+    "endTime": "2025-12-03T13:30:00Z",
+    "durationMinutes": 135,
+    "status": "CONFIRMED",
+    "priority": "STANDARD",
+    "source": "phone",
+    "createdAt": "2025-12-03T11:15:00Z",
+    "updatedAt": "2025-12-03T13:30:00Z"
+  },
+  {
+    "id": "RES_GEN_178",
+    "tableId": "T10",
+    "customer": {
+      "name": "Guest 178",
+      "phone": "+1-555-0178",
+      "email": "guest178@example.com"
+    },
+    "partySize": 2,
+    "startTime": "2025-12-03T14:15:00Z",
+    "endTime": "2025-12-03T16:45:00Z",
+    "durationMinutes": 150,
+    "status": "SEATED",
+    "priority": "VIP",
+    "source": "walkin",
+    "createdAt": "2025-12-03T14:15:00Z",
+    "updatedAt": "2025-12-03T16:45:00Z"
+  },
+  {
+    "id": "RES_GEN_179",
+    "tableId": "T10",
+    "customer": {
+      "name": "Guest 179",
+      "phone": "+1-555-0179",
+      "email": "guest179@example.com"
+    },
+    "partySize": 4,
+    "startTime": "2025-12-03T17:30:00Z",
+    "endTime": "2025-12-03T20:00:00Z",
+    "durationMinutes": 150,
+    "status": "FINISHED",
+    "priority": "STANDARD",
+    "source": "phone",
+    "createdAt": "2025-12-03T17:30:00Z",
+    "updatedAt": "2025-12-03T20:00:00Z"
+  },
+  {
+    "id": "RES_GEN_180",
+    "tableId": "T11",
+    "customer": {
+      "name": "Guest 180",
+      "phone": "+1-555-0180",
+      "email": "guest180@example.com"
+    },
+    "partySize": 2,
+    "startTime": "2025-12-03T11:30:00Z",
+    "endTime": "2025-12-03T14:45:00Z",
+    "durationMinutes": 195,
+    "status": "CANCELLED",
+    "priority": "STANDARD",
+    "source": "phone",
+    "createdAt": "2025-12-03T11:30:00Z",
+    "updatedAt": "2025-12-03T14:45:00Z"
+  },
+  {
+    "id": "RES_GEN_181",
+    "tableId": "T11",
+    "customer": {
+      "name": "Guest 181",
+      "phone": "+1-555-0181",
+      "email": "guest181@example.com"
+    },
+    "partySize": 2,
+    "startTime": "2025-12-03T15:15:00Z",
+    "endTime": "2025-12-03T18:15:00Z",
+    "durationMinutes": 180,
+    "status": "SEATED",
+    "priority": "STANDARD",
+    "source": "web",
+    "createdAt": "2025-12-03T15:15:00Z",
+    "updatedAt": "2025-12-03T18:15:00Z"
+  },
+  {
+    "id": "RES_GEN_182",
+    "tableId": "T11",
+    "customer": {
+      "name": "Guest 182",
+      "phone": "+1-555-0182",
+      "email": "guest182@example.com"
+    },
+    "partySize": 2,
+    "startTime": "2025-12-03T18:45:00Z",
+    "endTime": "2025-12-03T21:45:00Z",
+    "durationMinutes": 180,
+    "status": "CONFIRMED",
+    "priority": "VIP",
+    "source": "web",
+    "createdAt": "2025-12-03T18:45:00Z",
+    "updatedAt": "2025-12-03T21:45:00Z"
+  },
+  {
+    "id": "RES_GEN_183",
+    "tableId": "T12",
+    "customer": {
+      "name": "Guest 183",
+      "phone": "+1-555-0183",
+      "email": "guest183@example.com"
+    },
+    "partySize": 2,
+    "startTime": "2025-12-03T11:00:00Z",
+    "endTime": "2025-12-03T13:00:00Z",
+    "durationMinutes": 120,
+    "status": "NO_SHOW",
+    "priority": "STANDARD",
+    "source": "phone",
+    "createdAt": "2025-12-03T11:00:00Z",
+    "updatedAt": "2025-12-03T13:00:00Z"
+  },
+  {
+    "id": "RES_GEN_184",
+    "tableId": "T12",
+    "customer": {
+      "name": "Guest 184",
+      "phone": "+1-555-0184",
+      "email": "guest184@example.com"
+    },
+    "partySize": 2,
+    "startTime": "2025-12-03T13:45:00Z",
+    "endTime": "2025-12-03T17:15:00Z",
+    "durationMinutes": 210,
+    "status": "CONFIRMED",
+    "priority": "VIP",
+    "source": "web",
+    "createdAt": "2025-12-03T13:45:00Z",
+    "updatedAt": "2025-12-03T17:15:00Z"
+  },
+  {
+    "id": "RES_GEN_185",
+    "tableId": "T12",
+    "customer": {
+      "name": "Guest 185",
+      "phone": "+1-555-0185",
+      "email": "guest185@example.com"
+    },
+    "partySize": 3,
+    "startTime": "2025-12-03T17:45:00Z",
+    "endTime": "2025-12-03T20:45:00Z",
+    "durationMinutes": 180,
+    "status": "NO_SHOW",
+    "priority": "STANDARD",
+    "source": "phone",
+    "createdAt": "2025-12-03T17:45:00Z",
+    "updatedAt": "2025-12-03T20:45:00Z"
+  },
+  {
+    "id": "RES_GEN_186",
+    "tableId": "T12",
+    "customer": {
+      "name": "Guest 186",
+      "phone": "+1-555-0186",
+      "email": "guest186@example.com"
+    },
+    "partySize": 4,
+    "startTime": "2025-12-03T21:30:00Z",
+    "endTime": "2025-12-04T00:00:00Z",
+    "durationMinutes": 150,
+    "status": "FINISHED",
+    "priority": "VIP",
+    "source": "phone",
+    "createdAt": "2025-12-03T21:30:00Z",
+    "updatedAt": "2025-12-04T00:00:00Z"
+  },
+  {
+    "id": "RES_GEN_187",
+    "tableId": "T13",
+    "customer": {
+      "name": "Guest 187",
+      "phone": "+1-555-0187",
+      "email": "guest187@example.com"
+    },
+    "partySize": 3,
+    "startTime": "2025-12-03T11:00:00Z",
+    "endTime": "2025-12-03T14:15:00Z",
+    "durationMinutes": 195,
+    "status": "FINISHED",
+    "priority": "VIP",
+    "source": "phone",
+    "createdAt": "2025-12-03T11:00:00Z",
+    "updatedAt": "2025-12-03T14:15:00Z"
+  },
+  {
+    "id": "RES_GEN_188",
+    "tableId": "T13",
+    "customer": {
+      "name": "Guest 188",
+      "phone": "+1-555-0188",
+      "email": "guest188@example.com"
+    },
+    "partySize": 3,
+    "startTime": "2025-12-03T15:00:00Z",
+    "endTime": "2025-12-03T16:45:00Z",
+    "durationMinutes": 105,
+    "status": "PENDING",
+    "priority": "VIP",
+    "source": "app",
+    "createdAt": "2025-12-03T15:00:00Z",
+    "updatedAt": "2025-12-03T16:45:00Z"
+  },
+  {
+    "id": "RES_GEN_189",
+    "tableId": "T13",
+    "customer": {
+      "name": "Guest 189",
+      "phone": "+1-555-0189",
+      "email": "guest189@example.com"
+    },
+    "partySize": 2,
+    "startTime": "2025-12-03T17:30:00Z",
+    "endTime": "2025-12-03T19:15:00Z",
+    "durationMinutes": 105,
+    "status": "CANCELLED",
+    "priority": "VIP",
+    "notes": "Generated for stress testing",
+    "source": "app",
+    "createdAt": "2025-12-03T17:30:00Z",
+    "updatedAt": "2025-12-03T19:15:00Z"
+  },
+  {
+    "id": "RES_GEN_190",
+    "tableId": "T13",
+    "customer": {
+      "name": "Guest 190",
+      "phone": "+1-555-0190",
+      "email": "guest190@example.com"
+    },
+    "partySize": 2,
+    "startTime": "2025-12-03T19:30:00Z",
+    "endTime": "2025-12-03T21:30:00Z",
+    "durationMinutes": 120,
+    "status": "CANCELLED",
+    "priority": "VIP",
+    "notes": "Generated for stress testing",
+    "source": "phone",
+    "createdAt": "2025-12-03T19:30:00Z",
+    "updatedAt": "2025-12-03T21:30:00Z"
+  },
+  {
+    "id": "RES_GEN_191",
+    "tableId": "T14",
+    "customer": {
+      "name": "Guest 191",
+      "phone": "+1-555-0191",
+      "email": "guest191@example.com"
+    },
+    "partySize": 2,
+    "startTime": "2025-12-03T11:00:00Z",
+    "endTime": "2025-12-03T12:45:00Z",
+    "durationMinutes": 105,
+    "status": "SEATED",
+    "priority": "STANDARD",
+    "source": "walkin",
+    "createdAt": "2025-12-03T11:00:00Z",
+    "updatedAt": "2025-12-03T12:45:00Z"
+  },
+  {
+    "id": "RES_GEN_192",
+    "tableId": "T14",
+    "customer": {
+      "name": "Guest 192",
+      "phone": "+1-555-0192",
+      "email": "guest192@example.com"
+    },
+    "partySize": 4,
+    "startTime": "2025-12-03T13:00:00Z",
+    "endTime": "2025-12-03T15:45:00Z",
+    "durationMinutes": 165,
+    "status": "CONFIRMED",
+    "priority": "VIP",
+    "source": "walkin",
+    "createdAt": "2025-12-03T13:00:00Z",
+    "updatedAt": "2025-12-03T15:45:00Z"
+  },
+  {
+    "id": "RES_GEN_193",
+    "tableId": "T14",
+    "customer": {
+      "name": "Guest 193",
+      "phone": "+1-555-0193",
+      "email": "guest193@example.com"
+    },
+    "partySize": 4,
+    "startTime": "2025-12-03T16:30:00Z",
+    "endTime": "2025-12-03T18:30:00Z",
+    "durationMinutes": 120,
+    "status": "SEATED",
+    "priority": "VIP",
+    "source": "web",
+    "createdAt": "2025-12-03T16:30:00Z",
+    "updatedAt": "2025-12-03T18:30:00Z"
+  },
+  {
+    "id": "RES_GEN_194",
+    "tableId": "T14",
+    "customer": {
+      "name": "Guest 194",
+      "phone": "+1-555-0194",
+      "email": "guest194@example.com"
+    },
+    "partySize": 3,
+    "startTime": "2025-12-03T18:45:00Z",
+    "endTime": "2025-12-03T22:15:00Z",
+    "durationMinutes": 210,
+    "status": "FINISHED",
+    "priority": "STANDARD",
+    "source": "web",
+    "createdAt": "2025-12-03T18:45:00Z",
+    "updatedAt": "2025-12-03T22:15:00Z"
+  },
+  {
+    "id": "RES_GEN_195",
+    "tableId": "T15",
+    "customer": {
+      "name": "Guest 195",
+      "phone": "+1-555-0195",
+      "email": "guest195@example.com"
+    },
+    "partySize": 3,
+    "startTime": "2025-12-03T11:30:00Z",
+    "endTime": "2025-12-03T15:00:00Z",
+    "durationMinutes": 210,
+    "status": "CANCELLED",
+    "priority": "STANDARD",
+    "source": "walkin",
+    "createdAt": "2025-12-03T11:30:00Z",
+    "updatedAt": "2025-12-03T15:00:00Z"
+  },
+  {
+    "id": "RES_GEN_196",
+    "tableId": "T15",
+    "customer": {
+      "name": "Guest 196",
+      "phone": "+1-555-0196",
+      "email": "guest196@example.com"
+    },
+    "partySize": 3,
+    "startTime": "2025-12-03T15:30:00Z",
+    "endTime": "2025-12-03T17:30:00Z",
+    "durationMinutes": 120,
+    "status": "CONFIRMED",
+    "priority": "VIP",
+    "source": "walkin",
+    "createdAt": "2025-12-03T15:30:00Z",
+    "updatedAt": "2025-12-03T17:30:00Z"
+  },
+  {
+    "id": "RES_GEN_197",
+    "tableId": "T15",
+    "customer": {
+      "name": "Guest 197",
+      "phone": "+1-555-0197",
+      "email": "guest197@example.com"
+    },
+    "partySize": 3,
+    "startTime": "2025-12-03T18:00:00Z",
+    "endTime": "2025-12-03T20:30:00Z",
+    "durationMinutes": 150,
+    "status": "NO_SHOW",
+    "priority": "STANDARD",
+    "source": "walkin",
+    "createdAt": "2025-12-03T18:00:00Z",
+    "updatedAt": "2025-12-03T20:30:00Z"
+  },
+  {
+    "id": "RES_GEN_198",
+    "tableId": "T15",
+    "customer": {
+      "name": "Guest 198",
+      "phone": "+1-555-0198",
+      "email": "guest198@example.com"
+    },
+    "partySize": 4,
+    "startTime": "2025-12-03T21:00:00Z",
+    "endTime": "2025-12-04T00:00:00Z",
+    "durationMinutes": 180,
+    "status": "NO_SHOW",
+    "priority": "STANDARD",
+    "source": "phone",
+    "createdAt": "2025-12-03T21:00:00Z",
+    "updatedAt": "2025-12-04T00:00:00Z"
+  },
+  {
+    "id": "RES_GEN_199",
+    "tableId": "T16",
+    "customer": {
+      "name": "Guest 199",
+      "phone": "+1-555-0199",
+      "email": "guest199@example.com"
+    },
+    "partySize": 4,
+    "startTime": "2025-12-03T11:15:00Z",
+    "endTime": "2025-12-03T13:15:00Z",
+    "durationMinutes": 120,
+    "status": "CANCELLED",
+    "priority": "VIP",
+    "source": "walkin",
+    "createdAt": "2025-12-03T11:15:00Z",
+    "updatedAt": "2025-12-03T13:15:00Z"
+  },
+  {
+    "id": "RES_GEN_200",
+    "tableId": "T16",
+    "customer": {
+      "name": "Guest 200",
+      "phone": "+1-555-0100",
+      "email": "guest200@example.com"
+    },
+    "partySize": 3,
+    "startTime": "2025-12-03T13:30:00Z",
+    "endTime": "2025-12-03T17:30:00Z",
+    "durationMinutes": 240,
+    "status": "CONFIRMED",
+    "priority": "VIP",
+    "source": "phone",
+    "createdAt": "2025-12-03T13:30:00Z",
+    "updatedAt": "2025-12-03T17:30:00Z"
+  }
 ]

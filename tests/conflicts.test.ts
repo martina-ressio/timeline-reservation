@@ -53,7 +53,32 @@ describe("checkReservationConflict", () => {
   test("respects excludeId parameter", () => {
     const overlapping = clone(baseReservation, { id: "RES_DUPLICATE" });
 
-    const result = checkReservationConflict(baseReservation, [overlapping], "RES_DUPLICATE");
+    const result = checkReservationConflict(
+      baseReservation,
+      [overlapping],
+      "RES_DUPLICATE",
+    );
+
+    expect(result.hasConflict).toBe(false);
+  });
+
+  test("uses durationMinutes when determining overlaps", () => {
+    const paddedReservation = clone(baseReservation, {
+      id: "RES_PADDED",
+      endTime: "2025-10-15T23:00:00-03:00",
+    });
+
+    const laterReservation = clone(baseReservation, {
+      id: "RES_LATE",
+      startTime: "2025-10-15T22:00:00-03:00",
+      endTime: "2025-10-15T23:30:00-03:00",
+    });
+
+    const result = checkReservationConflict(
+      paddedReservation,
+      [paddedReservation, laterReservation],
+      paddedReservation.id,
+    );
 
     expect(result.hasConflict).toBe(false);
   });
