@@ -15,6 +15,7 @@ import TimelineToolbar from "./TimelineToolbar.tsx";
 import ReservationModal from "./ReservationModal.tsx";
 import ContextMenu, { ContextMenuSection } from "../shared/ContextMenu.tsx";
 import Toast from "../shared/Toast.tsx";
+import ConfirmDialog from "../shared/ConfirmDialog.tsx";
 import { SECTORS, TABLES } from "../../data/reservations.ts";
 import { useReservationStore } from "../../store/reservationStore.ts";
 import { ReservationFormData } from "../../schemas/reservationSchema.ts";
@@ -22,6 +23,8 @@ import { ReservationFormData } from "../../schemas/reservationSchema.ts";
 import {
   TABLE_COLUMN_WIDTH,
   EXTRA_RIGHT_PADDING,
+  START_HOUR,
+  END_HOUR,
 } from "../../constants/timeline.ts";
 
 import {
@@ -40,9 +43,12 @@ import {
   Reservation,
   ReservationStatus,
   Table,
-  QuickCreateForm,
 } from "../../types/reservation.ts";
-import { checkReservationConflict } from "../../helpers/conflicts.ts";
+import {
+  checkReservationConflict,
+  evaluateReservationConflicts,
+  ConflictCheck,
+} from "../../helpers/conflicts.ts";
 import DraggingReservation from "./DraggingReservation.tsx";
 
 const STATUS_OPTIONS: ReservationStatus[] = [
@@ -59,6 +65,20 @@ const ZOOM_LEVELS = [50, 75, 100, 125, 150];
 const DEFAULT_DATE = new Date().toISOString().slice(0, 10);
 
 const PRIORITY_OPTIONS: Priority[] = ["STANDARD", "VIP", "LARGE_GROUP"];
+
+const generateReservationId = () =>
+  `RES_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`;
+
+const cloneReservation = (reservation: Reservation): Reservation => ({
+  ...reservation,
+  customer: { ...reservation.customer },
+});
+
+type ClipboardPayload = {
+  reservations: Reservation[];
+  minStartTime: string;
+  baseTableIndex: number;
+};
 
 const formatTimeInput = (iso: string) => {
   const date = new Date(iso);
@@ -78,8 +98,12 @@ const ReservationTimeline = () => {
   const {
     reservations,
     addReservation,
+    addReservationsBatch,
     updateReservation,
     deleteReservation,
+    deleteReservationsBatch,
+    undo,
+    redo,
     dragToCreate,
     cancelDragToCreate,
   } = useReservationStore();
@@ -114,6 +138,29 @@ const ReservationTimeline = () => {
     message: string;
     type: "error" | "success" | "warning" | "info";
   } | null>(null);
+  const [selectedReservationIds, setSelectedReservationIds] = useState<
+    Set<string>
+  >(new Set());
+  const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
+  const clipboardRef = useRef<ClipboardPayload | null>(null);
+  const cursorPositionRef = useRef<{ tableId: string; minutes: number } | null>(
+    null,
+  );
+  const [conflictSuggestion, setConflictSuggestion] = useState<string | null>(
+    null,
+  );
+  type ConfirmDialogState = {
+    title: string;
+    message: string;
+    confirmLabel?: string;
+    cancelLabel?: string;
+    danger?: boolean;
+    onConfirm: () => void;
+    onCancel?: () => void;
+  };
+  const [confirmDialog, setConfirmDialog] = useState<ConfirmDialogState | null>(
+    null,
+  );
 
   const sensors = useSensors(
     useSensor(MouseSensor, {
@@ -145,12 +192,326 @@ const ReservationTimeline = () => {
       {} as Record<string, Table>,
     );
   }, []);
+  const tableIndexMap = useMemo(() => {
+    return TABLES.reduce(
+      (acc, table, index) => {
+        acc[table.id] = index;
+        return acc;
+      },
+      {} as Record<string, number>,
+    );
+  }, []);
+  const reservationsById = useMemo(() => {
+    return reservations.reduce(
+      (acc, reservation) => {
+        acc[reservation.id] = reservation;
+        return acc;
+      },
+      {} as Record<string, Reservation>,
+    );
+  }, [reservations]);
+  const reservationConflicts = useMemo(
+    () => evaluateReservationConflicts(reservations, tablesById),
+    [reservations, tablesById],
+  );
   const getFirstAvailableTableId = () => {
     const firstVisible = TABLES.find((table) =>
       selectedSectors.has(table.sectorId),
     );
     return firstVisible?.id ?? TABLES[0]?.id ?? "";
   };
+
+  const updateCursorPosition = useCallback(
+    (tableId: string, minutes: number) => {
+      cursorPositionRef.current = { tableId, minutes };
+    },
+    [],
+  );
+
+  const handleTimelineMouseDown = useCallback(
+    (event: React.MouseEvent<HTMLDivElement>) => {
+      if (event.button !== 0) return;
+
+      const target = event.target as HTMLElement | null;
+      if (!target) return;
+
+      if (target.closest("[data-reservation-block]")) {
+        return;
+      }
+
+      const rowElement = target.closest<HTMLElement>("[data-table-row]");
+      if (!rowElement) return;
+
+      const tableId = rowElement.dataset.tableId;
+      if (!tableId) return;
+
+      const rect = rowElement.getBoundingClientRect();
+      const offsetX = event.clientX - rect.left;
+      const minutes = Math.max(0, pixelToMinutes(offsetX, slotWidth));
+
+      updateCursorPosition(tableId, minutes);
+    },
+    [slotWidth, updateCursorPosition],
+  );
+
+  const closeConfirmDialog = () => setConfirmDialog(null);
+
+  const openConfirmDialog = (
+    config: Omit<ConfirmDialogState, "onConfirm"> & {
+      onConfirm: () => void;
+    },
+  ) => {
+    setConfirmDialog({
+      ...config,
+      onConfirm: () => {
+        closeConfirmDialog();
+        config.onConfirm();
+      },
+      onCancel: () => {
+        closeConfirmDialog();
+        config.onCancel?.();
+      },
+    });
+  };
+
+  const serviceStartMinutes = START_HOUR * 60;
+  const serviceEndMinutes = END_HOUR * 60;
+  const isWithinServiceHours = (startISO: string, endISO: string) => {
+    const start = new Date(startISO);
+    const end = new Date(endISO);
+    const startMinutes = start.getHours() * 60 + start.getMinutes();
+    const endMinutes = end.getHours() * 60 + end.getMinutes();
+    return (
+      startMinutes >= serviceStartMinutes && endMinutes <= serviceEndMinutes
+    );
+  };
+
+  const suggestAlternativeTables = (
+    reservation: Reservation,
+    excludeTableId?: string,
+  ) => {
+    const fittingTables = TABLES.filter((table) => {
+      if (table.id === excludeTableId) return false;
+      const fitsCapacity =
+        reservation.partySize >= table.capacity.min &&
+        reservation.partySize <= table.capacity.max;
+      if (!fitsCapacity) return false;
+      const tempReservation = { ...reservation, tableId: table.id };
+      const conflict = checkReservationConflict(
+        tempReservation,
+        reservations,
+        reservation.id,
+      );
+      return !conflict.hasConflict;
+    });
+    return fittingTables.slice(0, 3);
+  };
+
+  const suggestAlternativeTimes = (reservation: Reservation) => {
+    const offsets = [-30, -15, 15, 30];
+    const suggestions: string[] = [];
+    offsets.forEach((offset) => {
+      const shiftedStart = addMinutesToISO(reservation.startTime, offset);
+      const shiftedReservation = {
+        ...reservation,
+        startTime: shiftedStart,
+        endTime: addMinutesToISO(shiftedStart, reservation.durationMinutes),
+      };
+      if (
+        !isWithinServiceHours(
+          shiftedReservation.startTime,
+          shiftedReservation.endTime,
+        )
+      ) {
+        return;
+      }
+      const conflict = checkReservationConflict(
+        shiftedReservation,
+        reservations,
+        reservation.id,
+      );
+      if (!conflict.hasConflict) {
+        suggestions.push(shiftedReservation.startTime.slice(11, 16));
+      }
+    });
+    return Array.from(new Set(suggestions)).slice(0, 3);
+  };
+
+  const showConflictSuggestions = (reservation: Reservation) => {
+    const tables = suggestAlternativeTables(reservation, reservation.tableId);
+    const times = suggestAlternativeTimes(reservation);
+    const tableText =
+      tables.length > 0
+        ? `Suggested tables: ${tables.map((table) => table.name).join(", ")}.`
+        : "";
+    const timeText = times.length > 0 ? `Open times: ${times.join(", ")}.` : "";
+    const detailText = [tableText, timeText].filter(Boolean).join(" ");
+
+    if (!detailText) {
+      setConflictSuggestion(null);
+      setToast({
+        message: "Conflict detected. Try another table or time slot.",
+        type: "warning",
+      });
+      return;
+    }
+
+    setConflictSuggestion(detailText);
+    setToast({
+      message: `Conflict detected. ${detailText}`,
+      type: "warning",
+    });
+  };
+
+  const canOverrideConflict = (conflict: ConflictCheck) => {
+    if (!conflict.hasConflict) return true;
+    const nonOverlapReasons = conflict.reasons.filter(
+      (reason) => reason !== "overlap",
+    );
+    return nonOverlapReasons.length === 0;
+  };
+
+  const promptConflictOverride = (onConfirm: () => void) =>
+    openConfirmDialog({
+      title: "Conflict detected",
+      message: conflictSuggestion
+        ? conflictSuggestion
+        : "Do you want to keep this action anyway? You can resolve the conflict later on the timeline.",
+      confirmLabel: "Proceed anyway",
+      cancelLabel: "Cancel",
+      danger: true,
+      onConfirm,
+    });
+
+  const handleCopySelected = useCallback(() => {
+    if (selectedReservationIds.size === 0) return;
+
+    const selected = reservations.filter((reservation) =>
+      selectedReservationIds.has(reservation.id),
+    );
+
+    if (selected.length === 0) return;
+
+    const sorted = [...selected].sort(
+      (a, b) =>
+        new Date(a.startTime).getTime() - new Date(b.startTime).getTime(),
+    );
+
+    clipboardRef.current = {
+      reservations: sorted.map(cloneReservation),
+      minStartTime: sorted[0].startTime,
+      baseTableIndex: tableIndexMap[sorted[0].tableId] ?? 0,
+    };
+  }, [reservations, selectedReservationIds, tableIndexMap]);
+
+  const handleDuplicateSelected = useCallback(() => {
+    if (selectedReservationIds.size === 0) return;
+
+    const selected = reservations.filter((reservation) =>
+      selectedReservationIds.has(reservation.id),
+    );
+
+    if (selected.length === 0) return;
+
+    const duplicates = selected.map((reservation) => {
+      const timestamp = new Date().toISOString();
+      return {
+        ...cloneReservation(reservation),
+        id: generateReservationId(),
+        createdAt: timestamp,
+        updatedAt: timestamp,
+      };
+    });
+
+    addReservationsBatch(duplicates);
+    setSelectedReservationIds(
+      new Set(duplicates.map((reservation) => reservation.id)),
+    );
+  }, [addReservationsBatch, reservations, selectedReservationIds]);
+
+  const handlePasteFromClipboard = useCallback(() => {
+    const payload = clipboardRef.current;
+    if (!payload || payload.reservations.length === 0) return;
+
+    const cursor = cursorPositionRef.current;
+    if (!cursor) {
+      setToast({
+        message: "Move the pointer over a table before pasting.",
+        type: "info",
+      });
+      return;
+    }
+
+    const targetTableIndex = tableIndexMap[cursor.tableId];
+    if (typeof targetTableIndex === "undefined") return;
+
+    const baseDate = selectedDate
+      ? new Date(`${selectedDate}T00:00:00`)
+      : new Date(payload.minStartTime);
+    const baseStartTime = minutesToISODateTime(cursor.minutes, baseDate);
+
+    const newReservations = payload.reservations.flatMap((reservation) => {
+      const diffMinutes = Math.round(
+        (new Date(reservation.startTime).getTime() -
+          new Date(payload.minStartTime).getTime()) /
+          (1000 * 60),
+      );
+      const newStartTime = addMinutesToISO(baseStartTime, diffMinutes);
+      const newEndTime = addMinutesToISO(
+        newStartTime,
+        reservation.durationMinutes,
+      );
+
+      const sourceTableIndex =
+        tableIndexMap[reservation.tableId] ?? payload.baseTableIndex;
+      const tableDelta = sourceTableIndex - payload.baseTableIndex;
+      const targetIndex = Math.min(
+        TABLES.length - 1,
+        Math.max(0, targetTableIndex + tableDelta),
+      );
+      const targetTable = TABLES[targetIndex] ?? TABLES[targetTableIndex];
+      const timestamp = new Date().toISOString();
+
+      if (!isWithinServiceHours(newStartTime, newEndTime)) {
+        return [];
+      }
+
+      return [
+        {
+          ...cloneReservation(reservation),
+          id: generateReservationId(),
+          tableId: targetTable.id,
+          startTime: newStartTime,
+          endTime: newEndTime,
+          createdAt: timestamp,
+          updatedAt: timestamp,
+        },
+      ];
+    });
+
+    if (newReservations.length === 0) {
+      setToast({
+        message: "No hay espacio disponible en el horario seleccionado.",
+        type: "info",
+      });
+      return;
+    }
+
+    addReservationsBatch(newReservations);
+    setSelectedReservationIds(
+      new Set(newReservations.map((reservation) => reservation.id)),
+    );
+  }, [addReservationsBatch, selectedDate, setToast, tableIndexMap]);
+
+  const handleUndoAction = useCallback(() => {
+    undo();
+    setSelectedReservationIds(new Set());
+  }, [undo]);
+
+  const handleRedoAction = useCallback(() => {
+    redo();
+    setSelectedReservationIds(new Set());
+  }, [redo]);
 
   const closeModal = () => {
     setIsModalOpen(false);
@@ -215,26 +576,30 @@ const ReservationTimeline = () => {
   };
 
   const handleDeleteReservation = () => {
-    if (contextMenu) {
-      if (
-        confirm(
-          `Delete reservation for ${contextMenu.reservation.customer.name}?`,
-        )
-      ) {
-        deleteReservation(contextMenu.reservation.id);
+    if (!contextMenu) return;
+    const reservation = contextMenu.reservation;
+    openConfirmDialog({
+      title: "Delete reservation",
+      message: `Delete reservation for ${reservation.customer.name}? This action cannot be undone.`,
+      confirmLabel: "Delete",
+      cancelLabel: "Cancel",
+      danger: true,
+      onConfirm: () => {
+        deleteReservation(reservation.id);
         closeContextMenu();
-      }
-    }
+      },
+    });
   };
 
   const handleDuplicateReservation = () => {
     if (contextMenu) {
       const original = contextMenu.reservation;
+      const timestamp = new Date().toISOString();
       const newReservation: Reservation = {
-        ...original,
-        id: `RES_${Date.now()}`,
-        createdAt: new Date().toISOString(),
-        updatedAt: new Date().toISOString(),
+        ...cloneReservation(original),
+        id: generateReservationId(),
+        createdAt: timestamp,
+        updatedAt: timestamp,
       };
       addReservation(newReservation);
       closeContextMenu();
@@ -276,6 +641,41 @@ const ReservationTimeline = () => {
     } else {
       newStartTime = reservation.startTime;
       newEndTime = addMinutesToISO(newStartTime, newDuration);
+    }
+
+    if (!isWithinServiceHours(newStartTime, newEndTime)) {
+      setToast({
+        message: "Reservation must stay within service hours.",
+        type: "warning",
+      });
+      return;
+    }
+
+    const tempReservation: Reservation = {
+      ...reservation,
+      startTime: newStartTime,
+      endTime: newEndTime,
+      durationMinutes: newDuration,
+    };
+
+    const conflict = checkReservationConflict(
+      tempReservation,
+      reservations,
+      reservationId,
+    );
+
+    if (conflict.hasConflict) {
+      showConflictSuggestions(tempReservation);
+      if (canOverrideConflict(conflict)) {
+        promptConflictOverride(() =>
+          updateReservation(reservationId, {
+            startTime: newStartTime,
+            endTime: newEndTime,
+            durationMinutes: newDuration,
+          }),
+        );
+      }
+      return;
     }
 
     updateReservation(reservationId, {
@@ -397,7 +797,30 @@ const ReservationTimeline = () => {
   };
 
   const handleReservationSelect = (reservation: Reservation) => {
+    setSelectedReservationIds((prev) => {
+      const next = new Set(prev);
+      if (next.has(reservation.id)) {
+        next.delete(reservation.id);
+      } else {
+        next.add(reservation.id);
+      }
+      return next;
+    });
+  };
+
+  const handleReservationDoubleClick = (reservation: Reservation) => {
+    setSelectedReservationIds(new Set());
     openEditModal(reservation);
+  };
+
+  const handleConfirmDelete = () => {
+    deleteReservationsBatch(Array.from(selectedReservationIds));
+    setSelectedReservationIds(new Set());
+    setShowDeleteConfirm(false);
+  };
+
+  const handleCancelDelete = () => {
+    setShowDeleteConfirm(false);
   };
 
   const handlePriorityToggle = (priority: Priority) => {
@@ -429,9 +852,17 @@ const ReservationTimeline = () => {
     const endISO = addMinutesToISO(startISO, data.duration);
     const nowISO = new Date().toISOString();
 
+    if (!isWithinServiceHours(startISO, endISO)) {
+      setToast({
+        message: "Reservation must stay within service hours.",
+        type: "warning",
+      });
+      return;
+    }
+
     const updatedReservation: Reservation = {
       ...(editingReservation ?? {
-        id: `RES_${Date.now()}`,
+        id: generateReservationId(),
         createdAt: nowISO,
         source: "app",
       }),
@@ -457,18 +888,25 @@ const ReservationTimeline = () => {
       editingReservation?.id,
     );
 
+    const saveReservation = () => {
+      if (editingReservation) {
+        updateReservation(editingReservation.id, updatedReservation);
+      } else {
+        addReservation(updatedReservation);
+      }
+      closeModal();
+    };
+
     if (conflict.hasConflict) {
-      alert("This reservation conflicts with an existing booking.");
+      showConflictSuggestions(updatedReservation);
+      if (!canOverrideConflict(conflict)) {
+        return;
+      }
+      promptConflictOverride(saveReservation);
       return;
     }
 
-    if (editingReservation) {
-      updateReservation(editingReservation.id, updatedReservation);
-    } else {
-      addReservation(updatedReservation);
-    }
-
-    closeModal();
+    saveReservation();
   };
 
   const hasVisibleSectors = visibleSectors.length > 0;
@@ -635,6 +1073,14 @@ const ReservationTimeline = () => {
       baseDate,
     );
 
+    if (!isWithinServiceHours(newStartTime, newEndTime)) {
+      setToast({
+        message: "Reservation must stay within service hours.",
+        type: "warning",
+      });
+      return;
+    }
+
     const updatedReservation: Reservation = {
       ...draggedReservation,
       startTime: newStartTime,
@@ -670,6 +1116,18 @@ const ReservationTimeline = () => {
         endTime: newEndTime,
         tableId: targetTableId,
       });
+      return;
+    }
+
+    showConflictSuggestions(updatedReservation);
+    if (canOverrideConflict(conflict)) {
+      promptConflictOverride(() =>
+        updateReservation(draggedReservation.id, {
+          startTime: newStartTime,
+          endTime: newEndTime,
+          tableId: targetTableId,
+        }),
+      );
     }
   };
 
@@ -724,6 +1182,85 @@ const ReservationTimeline = () => {
     ? reservations.find((r) => r.id === activeId)
     : null;
 
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (isModalOpen) return;
+
+      const activeElement = document.activeElement as HTMLElement | null;
+      const isEditable =
+        activeElement &&
+        (activeElement.tagName === "INPUT" ||
+          activeElement.tagName === "TEXTAREA" ||
+          activeElement.isContentEditable);
+      if (isEditable) return;
+
+      const key = e.key.toLowerCase();
+      const metaPressed = e.metaKey || e.ctrlKey;
+
+      if (
+        (key === "delete" || key === "backspace") &&
+        selectedReservationIds.size > 0
+      ) {
+        e.preventDefault();
+        setShowDeleteConfirm(true);
+        return;
+      }
+
+      if (key === "escape" && selectedReservationIds.size > 0) {
+        setSelectedReservationIds(new Set());
+        return;
+      }
+
+      if (metaPressed && key === "a") {
+        e.preventDefault();
+        const allVisibleIds = new Set(filteredReservations.map((r) => r.id));
+        setSelectedReservationIds(allVisibleIds);
+        return;
+      }
+
+      if (metaPressed && key === "c") {
+        e.preventDefault();
+        handleCopySelected();
+        return;
+      }
+
+      if (metaPressed && key === "v") {
+        e.preventDefault();
+        handlePasteFromClipboard();
+        return;
+      }
+
+      if (metaPressed && key === "d") {
+        e.preventDefault();
+        handleDuplicateSelected();
+        return;
+      }
+
+      if (metaPressed && !e.shiftKey && key === "z") {
+        e.preventDefault();
+        handleUndoAction();
+        return;
+      }
+
+      if (metaPressed && e.shiftKey && key === "z") {
+        e.preventDefault();
+        handleRedoAction();
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [
+    filteredReservations,
+    handleCopySelected,
+    handleDuplicateSelected,
+    handlePasteFromClipboard,
+    handleRedoAction,
+    handleUndoAction,
+    isModalOpen,
+    selectedReservationIds,
+  ]);
+
   return (
     <DndContext
       sensors={sensors}
@@ -777,6 +1314,7 @@ const ReservationTimeline = () => {
                 ref={contentRef}
                 className="relative bg-white overflow-x-auto overflow-y-auto border-b border-slate-200 flex-1"
                 onScroll={handleContentScroll}
+                onMouseDown={handleTimelineMouseDown}
                 style={{ scrollbarWidth: "thin" }}
               >
                 <div
@@ -808,7 +1346,11 @@ const ReservationTimeline = () => {
                       timeSlots={timeSlots}
                       reservationsByTable={filteredReservationsByTable}
                       slotWidth={slotWidth}
+                      selectedReservationIds={selectedReservationIds}
+                      reservationConflicts={reservationConflicts}
+                      reservationsLookup={reservationsById}
                       onReservationSelect={handleReservationSelect}
+                      onReservationDoubleClick={handleReservationDoubleClick}
                       onReservationContextMenu={handleReservationContextMenu}
                       onReservationResize={handleReservationResize}
                     />
@@ -936,6 +1478,47 @@ const ReservationTimeline = () => {
           message={toast.message}
           type={toast.type}
           onClose={() => setToast(null)}
+        />
+      )}
+
+      {showDeleteConfirm && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
+          <div className="bg-white rounded-lg shadow-xl p-6 max-w-md mx-4">
+            <h3 className="text-lg font-semibold text-slate-900 mb-2">
+              Delete Reservations
+            </h3>
+            <p className="text-slate-600 mb-6">
+              Are you sure you want to delete {selectedReservationIds.size}{" "}
+              reservation{selectedReservationIds.size > 1 ? "s" : ""}? This
+              action cannot be undone.
+            </p>
+            <div className="flex gap-3 justify-end">
+              <button
+                onClick={handleCancelDelete}
+                className="px-4 py-2 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 transition-colors"
+              >
+                Cancel
+              </button>
+              <button
+                onClick={handleConfirmDelete}
+                className="px-4 py-2 rounded-lg bg-red-500 text-white hover:bg-red-600 transition-colors"
+              >
+                Delete
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {confirmDialog && (
+        <ConfirmDialog
+          title={confirmDialog.title}
+          message={confirmDialog.message}
+          confirmLabel={confirmDialog.confirmLabel}
+          cancelLabel={confirmDialog.cancelLabel}
+          danger={confirmDialog.danger}
+          onConfirm={confirmDialog.onConfirm}
+          onCancel={confirmDialog.onCancel ?? closeConfirmDialog}
         />
       )}
     </DndContext>

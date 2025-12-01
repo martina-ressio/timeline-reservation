@@ -20,7 +20,7 @@ const DragToCreatePreview = ({
     const isReverse = snappedDelta < 0;
     const absoluteDelta = Math.abs(snappedDelta);
 
-    const minWidth = (MIN_DURATION_MINUTES / 15) * slotWidth; // 15min per slot
+    const minWidth = (MIN_DURATION_MINUTES / 15) * slotWidth;
     const finalWidth = Math.max(absoluteDelta, minWidth);
 
     const finalLeft = isReverse ? startX - finalWidth : startX;
@@ -36,8 +36,7 @@ const DragToCreatePreview = ({
 
   const hours = Math.floor(durationMinutes / 60);
   const minutes = durationMinutes % 60;
-  const durationText =
-    hours > 0 ? `${hours}h ${minutes}m` : `${minutes}m`;
+  const durationText = hours > 0 ? `${hours}h ${minutes}m` : `${minutes}m`;
 
   return (
     <div

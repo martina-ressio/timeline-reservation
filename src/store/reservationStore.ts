@@ -1,5 +1,5 @@
 import { create } from "zustand";
-import { Reservation, Priority, ReservationStatus } from "../types/reservation";
+import { Reservation } from "../types/reservation";
 import { INITIAL_RESERVATIONS } from "../data/reservations";
 
 interface DragToCreateState {
@@ -12,9 +12,16 @@ interface DragToCreateState {
 
 interface ReservationStore {
   reservations: Reservation[];
+  history: Reservation[][];
+  historyIndex: number;
   addReservation: (reservation: Reservation) => void;
+  addReservationsBatch: (reservations: Reservation[]) => void;
   updateReservation: (id: string, updates: Partial<Reservation>) => void;
   deleteReservation: (id: string) => void;
+  deleteReservationsBatch: (ids: string[]) => void;
+  undo: () => void;
+  redo: () => void;
+  saveHistory: () => void;
 
   dragToCreate: DragToCreateState;
   startDragToCreate: (
@@ -35,59 +42,214 @@ const initialDragToCreateState: DragToCreateState = {
   startMinutes: 0,
 };
 
-export const useReservationStore = create<ReservationStore>((set) => ({
-  reservations: INITIAL_RESERVATIONS,
+const HISTORY_LIMIT = 50;
 
-  addReservation: (reservation) =>
-    set((state) => ({
-      reservations: [...state.reservations, reservation],
-    })),
+const cloneReservations = (reservations: Reservation[]) =>
+  reservations.map((reservation) => ({
+    ...reservation,
+    customer: { ...reservation.customer },
+  }));
 
-  updateReservation: (id, updates) =>
-    set((state) => ({
-      reservations: state.reservations.map((r) =>
-        r.id === id
-          ? { ...r, ...updates, updatedAt: new Date().toISOString() }
-          : r,
-      ),
-    })),
+const pushHistoryState = (
+  history: Reservation[][],
+  historyIndex: number,
+  nextReservations: Reservation[],
+) => {
+  const baseHistory = history.slice(0, historyIndex + 1);
+  const updatedHistory = [...baseHistory, cloneReservations(nextReservations)];
+  const trimmedHistory =
+    updatedHistory.length > HISTORY_LIMIT
+      ? updatedHistory.slice(updatedHistory.length - HISTORY_LIMIT)
+      : updatedHistory;
 
-  deleteReservation: (id) =>
-    set((state) => ({
-      reservations: state.reservations.filter((r) => r.id !== id),
-    })),
+  return {
+    history: trimmedHistory,
+    historyIndex: trimmedHistory.length - 1,
+  };
+};
 
-  dragToCreate: initialDragToCreateState,
+const buildInitialReservations = () => cloneReservations(INITIAL_RESERVATIONS);
 
-  startDragToCreate: (tableId, startX, startMinutes) =>
-    set({
-      dragToCreate: {
-        isActive: true,
-        tableId,
-        startX,
-        currentX: startX,
-        startMinutes,
-      },
-    }),
+export const useReservationStore = create<ReservationStore>((set) => {
+  const initialReservations = buildInitialReservations();
 
-  updateDragToCreate: (currentX) =>
-    set((state) => ({
-      dragToCreate: {
-        ...state.dragToCreate,
-        currentX,
-      },
-    })),
+  return {
+    reservations: initialReservations,
+    history: [cloneReservations(initialReservations)],
+    historyIndex: 0,
 
-  endDragToCreate: () =>
-    set((state) => ({
-      dragToCreate: {
-        ...state.dragToCreate,
-        isActive: false,
-      },
-    })),
+    addReservation: (reservation) =>
+      set((state) => {
+        const nextReservations = [...state.reservations, reservation];
+        const { history, historyIndex } = pushHistoryState(
+          state.history,
+          state.historyIndex,
+          nextReservations,
+        );
 
-  cancelDragToCreate: () =>
-    set({
-      dragToCreate: initialDragToCreateState,
-    }),
-}));
+        return {
+          reservations: nextReservations,
+          history,
+          historyIndex,
+        };
+      }),
+
+    addReservationsBatch: (reservationsToAdd) =>
+      set((state) => {
+        if (reservationsToAdd.length === 0) {
+          return state;
+        }
+
+        const nextReservations = [...state.reservations, ...reservationsToAdd];
+        const { history, historyIndex } = pushHistoryState(
+          state.history,
+          state.historyIndex,
+          nextReservations,
+        );
+
+        return {
+          reservations: nextReservations,
+          history,
+          historyIndex,
+        };
+      }),
+
+    updateReservation: (id, updates) =>
+      set((state) => {
+        const nextReservations = state.reservations.map((reservation) =>
+          reservation.id === id
+            ? {
+                ...reservation,
+                ...updates,
+                updatedAt: new Date().toISOString(),
+              }
+            : reservation,
+        );
+
+        const { history, historyIndex } = pushHistoryState(
+          state.history,
+          state.historyIndex,
+          nextReservations,
+        );
+
+        return {
+          reservations: nextReservations,
+          history,
+          historyIndex,
+        };
+      }),
+
+    deleteReservation: (id) =>
+      set((state) => {
+        const nextReservations = state.reservations.filter(
+          (reservation) => reservation.id !== id,
+        );
+        const { history, historyIndex } = pushHistoryState(
+          state.history,
+          state.historyIndex,
+          nextReservations,
+        );
+
+        return {
+          reservations: nextReservations,
+          history,
+          historyIndex,
+        };
+      }),
+
+    deleteReservationsBatch: (ids) =>
+      set((state) => {
+        if (ids.length === 0) {
+          return state;
+        }
+
+        const idsSet = new Set(ids);
+        const nextReservations = state.reservations.filter(
+          (reservation) => !idsSet.has(reservation.id),
+        );
+
+        const { history, historyIndex } = pushHistoryState(
+          state.history,
+          state.historyIndex,
+          nextReservations,
+        );
+
+        return {
+          reservations: nextReservations,
+          history,
+          historyIndex,
+        };
+      }),
+
+    undo: () =>
+      set((state) => {
+        if (state.historyIndex <= 0) {
+          return state;
+        }
+
+        const newIndex = state.historyIndex - 1;
+        return {
+          reservations: cloneReservations(state.history[newIndex]),
+          historyIndex: newIndex,
+        };
+      }),
+
+    redo: () =>
+      set((state) => {
+        if (state.historyIndex >= state.history.length - 1) {
+          return state;
+        }
+
+        const newIndex = state.historyIndex + 1;
+        return {
+          reservations: cloneReservations(state.history[newIndex]),
+          historyIndex: newIndex,
+        };
+      }),
+
+    saveHistory: () =>
+      set((state) => {
+        const { history, historyIndex } = pushHistoryState(
+          state.history,
+          state.historyIndex,
+          state.reservations,
+        );
+
+        return { history, historyIndex };
+      }),
+
+    dragToCreate: initialDragToCreateState,
+
+    startDragToCreate: (tableId, startX, startMinutes) =>
+      set({
+        dragToCreate: {
+          isActive: true,
+          tableId,
+          startX,
+          currentX: startX,
+          startMinutes,
+        },
+      }),
+
+    updateDragToCreate: (currentX) =>
+      set((state) => ({
+        dragToCreate: {
+          ...state.dragToCreate,
+          currentX,
+        },
+      })),
+
+    endDragToCreate: () =>
+      set((state) => ({
+        dragToCreate: {
+          ...state.dragToCreate,
+          isActive: false,
+        },
+      })),
+
+    cancelDragToCreate: () =>
+      set({
+        dragToCreate: initialDragToCreateState,
+      }),
+  };
+});

@@ -18,12 +18,28 @@ import { getReservationBlockStyles } from "../../styles/reservation.ts";
 import FloatingTooltip from "../shared/FloatingTooltip.tsx";
 import Badge from "../shared/Badge.tsx";
 import { useReservationDrag } from "../../hooks/useReservationDrag.ts";
+import { ConflictCheck, ConflictReason } from "../../helpers/conflicts.ts";
+
+const PeopleIcon = () => (
+  <svg
+    aria-hidden="true"
+    className="h-3.5 w-3.5 opacity-70"
+    viewBox="0 0 24 24"
+    fill="currentColor"
+  >
+    <path d="M9 11a4 4 0 1 1 0-8 4 4 0 0 1 0 8m6-4a4 4 0 1 0 8 0 4 4 0 0 0-8 0m-8 6c-3.866 0-7 2.239-7 5v2h14v-2c0-2.761-3.134-5-7-5m10 0c-.686 0-1.35.07-1.984.2 1.196 1.081 1.984 2.533 1.984 4.2v2h8v-2c0-2.761-3.134-5-7-5" />
+  </svg>
+);
 
 interface ReservationBlockProps {
   reservation: Reservation;
   isDragging?: boolean;
   slotWidth?: number;
-  onSelect?: (reservation: Reservation) => void;
+  isSelected?: boolean;
+  conflict?: ConflictCheck;
+  reservationsLookup?: Record<string, Reservation>;
+  onSelect?: (reservation: Reservation, event: React.MouseEvent) => void;
+  onDoubleClick?: (reservation: Reservation) => void;
   onContextMenu?: (reservation: Reservation, x: number, y: number) => void;
   onResize?: (
     reservationId: string,
@@ -35,7 +51,11 @@ interface ReservationBlockProps {
 const ReservationBlock = ({
   slotWidth = BASE_SLOT_WIDTH,
   reservation,
+  isSelected = false,
+  conflict,
+  reservationsLookup = {},
   onSelect,
+  onDoubleClick,
   onContextMenu,
   onResize,
 }: ReservationBlockProps) => {
@@ -74,6 +94,17 @@ const ReservationBlock = ({
   const priorityLabel = PRIORITY_LABELS[reservation.priority];
   const badgeVariant = PRIORITY_BADGE_VARIANTS[reservation.priority];
   const blockStyles = getReservationBlockStyles(reservation.status);
+  const hasConflict = conflict?.hasConflict ?? false;
+  const conflictReasons = conflict?.reasons ?? [];
+  const conflictingNames = (conflict?.conflictingReservationIds ?? [])
+    .map((id) => reservationsLookup[id]?.customer.name)
+    .filter(Boolean);
+
+  const conflictReasonLabels: Record<ConflictReason, string> = {
+    overlap: "Overlaps another reservation",
+    capacity_exceeded: "Exceeds table capacity",
+    outside_service_hours: "Outside service hours",
+  };
 
   const rafIdRef = useRef<number | null>(null);
 
@@ -120,10 +151,23 @@ const ReservationBlock = ({
         return;
       }
       if (onSelect) {
-        onSelect(reservation);
+        onSelect(reservation, e);
       }
     },
     [onSelect, reservation],
+  );
+
+  const handleDoubleClick = useCallback(
+    (e: React.MouseEvent) => {
+      if (isResizingRef.current) {
+        e.stopPropagation();
+        return;
+      }
+      if (onDoubleClick) {
+        onDoubleClick(reservation);
+      }
+    },
+    [onDoubleClick, reservation],
   );
 
   const handleContextMenu = useCallback(
@@ -154,8 +198,7 @@ const ReservationBlock = ({
   useEffect(() => {
     if (!isResizing || !onResize) return;
 
-    const handleMouseMove = (e: MouseEvent) => {
-    };
+    const handleMouseMove = (e: MouseEvent) => {};
 
     const handleMouseUp = (e: MouseEvent) => {
       const deltaX = e.clientX - resizeStartRef.current.x;
@@ -235,16 +278,23 @@ const ReservationBlock = ({
         onMouseEnter={handleMouseEnter}
         onMouseLeave={handleMouseLeave}
         onMouseMove={handleMouseMove}
-        onClick={handleClick}
         onContextMenu={handleContextMenu}
         {...attributes}
         {...(isResizing ? {} : listeners)}
+        onClick={handleClick}
+        onDoubleClick={handleDoubleClick}
       >
         <div
-          className="h-full rounded-md px-3 py-2 shadow-sm flex flex-col justify-between select-none relative"
+          className={`h-full rounded-md px-3 py-2 shadow-sm flex flex-col justify-between select-none relative ${
+            isSelected ? "ring-4 ring-blue-600 ring-inset shadow-lg" : ""
+          } ${hasConflict ? "ring-2 ring-red-500 ring-offset-1 ring-offset-white" : ""}`}
           style={blockStyles}
         >
-          {/* Left resize handle */}
+          {hasConflict && (
+            <div className="absolute -top-1.5 -right-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-red-500 text-white text-[10px] font-bold shadow">
+              !
+            </div>
+          )}
           {onResize && (
             <div
               className="absolute left-0 top-0 bottom-0 w-2 cursor-ew-resize hover:bg-white/20 transition-colors"
@@ -261,11 +311,13 @@ const ReservationBlock = ({
             )}
           </div>
           <div className="mt-0 flex items-center justify-between gap-2 text-[11px] leading-tight">
-            <span>{reservation.partySize} people</span>
+            <span className="flex items-center gap-1">
+              <PeopleIcon />
+              {reservation.partySize} people
+            </span>
             <span>{timeRange}</span>
           </div>
 
-          {/* Right resize handle */}
           {onResize && (
             <div
               className="absolute right-0 top-0 bottom-0 w-2 cursor-ew-resize hover:bg-white/20 transition-colors"
@@ -283,6 +335,19 @@ const ReservationBlock = ({
         <p>Phone: {reservation.customer.phone}</p>
         {reservation.notes && <p>Notes: {reservation.notes}</p>}
         {reservation.source && <p>Source: {reservation.source}</p>}
+        {hasConflict && (
+          <div className="mt-1 text-red-600">
+            <p className="font-semibold">Conflict detected</p>
+            {conflictReasons.map((reason) => (
+              <p key={`${reservation.id}-${reason}`}>
+                {conflictReasonLabels[reason]}
+              </p>
+            ))}
+            {conflictingNames.length > 0 && (
+              <p>Overlaps with: {conflictingNames.join(", ")}</p>
+            )}
+          </div>
+        )}
       </FloatingTooltip>
     </>
   );

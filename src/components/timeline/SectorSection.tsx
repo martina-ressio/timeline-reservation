@@ -6,6 +6,7 @@ import {
   SectorWithTables,
   TimeSlot,
 } from "../../types/reservation";
+import { ConflictCheck } from "../../helpers/conflicts.ts";
 import { useTableDrop } from "../../hooks/useTableDrop.ts";
 import { getGridLineStyles } from "../../styles/timeline.ts";
 import { useReservationStore } from "../../store/reservationStore.ts";
@@ -21,7 +22,14 @@ interface SectorSectionProps {
   timeSlots: TimeSlot[];
   reservationsByTable: Record<string, Reservation[]>;
   slotWidth: number;
-  onReservationSelect: (reservation: Reservation) => void;
+  selectedReservationIds?: Set<string>;
+  reservationConflicts: Record<string, ConflictCheck>;
+  reservationsLookup: Record<string, Reservation>;
+  onReservationSelect: (
+    reservation: Reservation,
+    event?: React.MouseEvent,
+  ) => void;
+  onReservationDoubleClick?: (reservation: Reservation) => void;
   onReservationContextMenu?: (
     reservation: Reservation,
     x: number,
@@ -43,7 +51,11 @@ const SectorSection = ({
   timeSlots,
   reservationsByTable,
   slotWidth,
+  selectedReservationIds,
+  reservationConflicts,
+  reservationsLookup,
   onReservationSelect,
+  onReservationDoubleClick,
   onReservationContextMenu,
   onReservationResize,
 }: SectorSectionProps) => {
@@ -98,7 +110,11 @@ const SectorSection = ({
                 slotsWidth={slotsWidth}
                 timeSlots={timeSlots}
                 slotWidth={slotWidth}
+                selectedReservationIds={selectedReservationIds}
+                reservationConflicts={reservationConflicts}
+                reservationsLookup={reservationsLookup}
                 onReservationSelect={onReservationSelect}
+                onReservationDoubleClick={onReservationDoubleClick}
                 onReservationContextMenu={onReservationContextMenu}
                 onReservationResize={onReservationResize}
               />
@@ -118,7 +134,11 @@ const TableRow = ({
   slotsWidth,
   timeSlots,
   slotWidth,
+  selectedReservationIds,
+  reservationConflicts,
+  reservationsLookup,
   onReservationSelect,
+  onReservationDoubleClick,
   onReservationContextMenu,
   onReservationResize,
 }: {
@@ -129,7 +149,14 @@ const TableRow = ({
   slotsWidth: number;
   timeSlots: TimeSlot[];
   slotWidth: number;
-  onReservationSelect: (reservation: Reservation) => void;
+  selectedReservationIds?: Set<string>;
+  reservationConflicts: Record<string, ConflictCheck>;
+  reservationsLookup: Record<string, Reservation>;
+  onReservationSelect: (
+    reservation: Reservation,
+    event?: React.MouseEvent,
+  ) => void;
+  onReservationDoubleClick?: (reservation: Reservation) => void;
   onReservationContextMenu?: (
     reservation: Reservation,
     x: number,
@@ -167,7 +194,7 @@ const TableRow = ({
     const rect = rowRef.current.getBoundingClientRect();
     const offsetX = e.clientX - rect.left;
 
-    const minutes = pixelToMinutes(offsetX, slotWidth);
+    const minutes = Math.max(0, pixelToMinutes(offsetX, slotWidth));
 
     isDraggingRef.current = true;
     startDragToCreate(table.id, offsetX, minutes);
@@ -192,8 +219,7 @@ const TableRow = ({
     endDragToCreate();
   };
 
-  const handleMouseLeave = () => {
-  };
+  const handleMouseLeave = () => {};
 
   useEffect(() => {
     if (!isCreatingOnThisRow) return;
@@ -251,6 +277,8 @@ const TableRow = ({
             setNodeRef(node);
             rowRef.current = node;
           }}
+          data-table-row="true"
+          data-table-id={table.id}
           className={`relative h-full border-b border-slate-100 overflow-hidden transition-colors ${
             isOver ? "bg-blue-50" : "bg-white"
           } ${isCreatingOnThisRow ? "cursor-col-resize" : "cursor-crosshair"}`}
@@ -287,7 +315,11 @@ const TableRow = ({
                 key={reservation.id}
                 reservation={reservation}
                 slotWidth={slotWidth}
+                isSelected={selectedReservationIds?.has(reservation.id)}
+                conflict={reservationConflicts[reservation.id]}
+                reservationsLookup={reservationsLookup}
                 onSelect={onReservationSelect}
+                onDoubleClick={onReservationDoubleClick}
                 onContextMenu={onReservationContextMenu}
                 onResize={onReservationResize}
               />
