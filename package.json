@@ -5,13 +5,16 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "dev:stress": "VITE_USE_STRESS_DATA=true vite",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
-    "test:ui": "vitest --ui"
+    "test:ui": "vitest --ui",
+    "stress:generate": "node scripts/generateReservations.cjs",
+    "stress:reset": "node scripts/resetGeneratedReservations.cjs"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",

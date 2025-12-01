@@ -70,6 +70,9 @@ export const computeCurrentTimeOffset = (slotWidth: number) => {
   return slotIndex * slotWidth;
 };
 
+// calculateReservationOffset maps an ISO start time into the x-position of the
+// grid. We normalize the time to minutes from START_HOUR, convert to slots, then
+// scale by the current slotWidth so drag math and rendering stay in sync.
 export const calculateReservationOffset = (
   startTime: ISODateTime,
   slotWidth = BASE_SLOT_WIDTH,

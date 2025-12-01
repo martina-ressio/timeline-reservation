@@ -1,0 +1,1032 @@
+[
+  {
+    "id": "RES_001",
+    "tableId": "T1",
+    "customer": {
+      "name": "Sample Guest 1",
+      "phone": "+54 9 11 5555-1001"
+    },
+    "partySize": 2,
+    "startTime": "2025-10-15T11:00:00-03:00",
+    "endTime": "2025-10-15T12:30:00-03:00",
+    "durationMinutes": 90,
+    "status": "CONFIRMED",
+    "priority": "STANDARD",
+    "source": "walkin",
+    "createdAt": "2025-10-15T09:00:00-03:00",
+    "updatedAt": "2025-10-15T11:00:00-03:00"
+  },
+  {
+    "id": "RES_002",
+    "tableId": "T1",
+    "customer": {
+      "name": "Sample Guest 2",
+      "phone": "+54 9 11 5555-1002"
+    },
+    "partySize": 2,
+    "startTime": "2025-10-15T17:30:00-03:00",
+    "endTime": "2025-10-15T18:15:00-03:00",
+    "durationMinutes": 45,
+    "status": "PENDING",
+    "priority": "STANDARD",
+    "source": "web",
+    "createdAt": "2025-10-15T09:00:00-03:00",
+    "updatedAt": "2025-10-15T17:30:00-03:00"
+  },
+  {
+    "id": "RES_003",
+    "tableId": "T1",
+    "customer": {
+      "name": "Sample Guest 3",
+      "phone": "+54 9 11 5555-1003"
+    },
+    "partySize": 2,
+    "startTime": "2025-10-15T20:15:00-03:00",
+    "endTime": "2025-10-15T21:15:00-03:00",
+    "durationMinutes": 60,
+    "status": "NO_SHOW",
+    "priority": "VIP",
+    "source": "app",
+    "createdAt": "2025-10-15T09:00:00-03:00",
+    "updatedAt": "2025-10-15T20:15:00-03:00"
+  },
+  {
+    "id": "RES_004",
+    "tableId": "T2",
+    "customer": {
+      "name": "Sample Guest 4",
+      "phone": "+54 9 11 5555-1004"
+    },
+    "partySize": 2,
+    "startTime": "2025-10-15T13:00:00-03:00",
+    "endTime": "2025-10-15T13:30:00-03:00",
+    "durationMinutes": 30,
+    "status": "NO_SHOW",
+    "priority": "STANDARD",
+    "source": "web",
+    "createdAt": "2025-10-15T09:00:00-03:00",
+    "updatedAt": "2025-10-15T13:00:00-03:00"
+  },
+  {
+    "id": "RES_005",
+    "tableId": "T2",
+    "customer": {
+      "name": "Sample Guest 5",
+      "phone": "+54 9 11 5555-1005"
+    },
+    "partySize": 2,
+    "startTime": "2025-10-15T16:45:00-03:00",
+    "endTime": "2025-10-15T17:45:00-03:00",
+    "durationMinutes": 60,
+    "status": "FINISHED",
+    "priority": "VIP",
+    "source": "app",
+    "createdAt": "2025-10-15T09:00:00-03:00",
+    "updatedAt": "2025-10-15T16:45:00-03:00"
+  },
+  {
+    "id": "RES_006",
+    "tableId": "T2",
+    "customer": {
+      "name": "Sample Guest 6",
+      "phone": "+54 9 11 5555-1006"
+    },
+    "partySize": 2,
+    "startTime": "2025-10-15T21:45:00-03:00",
+    "endTime": "2025-10-15T22:30:00-03:00",
+    "durationMinutes": 45,
+    "status": "CANCELLED",
+    "priority": "VIP",
+    "source": "walkin",
+    "createdAt": "2025-10-15T09:00:00-03:00",
+    "updatedAt": "2025-10-15T21:45:00-03:00"
+  },
+  {
+    "id": "RES_007",
+    "tableId": "T3",
+    "customer": {
+      "name": "Sample Guest 7",
+      "phone": "+54 9 11 5555-1007"
+    },
+    "partySize": 2,
+    "startTime": "2025-10-15T12:15:00-03:00",
+    "endTime": "2025-10-15T14:15:00-03:00",
+    "durationMinutes": 120,
+    "status": "SEATED",
+    "priority": "STANDARD",
+    "source": "app",
+    "createdAt": "2025-10-15T09:00:00-03:00",
+    "updatedAt": "2025-10-15T12:15:00-03:00"
+  },
+  {
+    "id": "RES_008",
+    "tableId": "T3",
+    "customer": {
+      "name": "Sample Guest 8",
+      "phone": "+54 9 11 5555-1008"
+    },
+    "partySize": 3,
+    "startTime": "2025-10-15T16:15:00-03:00",
+    "endTime": "2025-10-15T16:45:00-03:00",
+    "durationMinutes": 30,
+    "status": "PENDING",
+    "priority": "STANDARD",
+    "source": "walkin",
+    "createdAt": "2025-10-15T09:00:00-03:00",
+    "updatedAt": "2025-10-15T16:15:00-03:00"
+  },
+  {
+    "id": "RES_009",
+    "tableId": "T3",
+    "customer": {
+      "name": "Sample Guest 9",
+      "phone": "+54 9 11 5555-1009"
+    },
+    "partySize": 3,
+    "startTime": "2025-10-15T22:00:00-03:00",
+    "endTime": "2025-10-15T23:00:00-03:00",
+    "durationMinutes": 60,
+    "status": "FINISHED",
+    "priority": "STANDARD",
+    "source": "walkin",
+    "createdAt": "2025-10-15T09:00:00-03:00",
+    "updatedAt": "2025-10-15T22:00:00-03:00"
+  },
+  {
+    "id": "RES_010",
+    "tableId": "T4",
+    "customer": {
+      "name": "Sample Guest 10",
+      "phone": "+54 9 11 5555-1010"
+    },
+    "partySize": 4,
+    "startTime": "2025-10-15T12:30:00-03:00",
+    "endTime": "2025-10-15T13:15:00-03:00",
+    "durationMinutes": 45,
+    "status": "NO_SHOW",
+    "priority": "STANDARD",
+    "source": "walkin",
+    "createdAt": "2025-10-15T09:00:00-03:00",
+    "updatedAt": "2025-10-15T12:30:00-03:00"
+  },
+  {
+    "id": "RES_011",
+    "tableId": "T4",
+    "customer": {
+      "name": "Sample Guest 11",
+      "phone": "+54 9 11 5555-1011"
+    },
+    "partySize": 2,
+    "startTime": "2025-10-15T15:45:00-03:00",
+    "endTime": "2025-10-15T16:30:00-03:00",
+    "durationMinutes": 45,
+    "status": "PENDING",
+    "priority": "STANDARD",
+    "source": "web",
+    "createdAt": "2025-10-15T09:00:00-03:00",
+    "updatedAt": "2025-10-15T15:45:00-03:00"
+  },
+  {
+    "id": "RES_012",
+    "tableId": "T4",
+    "customer": {
+      "name": "Sample Guest 12",
+      "phone": "+54 9 11 5555-1012"
+    },
+    "partySize": 4,
+    "startTime": "2025-10-15T20:00:00-03:00",
+    "endTime": "2025-10-15T20:30:00-03:00",
+    "durationMinutes": 30,
+    "status": "NO_SHOW",
+    "priority": "STANDARD",
+    "source": "app",
+    "createdAt": "2025-10-15T09:00:00-03:00",
+    "updatedAt": "2025-10-15T20:00:00-03:00"
+  },
+  {
+    "id": "RES_013",
+    "tableId": "T5",
+    "customer": {
+      "name": "Sample Guest 13",
+      "phone": "+54 9 11 5555-1013"
+    },
+    "partySize": 4,
+    "startTime": "2025-10-15T13:00:00-03:00",
+    "endTime": "2025-10-15T13:30:00-03:00",
+    "durationMinutes": 30,
+    "status": "PENDING",
+    "priority": "VIP",
+    "source": "phone",
+    "createdAt": "2025-10-15T09:00:00-03:00",
+    "updatedAt": "2025-10-15T13:00:00-03:00"
+  },
+  {
+    "id": "RES_014",
+    "tableId": "T5",
+    "customer": {
+      "name": "Sample Guest 14",
+      "phone": "+54 9 11 5555-1014"
+    },
+    "partySize": 4,
+    "startTime": "2025-10-15T17:30:00-03:00",
+    "endTime": "2025-10-15T19:30:00-03:00",
+    "durationMinutes": 120,
+    "status": "CONFIRMED",
+    "priority": "STANDARD",
+    "source": "walkin",
+    "createdAt": "2025-10-15T09:00:00-03:00",
+    "updatedAt": "2025-10-15T17:30:00-03:00",
+    "notes": "dinner sample"
+  },
+  {
+    "id": "RES_015",
+    "tableId": "T5",
+    "customer": {
+      "name": "Sample Guest 15",
+      "phone": "+54 9 11 5555-1015"
+    },
+    "partySize": 2,
+    "startTime": "2025-10-15T21:45:00-03:00",
+    "endTime": "2025-10-15T23:00:00-03:00",
+    "durationMinutes": 75,
+    "status": "NO_SHOW",
+    "priority": "STANDARD",
+    "source": "phone",
+    "createdAt": "2025-10-15T09:00:00-03:00",
+    "updatedAt": "2025-10-15T21:45:00-03:00"
+  },
+  {
+    "id": "RES_016",
+    "tableId": "T6",
+    "customer": {
+      "name": "Sample Guest 16",
+      "phone": "+54 9 11 5555-1016"
+    },
+    "partySize": 6,
+    "startTime": "2025-10-15T13:00:00-03:00",
+    "endTime": "2025-10-15T14:00:00-03:00",
+    "durationMinutes": 60,
+    "status": "NO_SHOW",
+    "priority": "LARGE_GROUP",
+    "source": "web",
+    "createdAt": "2025-10-15T09:00:00-03:00",
+    "updatedAt": "2025-10-15T13:00:00-03:00",
+    "notes": "lunch sample"
+  },
+  {
+    "id": "RES_017",
+    "tableId": "T6",
+    "customer": {
+      "name": "Sample Guest 17",
+      "phone": "+54 9 11 5555-1017"
+    },
+    "partySize": 6,
+    "startTime": "2025-10-15T16:00:00-03:00",
+    "endTime": "2025-10-15T17:45:00-03:00",
+    "durationMinutes": 105,
+    "status": "CONFIRMED",
+    "priority": "LARGE_GROUP",
+    "source": "web",
+    "createdAt": "2025-10-15T09:00:00-03:00",
+    "updatedAt": "2025-10-15T16:00:00-03:00"
+  },
+  {
+    "id": "RES_018",
+    "tableId": "T6",
+    "customer": {
+      "name": "Sample Guest 18",
+      "phone": "+54 9 11 5555-1018"
+    },
+    "partySize": 4,
+    "startTime": "2025-10-15T19:30:00-03:00",
+    "endTime": "2025-10-15T21:00:00-03:00",
+    "durationMinutes": 90,
+    "status": "CANCELLED",
+    "priority": "STANDARD",
+    "source": "phone",
+    "createdAt": "2025-10-15T09:00:00-03:00",
+    "updatedAt": "2025-10-15T19:30:00-03:00"
+  },
+  {
+    "id": "RES_019",
+    "tableId": "T7",
+    "customer": {
+      "name": "Sample Guest 19",
+      "phone": "+54 9 11 5555-1019"
+    },
+    "partySize": 6,
+    "startTime": "2025-10-15T12:45:00-03:00",
+    "endTime": "2025-10-15T14:15:00-03:00",
+    "durationMinutes": 90,
+    "status": "FINISHED",
+    "priority": "LARGE_GROUP",
+    "source": "walkin",
+    "createdAt": "2025-10-15T09:00:00-03:00",
+    "updatedAt": "2025-10-15T12:45:00-03:00"
+  },
+  {
+    "id": "RES_020",
+    "tableId": "T7",
+    "customer": {
+      "name": "Sample Guest 20",
+      "phone": "+54 9 11 5555-1020"
+    },
+    "partySize": 6,
+    "startTime": "2025-10-15T17:00:00-03:00",
+    "endTime": "2025-10-15T18:00:00-03:00",
+    "durationMinutes": 60,
+    "status": "FINISHED",
+    "priority": "LARGE_GROUP",
+    "source": "walkin",
+    "createdAt": "2025-10-15T09:00:00-03:00",
+    "updatedAt": "2025-10-15T17:00:00-03:00"
+  },
+  {
+    "id": "RES_021",
+    "tableId": "T7",
+    "customer": {
+      "name": "Sample Guest 21",
+      "phone": "+54 9 11 5555-1021"
+    },
+    "partySize": 6,
+    "startTime": "2025-10-15T22:00:00-03:00",
+    "endTime": "2025-10-15T23:15:00-03:00",
+    "durationMinutes": 75,
+    "status": "CANCELLED",
+    "priority": "LARGE_GROUP",
+    "source": "web",
+    "createdAt": "2025-10-15T09:00:00-03:00",
+    "updatedAt": "2025-10-15T22:00:00-03:00",
+    "notes": "late sample"
+  },
+  {
+    "id": "RES_022",
+    "tableId": "T8",
+    "customer": {
+      "name": "Sample Guest 22",
+      "phone": "+54 9 11 5555-1022"
+    },
+    "partySize": 8,
+    "startTime": "2025-10-15T11:15:00-03:00",
+    "endTime": "2025-10-15T11:45:00-03:00",
+    "durationMinutes": 30,
+    "status": "NO_SHOW",
+    "priority": "LARGE_GROUP",
+    "source": "app",
+    "createdAt": "2025-10-15T09:00:00-03:00",
+    "updatedAt": "2025-10-15T11:15:00-03:00"
+  },
+  {
+    "id": "RES_023",
+    "tableId": "T8",
+    "customer": {
+      "name": "Sample Guest 23",
+      "phone": "+54 9 11 5555-1023"
+    },
+    "partySize": 8,
+    "startTime": "2025-10-15T17:45:00-03:00",
+    "endTime": "2025-10-15T18:30:00-03:00",
+    "durationMinutes": 45,
+    "status": "NO_SHOW",
+    "priority": "LARGE_GROUP",
+    "source": "web",
+    "createdAt": "2025-10-15T09:00:00-03:00",
+    "updatedAt": "2025-10-15T17:45:00-03:00"
+  },
+  {
+    "id": "RES_024",
+    "tableId": "T8",
+    "customer": {
+      "name": "Sample Guest 24",
+      "phone": "+54 9 11 5555-1024"
+    },
+    "partySize": 7,
+    "startTime": "2025-10-15T20:30:00-03:00",
+    "endTime": "2025-10-15T22:00:00-03:00",
+    "durationMinutes": 90,
+    "status": "CONFIRMED",
+    "priority": "LARGE_GROUP",
+    "source": "phone",
+    "createdAt": "2025-10-15T09:00:00-03:00",
+    "updatedAt": "2025-10-15T20:30:00-03:00"
+  },
+  {
+    "id": "RES_025",
+    "tableId": "T9",
+    "customer": {
+      "name": "Sample Guest 25",
+      "phone": "+54 9 11 5555-1025"
+    },
+    "partySize": 8,
+    "startTime": "2025-10-15T11:30:00-03:00",
+    "endTime": "2025-10-15T12:30:00-03:00",
+    "durationMinutes": 60,
+    "status": "CONFIRMED",
+    "priority": "LARGE_GROUP",
+    "source": "web",
+    "createdAt": "2025-10-15T09:00:00-03:00",
+    "updatedAt": "2025-10-15T11:30:00-03:00"
+  },
+  {
+    "id": "RES_026",
+    "tableId": "T9",
+    "customer": {
+      "name": "Sample Guest 26",
+      "phone": "+54 9 11 5555-1026"
+    },
+    "partySize": 7,
+    "startTime": "2025-10-15T16:45:00-03:00",
+    "endTime": "2025-10-15T18:00:00-03:00",
+    "durationMinutes": 75,
+    "status": "CONFIRMED",
+    "priority": "LARGE_GROUP",
+    "source": "web",
+    "createdAt": "2025-10-15T09:00:00-03:00",
+    "updatedAt": "2025-10-15T16:45:00-03:00"
+  },
+  {
+    "id": "RES_027",
+    "tableId": "T9",
+    "customer": {
+      "name": "Sample Guest 27",
+      "phone": "+54 9 11 5555-1027"
+    },
+    "partySize": 7,
+    "startTime": "2025-10-15T22:00:00-03:00",
+    "endTime": "2025-10-15T23:15:00-03:00",
+    "durationMinutes": 75,
+    "status": "CANCELLED",
+    "priority": "LARGE_GROUP",
+    "source": "web",
+    "createdAt": "2025-10-15T09:00:00-03:00",
+    "updatedAt": "2025-10-15T22:00:00-03:00",
+    "notes": "late sample"
+  },
+  {
+    "id": "RES_028",
+    "tableId": "T10",
+    "customer": {
+      "name": "Sample Guest 28",
+      "phone": "+54 9 11 5555-1028"
+    },
+    "partySize": 2,
+    "startTime": "2025-10-15T12:45:00-03:00",
+    "endTime": "2025-10-15T14:45:00-03:00",
+    "durationMinutes": 120,
+    "status": "SEATED",
+    "priority": "STANDARD",
+    "source": "web",
+    "createdAt": "2025-10-15T09:00:00-03:00",
+    "updatedAt": "2025-10-15T12:45:00-03:00"
+  },
+  {
+    "id": "RES_029",
+    "tableId": "T10",
+    "customer": {
+      "name": "Sample Guest 29",
+      "phone": "+54 9 11 5555-1029"
+    },
+    "partySize": 4,
+    "startTime": "2025-10-15T15:00:00-03:00",
+    "endTime": "2025-10-15T16:30:00-03:00",
+    "durationMinutes": 90,
+    "status": "CANCELLED",
+    "priority": "STANDARD",
+    "source": "app",
+    "createdAt": "2025-10-15T09:00:00-03:00",
+    "updatedAt": "2025-10-15T15:00:00-03:00"
+  },
+  {
+    "id": "RES_030",
+    "tableId": "T10",
+    "customer": {
+      "name": "Sample Guest 30",
+      "phone": "+54 9 11 5555-1030"
+    },
+    "partySize": 3,
+    "startTime": "2025-10-15T21:45:00-03:00",
+    "endTime": "2025-10-15T22:45:00-03:00",
+    "durationMinutes": 60,
+    "status": "CONFIRMED",
+    "priority": "STANDARD",
+    "source": "walkin",
+    "createdAt": "2025-10-15T09:00:00-03:00",
+    "updatedAt": "2025-10-15T21:45:00-03:00"
+  },
+  {
+    "id": "RES_031",
+    "tableId": "T11",
+    "customer": {
+      "name": "Sample Guest 31",
+      "phone": "+54 9 11 5555-1031"
+    },
+    "partySize": 2,
+    "startTime": "2025-10-15T12:45:00-03:00",
+    "endTime": "2025-10-15T13:45:00-03:00",
+    "durationMinutes": 60,
+    "status": "NO_SHOW",
+    "priority": "VIP",
+    "source": "phone",
+    "createdAt": "2025-10-15T09:00:00-03:00",
+    "updatedAt": "2025-10-15T12:45:00-03:00"
+  },
+  {
+    "id": "RES_032",
+    "tableId": "T11",
+    "customer": {
+      "name": "Sample Guest 32",
+      "phone": "+54 9 11 5555-1032"
+    },
+    "partySize": 2,
+    "startTime": "2025-10-15T16:15:00-03:00",
+    "endTime": "2025-10-15T16:45:00-03:00",
+    "durationMinutes": 30,
+    "status": "CONFIRMED",
+    "priority": "STANDARD",
+    "source": "phone",
+    "createdAt": "2025-10-15T09:00:00-03:00",
+    "updatedAt": "2025-10-15T16:15:00-03:00"
+  },
+  {
+    "id": "RES_033",
+    "tableId": "T11",
+    "customer": {
+      "name": "Sample Guest 33",
+      "phone": "+54 9 11 5555-1033"
+    },
+    "partySize": 2,
+    "startTime": "2025-10-15T21:30:00-03:00",
+    "endTime": "2025-10-15T23:30:00-03:00",
+    "durationMinutes": 120,
+    "status": "PENDING",
+    "priority": "VIP",
+    "source": "web",
+    "createdAt": "2025-10-15T09:00:00-03:00",
+    "updatedAt": "2025-10-15T21:30:00-03:00"
+  },
+  {
+    "id": "RES_034",
+    "tableId": "T12",
+    "customer": {
+      "name": "Sample Guest 34",
+      "phone": "+54 9 11 5555-1034"
+    },
+    "partySize": 4,
+    "startTime": "2025-10-15T11:30:00-03:00",
+    "endTime": "2025-10-15T13:15:00-03:00",
+    "durationMinutes": 105,
+    "status": "NO_SHOW",
+    "priority": "VIP",
+    "source": "walkin",
+    "createdAt": "2025-10-15T09:00:00-03:00",
+    "updatedAt": "2025-10-15T11:30:00-03:00"
+  },
+  {
+    "id": "RES_035",
+    "tableId": "T12",
+    "customer": {
+      "name": "Sample Guest 35",
+      "phone": "+54 9 11 5555-1035"
+    },
+    "partySize": 2,
+    "startTime": "2025-10-15T15:00:00-03:00",
+    "endTime": "2025-10-15T16:30:00-03:00",
+    "durationMinutes": 90,
+    "status": "CONFIRMED",
+    "priority": "STANDARD",
+    "source": "phone",
+    "createdAt": "2025-10-15T09:00:00-03:00",
+    "updatedAt": "2025-10-15T15:00:00-03:00"
+  },
+  {
+    "id": "RES_036",
+    "tableId": "T12",
+    "customer": {
+      "name": "Sample Guest 36",
+      "phone": "+54 9 11 5555-1036"
+    },
+    "partySize": 4,
+    "startTime": "2025-10-15T19:30:00-03:00",
+    "endTime": "2025-10-15T20:00:00-03:00",
+    "durationMinutes": 30,
+    "status": "FINISHED",
+    "priority": "VIP",
+    "source": "phone",
+    "createdAt": "2025-10-15T09:00:00-03:00",
+    "updatedAt": "2025-10-15T19:30:00-03:00"
+  },
+  {
+    "id": "RES_037",
+    "tableId": "T13",
+    "customer": {
+      "name": "Sample Guest 37",
+      "phone": "+54 9 11 5555-1037"
+    },
+    "partySize": 2,
+    "startTime": "2025-10-15T11:00:00-03:00",
+    "endTime": "2025-10-15T12:15:00-03:00",
+    "durationMinutes": 75,
+    "status": "PENDING",
+    "priority": "STANDARD",
+    "source": "app",
+    "createdAt": "2025-10-15T09:00:00-03:00",
+    "updatedAt": "2025-10-15T11:00:00-03:00",
+    "notes": "lunch sample"
+  },
+  {
+    "id": "RES_038",
+    "tableId": "T13",
+    "customer": {
+      "name": "Sample Guest 38",
+      "phone": "+54 9 11 5555-1038"
+    },
+    "partySize": 2,
+    "startTime": "2025-10-15T18:00:00-03:00",
+    "endTime": "2025-10-15T20:00:00-03:00",
+    "durationMinutes": 120,
+    "status": "CANCELLED",
+    "priority": "STANDARD",
+    "source": "web",
+    "createdAt": "2025-10-15T09:00:00-03:00",
+    "updatedAt": "2025-10-15T18:00:00-03:00"
+  },
+  {
+    "id": "RES_039",
+    "tableId": "T13",
+    "customer": {
+      "name": "Sample Guest 39",
+      "phone": "+54 9 11 5555-1039"
+    },
+    "partySize": 3,
+    "startTime": "2025-10-15T20:45:00-03:00",
+    "endTime": "2025-10-15T22:45:00-03:00",
+    "durationMinutes": 120,
+    "status": "FINISHED",
+    "priority": "STANDARD",
+    "source": "phone",
+    "createdAt": "2025-10-15T09:00:00-03:00",
+    "updatedAt": "2025-10-15T20:45:00-03:00"
+  },
+  {
+    "id": "RES_040",
+    "tableId": "T14",
+    "customer": {
+      "name": "Sample Guest 40",
+      "phone": "+54 9 11 5555-1040"
+    },
+    "partySize": 4,
+    "startTime": "2025-10-15T13:00:00-03:00",
+    "endTime": "2025-10-15T13:30:00-03:00",
+    "durationMinutes": 30,
+    "status": "SEATED",
+    "priority": "STANDARD",
+    "source": "phone",
+    "createdAt": "2025-10-15T09:00:00-03:00",
+    "updatedAt": "2025-10-15T13:00:00-03:00"
+  },
+  {
+    "id": "RES_041",
+    "tableId": "T14",
+    "customer": {
+      "name": "Sample Guest 41",
+      "phone": "+54 9 11 5555-1041"
+    },
+    "partySize": 4,
+    "startTime": "2025-10-15T15:15:00-03:00",
+    "endTime": "2025-10-15T16:15:00-03:00",
+    "durationMinutes": 60,
+    "status": "SEATED",
+    "priority": "STANDARD",
+    "source": "phone",
+    "createdAt": "2025-10-15T09:00:00-03:00",
+    "updatedAt": "2025-10-15T15:15:00-03:00"
+  },
+  {
+    "id": "RES_042",
+    "tableId": "T14",
+    "customer": {
+      "name": "Sample Guest 42",
+      "phone": "+54 9 11 5555-1042"
+    },
+    "partySize": 2,
+    "startTime": "2025-10-15T19:30:00-03:00",
+    "endTime": "2025-10-15T21:00:00-03:00",
+    "durationMinutes": 90,
+    "status": "FINISHED",
+    "priority": "STANDARD",
+    "source": "walkin",
+    "createdAt": "2025-10-15T09:00:00-03:00",
+    "updatedAt": "2025-10-15T19:30:00-03:00",
+    "notes": "late sample"
+  },
+  {
+    "id": "RES_043",
+    "tableId": "T15",
+    "customer": {
+      "name": "Sample Guest 43",
+      "phone": "+54 9 11 5555-1043"
+    },
+    "partySize": 4,
+    "startTime": "2025-10-15T11:15:00-03:00",
+    "endTime": "2025-10-15T13:00:00-03:00",
+    "durationMinutes": 105,
+    "status": "CONFIRMED",
+    "priority": "VIP",
+    "source": "web",
+    "createdAt": "2025-10-15T09:00:00-03:00",
+    "updatedAt": "2025-10-15T11:15:00-03:00"
+  },
+  {
+    "id": "RES_044",
+    "tableId": "T15",
+    "customer": {
+      "name": "Sample Guest 44",
+      "phone": "+54 9 11 5555-1044"
+    },
+    "partySize": 4,
+    "startTime": "2025-10-15T17:45:00-03:00",
+    "endTime": "2025-10-15T19:45:00-03:00",
+    "durationMinutes": 120,
+    "status": "CONFIRMED",
+    "priority": "STANDARD",
+    "source": "phone",
+    "createdAt": "2025-10-15T09:00:00-03:00",
+    "updatedAt": "2025-10-15T17:45:00-03:00"
+  },
+  {
+    "id": "RES_045",
+    "tableId": "T15",
+    "customer": {
+      "name": "Sample Guest 45",
+      "phone": "+54 9 11 5555-1045"
+    },
+    "partySize": 2,
+    "startTime": "2025-10-15T20:30:00-03:00",
+    "endTime": "2025-10-15T22:30:00-03:00",
+    "durationMinutes": 120,
+    "status": "CONFIRMED",
+    "priority": "STANDARD",
+    "source": "phone",
+    "createdAt": "2025-10-15T09:00:00-03:00",
+    "updatedAt": "2025-10-15T20:30:00-03:00"
+  },
+  {
+    "id": "RES_046",
+    "tableId": "T16",
+    "customer": {
+      "name": "Sample Guest 46",
+      "phone": "+54 9 11 5555-1046"
+    },
+    "partySize": 3,
+    "startTime": "2025-10-15T13:00:00-03:00",
+    "endTime": "2025-10-15T13:45:00-03:00",
+    "durationMinutes": 45,
+    "status": "NO_SHOW",
+    "priority": "STANDARD",
+    "source": "app",
+    "createdAt": "2025-10-15T09:00:00-03:00",
+    "updatedAt": "2025-10-15T13:00:00-03:00",
+    "notes": "lunch sample"
+  },
+  {
+    "id": "RES_047",
+    "tableId": "T16",
+    "customer": {
+      "name": "Sample Guest 47",
+      "phone": "+54 9 11 5555-1047"
+    },
+    "partySize": 3,
+    "startTime": "2025-10-15T17:45:00-03:00",
+    "endTime": "2025-10-15T19:45:00-03:00",
+    "durationMinutes": 120,
+    "status": "CANCELLED",
+    "priority": "STANDARD",
+    "source": "web",
+    "createdAt": "2025-10-15T09:00:00-03:00",
+    "updatedAt": "2025-10-15T17:45:00-03:00"
+  },
+  {
+    "id": "RES_048",
+    "tableId": "T16",
+    "customer": {
+      "name": "Sample Guest 48",
+      "phone": "+54 9 11 5555-1048"
+    },
+    "partySize": 2,
+    "startTime": "2025-10-15T21:45:00-03:00",
+    "endTime": "2025-10-15T22:45:00-03:00",
+    "durationMinutes": 60,
+    "status": "NO_SHOW",
+    "priority": "STANDARD",
+    "source": "app",
+    "createdAt": "2025-10-15T09:00:00-03:00",
+    "updatedAt": "2025-10-15T21:45:00-03:00"
+  },
+  {
+    "id": "RES_049",
+    "tableId": "T17",
+    "customer": {
+      "name": "Sample Guest 49",
+      "phone": "+54 9 11 5555-1049"
+    },
+    "partySize": 4,
+    "startTime": "2025-10-15T12:15:00-03:00",
+    "endTime": "2025-10-15T13:15:00-03:00",
+    "durationMinutes": 60,
+    "status": "SEATED",
+    "priority": "STANDARD",
+    "source": "app",
+    "createdAt": "2025-10-15T09:00:00-03:00",
+    "updatedAt": "2025-10-15T12:15:00-03:00",
+    "notes": "lunch sample"
+  },
+  {
+    "id": "RES_050",
+    "tableId": "T17",
+    "customer": {
+      "name": "Sample Guest 50",
+      "phone": "+54 9 11 5555-1050"
+    },
+    "partySize": 2,
+    "startTime": "2025-10-15T18:00:00-03:00",
+    "endTime": "2025-10-15T18:45:00-03:00",
+    "durationMinutes": 45,
+    "status": "SEATED",
+    "priority": "STANDARD",
+    "source": "phone",
+    "createdAt": "2025-10-15T09:00:00-03:00",
+    "updatedAt": "2025-10-15T18:00:00-03:00"
+  },
+  {
+    "id": "RES_051",
+    "tableId": "T17",
+    "customer": {
+      "name": "Sample Guest 51",
+      "phone": "+54 9 11 5555-1051"
+    },
+    "partySize": 4,
+    "startTime": "2025-10-15T20:45:00-03:00",
+    "endTime": "2025-10-15T21:15:00-03:00",
+    "durationMinutes": 30,
+    "status": "CANCELLED",
+    "priority": "STANDARD",
+    "source": "walkin",
+    "createdAt": "2025-10-15T09:00:00-03:00",
+    "updatedAt": "2025-10-15T20:45:00-03:00"
+  },
+  {
+    "id": "RES_052",
+    "tableId": "T18",
+    "customer": {
+      "name": "Sample Guest 52",
+      "phone": "+54 9 11 5555-1052"
+    },
+    "partySize": 5,
+    "startTime": "2025-10-15T11:30:00-03:00",
+    "endTime": "2025-10-15T12:00:00-03:00",
+    "durationMinutes": 30,
+    "status": "CONFIRMED",
+    "priority": "STANDARD",
+    "source": "web",
+    "createdAt": "2025-10-15T09:00:00-03:00",
+    "updatedAt": "2025-10-15T11:30:00-03:00"
+  },
+  {
+    "id": "RES_053",
+    "tableId": "T18",
+    "customer": {
+      "name": "Sample Guest 53",
+      "phone": "+54 9 11 5555-1053"
+    },
+    "partySize": 5,
+    "startTime": "2025-10-15T15:45:00-03:00",
+    "endTime": "2025-10-15T17:00:00-03:00",
+    "durationMinutes": 75,
+    "status": "FINISHED",
+    "priority": "STANDARD",
+    "source": "walkin",
+    "createdAt": "2025-10-15T09:00:00-03:00",
+    "updatedAt": "2025-10-15T15:45:00-03:00"
+  },
+  {
+    "id": "RES_054",
+    "tableId": "T18",
+    "customer": {
+      "name": "Sample Guest 54",
+      "phone": "+54 9 11 5555-1054"
+    },
+    "partySize": 4,
+    "startTime": "2025-10-15T21:45:00-03:00",
+    "endTime": "2025-10-15T23:00:00-03:00",
+    "durationMinutes": 75,
+    "status": "CANCELLED",
+    "priority": "STANDARD",
+    "source": "web",
+    "createdAt": "2025-10-15T09:00:00-03:00",
+    "updatedAt": "2025-10-15T21:45:00-03:00"
+  },
+  {
+    "id": "RES_055",
+    "tableId": "T19",
+    "customer": {
+      "name": "Sample Guest 55",
+      "phone": "+54 9 11 5555-1055"
+    },
+    "partySize": 6,
+    "startTime": "2025-10-15T12:15:00-03:00",
+    "endTime": "2025-10-15T14:00:00-03:00",
+    "durationMinutes": 105,
+    "status": "PENDING",
+    "priority": "LARGE_GROUP",
+    "source": "web",
+    "createdAt": "2025-10-15T09:00:00-03:00",
+    "updatedAt": "2025-10-15T12:15:00-03:00"
+  },
+  {
+    "id": "RES_056",
+    "tableId": "T19",
+    "customer": {
+      "name": "Sample Guest 56",
+      "phone": "+54 9 11 5555-1056"
+    },
+    "partySize": 4,
+    "startTime": "2025-10-15T17:00:00-03:00",
+    "endTime": "2025-10-15T18:15:00-03:00",
+    "durationMinutes": 75,
+    "status": "NO_SHOW",
+    "priority": "STANDARD",
+    "source": "web",
+    "createdAt": "2025-10-15T09:00:00-03:00",
+    "updatedAt": "2025-10-15T17:00:00-03:00",
+    "notes": "dinner sample"
+  },
+  {
+    "id": "RES_057",
+    "tableId": "T19",
+    "customer": {
+      "name": "Sample Guest 57",
+      "phone": "+54 9 11 5555-1057"
+    },
+    "partySize": 8,
+    "startTime": "2025-10-15T21:30:00-03:00",
+    "endTime": "2025-10-15T23:15:00-03:00",
+    "durationMinutes": 105,
+    "status": "FINISHED",
+    "priority": "LARGE_GROUP",
+    "source": "web",
+    "createdAt": "2025-10-15T09:00:00-03:00",
+    "updatedAt": "2025-10-15T21:30:00-03:00"
+  },
+  {
+    "id": "RES_058",
+    "tableId": "T20",
+    "customer": {
+      "name": "Sample Guest 58",
+      "phone": "+54 9 11 5555-1058"
+    },
+    "partySize": 6,
+    "startTime": "2025-10-15T13:00:00-03:00",
+    "endTime": "2025-10-15T14:15:00-03:00",
+    "durationMinutes": 75,
+    "status": "CANCELLED",
+    "priority": "LARGE_GROUP",
+    "source": "web",
+    "createdAt": "2025-10-15T09:00:00-03:00",
+    "updatedAt": "2025-10-15T13:00:00-03:00"
+  },
+  {
+    "id": "RES_059",
+    "tableId": "T20",
+    "customer": {
+      "name": "Sample Guest 59",
+      "phone": "+54 9 11 5555-1059"
+    },
+    "partySize": 4,
+    "startTime": "2025-10-15T17:00:00-03:00",
+    "endTime": "2025-10-15T17:30:00-03:00",
+    "durationMinutes": 30,
+    "status": "FINISHED",
+    "priority": "STANDARD",
+    "source": "web",
+    "createdAt": "2025-10-15T09:00:00-03:00",
+    "updatedAt": "2025-10-15T17:00:00-03:00"
+  },
+  {
+    "id": "RES_060",
+    "tableId": "T20",
+    "customer": {
+      "name": "Sample Guest 60",
+      "phone": "+54 9 11 5555-1060"
+    },
+    "partySize": 7,
+    "startTime": "2025-10-15T21:30:00-03:00",
+    "endTime": "2025-10-15T23:00:00-03:00",
+    "durationMinutes": 90,
+    "status": "FINISHED",
+    "priority": "LARGE_GROUP",
+    "source": "web",
+    "createdAt": "2025-10-15T09:00:00-03:00",
+    "updatedAt": "2025-10-15T21:30:00-03:00",
+    "notes": "late sample"
+  }
+]

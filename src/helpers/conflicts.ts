@@ -76,6 +76,9 @@ const addReason = (
   }
 };
 
+// evaluateReservationConflicts walks table-by-table, sorts reservations by start
+// time, and only compares neighbors. This keeps overlap detection close to O(n)
+// while annotating each reservation with the reasons it is in conflict.
 export const evaluateReservationConflicts = (
   reservations: Reservation[],
   tablesById: Record<string, Table>,

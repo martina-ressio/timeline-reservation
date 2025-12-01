@@ -62,7 +62,7 @@ const STATUS_OPTIONS: ReservationStatus[] = [
 
 const ZOOM_LEVELS = [50, 75, 100, 125, 150];
 
-const DEFAULT_DATE = new Date().toISOString().slice(0, 10);
+const FALLBACK_DATE = new Date().toISOString().slice(0, 10);
 
 const PRIORITY_OPTIONS: Priority[] = ["STANDARD", "VIP", "LARGE_GROUP"];
 
@@ -117,7 +117,12 @@ const ReservationTimeline = () => {
     () => new Set(PRIORITY_OPTIONS),
   );
   const [searchQuery, setSearchQuery] = useState("");
-  const [selectedDate, setSelectedDate] = useState(DEFAULT_DATE);
+  const [selectedDate, setSelectedDate] = useState(() => {
+    const firstReservation = reservations[0];
+    return firstReservation
+      ? firstReservation.startTime.slice(0, 10)
+      : FALLBACK_DATE;
+  });
   const [zoom, setZoom] = useState(100);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [modalDefaultValues, setModalDefaultValues] = useState<
@@ -840,7 +845,7 @@ const ReservationTimeline = () => {
     setSelectedStatuses(new Set(STATUS_OPTIONS));
     setSelectedPriorities(new Set(PRIORITY_OPTIONS));
     setSearchQuery("");
-    setSelectedDate(DEFAULT_DATE);
+    setSelectedDate(reservations[0]?.startTime.slice(0, 10) ?? FALLBACK_DATE);
     setZoom(100);
   };
 
