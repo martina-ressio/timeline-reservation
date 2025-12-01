@@ -71,7 +71,7 @@ const TimelineToolbar = ({
   }));
 
   return (
-    <div className="mb-2 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm space-y-4">
+    <div className="mb-2 rounded-2xl border border-slate-200 bg-white p-4 shadow-md space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <label className="flex items-center gap-2 text-sm text-slate-600">
           <span>Date</span>

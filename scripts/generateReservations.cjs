@@ -46,8 +46,8 @@ const START_HOUR = 11;
 const END_HOUR = 24;
 const SLOT_MINUTES = 15;
 const SERVICE_MINUTES = (END_HOUR - START_HOUR) * 60;
-const MIN_DURATION_SLOTS = 2;
-const MAX_DURATION_SLOTS = 8;
+const MIN_DURATION_SLOTS = 6; // 90 minutes minimum (6 slots * 15 min)
+const MAX_DURATION_SLOTS = 16; // 4 hours maximum (16 slots * 15 min)
 const MIN_BREAK_SLOTS = 1;
 const MAX_BREAK_SLOTS = 3;
 

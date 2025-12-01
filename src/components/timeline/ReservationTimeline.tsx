@@ -37,6 +37,11 @@ import {
   snapToGrid,
   minutesToISODateTime,
 } from "../../helpers/timeline.ts";
+import {
+  addMinutesToISO,
+  buildISODateTime,
+  subtractMinutesFromISO,
+} from "../../helpers/datetime.ts";
 
 import {
   Priority,
@@ -609,23 +614,6 @@ const ReservationTimeline = () => {
       addReservation(newReservation);
       closeContextMenu();
     }
-  };
-
-  const buildISODateTime = (dateStr: string, timeStr: string) => {
-    const date = new Date(`${dateStr}T${timeStr}:00`);
-    return date.toISOString();
-  };
-
-  const addMinutesToISO = (iso: string, minutes: number) => {
-    const date = new Date(iso);
-    date.setMinutes(date.getMinutes() + minutes);
-    return date.toISOString();
-  };
-
-  const subtractMinutesFromISO = (iso: string, minutes: number) => {
-    const date = new Date(iso);
-    date.setMinutes(date.getMinutes() - minutes);
-    return date.toISOString();
   };
 
   const handleReservationResize = (
@@ -1303,7 +1291,7 @@ const ReservationTimeline = () => {
 
         <div className="flex flex-col flex-1 min-h-0 w-full">
           {shouldRenderTimeline ? (
-            <>
+            <div className="flex flex-col flex-1 min-h-0 rounded-2xl border border-slate-200 bg-white shadow-md overflow-hidden">
               <TimelineHeader
                 ref={headerRef}
                 currentTimeOffset={currentTimeOffset}
@@ -1317,7 +1305,7 @@ const ReservationTimeline = () => {
 
               <div
                 ref={contentRef}
-                className="relative bg-white overflow-x-auto overflow-y-auto border-b border-slate-200 flex-1"
+                className="relative bg-white overflow-x-auto overflow-y-auto flex-1"
                 onScroll={handleContentScroll}
                 onMouseDown={handleTimelineMouseDown}
                 style={{ scrollbarWidth: "thin" }}
@@ -1362,7 +1350,7 @@ const ReservationTimeline = () => {
                   ))}
                 </div>
               </div>
-            </>
+            </div>
           ) : (
             <div className="flex flex-1 items-center justify-center rounded-2xl border border-dashed border-slate-200 bg-white/70 px-8 text-center">
               <div className="space-y-4 text-slate-600">
@@ -1414,6 +1402,7 @@ const ReservationTimeline = () => {
         onSubmit={handleModalSubmit}
         defaultValues={modalDefaultValues}
         editingReservation={editingReservation}
+        reservations={reservations}
       />
 
       {contextMenu && (
